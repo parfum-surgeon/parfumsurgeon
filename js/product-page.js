@@ -121,7 +121,7 @@
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", product.seo_description || product.shortDescription || `Buy ${product.name} 50ml perfume in Pakistan at Parfum Surgeon.`);
     const canon = document.getElementById("productCanonical");
-    if (canon) canon.href = `https://parfum-surgeon.github.io/parfumsurgeon/product.html?id=${encodeURIComponent(product.id)}`;
+    if (canon) canon.href = `https://parfumsurgeon.store/product.html?id=${encodeURIComponent(product.id)}`;
 
     document.getElementById("pdpBreadcrumbName").textContent = product.name;
     document.getElementById("pdpCategory").textContent = `${genderLabel} · ${product.size || "50ml"}`;
@@ -246,13 +246,13 @@
         "@context": "https://schema.org",
         "@type": "Product",
         name: product.name,
-        image: activeImages.map(u => u.startsWith("http") ? u : `https://parfum-surgeon.github.io/parfumsurgeon/${u}`),
+        image: activeImages.map(u => u.startsWith("http") ? u : `https://parfumsurgeon.store/${u}`),
         description: product.shortDescription || product.fullDescription || product.name,
         sku: product.sku || String(product.id),
         brand: { "@type": "Brand", name: "Parfum Surgeon" },
         offers: {
           "@type": "Offer",
-          url: `https://parfum-surgeon.github.io/parfumsurgeon/product.html?id=${encodeURIComponent(product.id)}`,
+          url: `https://parfumsurgeon.store/product.html?id=${encodeURIComponent(product.id)}`,
           priceCurrency: "PKR",
           price: activePrice,
           availability: outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock"

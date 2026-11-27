@@ -60,7 +60,7 @@ function updateCatalogStructuredData(products) {
           "priceCurrency": "PKR",
           "price": Number(p.price || 0),
           "availability": Number(p.stock_quantity ?? p.stock ?? 1) > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock",
-          "url": "https://parfum-surgeon.github.io/parfumsurgeon/#shop"
+          "url": "https://parfumsurgeon.store/#shop"
         }
       }
     }))
