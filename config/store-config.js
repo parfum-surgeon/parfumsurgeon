@@ -26,7 +26,7 @@ const STORE_CONFIG = {
     facebookUrl: "https://www.facebook.com/share/1G25dWLNv8/?mibextid=wwXIfr",
     // Leave blank until you have a number. Format: "923001234567" (no + , no spaces).
     // The WhatsApp button automatically hides itself when this is blank.
-    whatsappNumber: "",
+    whatsappNumber: "923399002263",
     logoImage: "assets/logo/parfum-surgeon-logo.png"
   },
 
