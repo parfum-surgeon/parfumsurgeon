@@ -284,8 +284,9 @@ async function syncLiveProductsForCheckout() {
     if (!res.ok) return;
     const rows = await res.json();
     if (!Array.isArray(rows)) return;
-    const localById = new Map((STORE_CONFIG.products || []).map(p => [String(p.id), p]));
-    STORE_CONFIG.products = rows.map(row => {
+    const localProducts = STORE_CONFIG.products || [];
+    const localById = new Map(localProducts.map(p => [String(p.id), p]));
+    const synced = rows.map(row => {
       const fb = localById.get(String(row.id)) || {};
       const updatedMs = row.updated_at ? Date.parse(row.updated_at) : 0;
       const useRepoImage = fb.image && (!row.image || !updatedMs || updatedMs < Date.parse("2026-11-15T18:00:00Z"));
@@ -299,6 +300,13 @@ async function syncLiveProductsForCheckout() {
         image: useRepoImage ? fb.image : (row.image || fb.image || "")
       };
     });
+    const dbIds = new Set(synced.map(p => p.id));
+    localProducts.forEach(lp => {
+      if (String(lp.id).startsWith("tester-pack-") && !dbIds.has(String(lp.id))) {
+        synced.push(lp);
+      }
+    });
+    STORE_CONFIG.products = synced;
     try { localStorage.setItem("ps_cached_products_v2", JSON.stringify(STORE_CONFIG.products)); } catch (e) {}
   } catch (e) {
     console.warn("Checkout product sync unavailable; using cached/built-in catalogue.", e);

@@ -153,6 +153,12 @@ async function loadStoreProducts() {
     const localById = new Map(localProducts.map(p => [p.id, p]));
     // Database is authoritative: include newly-added products, and remove hidden products.
     const nextProducts = rows.map(row => normalizeStoreProduct(row, localById.get(String(row.id)) || {}));
+    const dbIds = new Set(nextProducts.map(p => p.id));
+    localProducts.forEach(lp => {
+      if (lp.id.startsWith("tester-pack-") && !dbIds.has(lp.id)) {
+        nextProducts.push(lp);
+      }
+    });
     writeCachedProducts(nextProducts);
     if (JSON.stringify(nextProducts) !== JSON.stringify(STORE_CONFIG.products)) {
       STORE_CONFIG.products = nextProducts;

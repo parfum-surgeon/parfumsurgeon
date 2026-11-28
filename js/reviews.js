@@ -28,7 +28,7 @@
   async function loadApprovedReviews() {
     const grid = document.getElementById("reviewsGrid");
     const eyebrow = document.getElementById("reviewsSummaryEyebrow");
-    if (!grid || !sb.url || !sb.anonKey) return;
+    if (!grid || !sb.url || !sb.anonKey || cfg.backend?.reviewsEnabled === false) return;
 
     try {
       const res = await fetch(
