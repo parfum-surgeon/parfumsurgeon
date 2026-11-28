@@ -29,7 +29,7 @@
   <meta property="og:image"
     content="https://parfumsurgeon.store/assets/logo/parfum-surgeon-logo.png">
   <link rel="icon" href="assets/logo/parfum-surgeon-logo.png">
-  <link rel="stylesheet" href="css/style.css?v=29">
+  <link rel="stylesheet" href="css/style.css?v=30">
   <script>
     try { if (localStorage.getItem('ps_cached_settings_v1')) { document.documentElement.classList.add('ps-hydrating'); setTimeout(function () { document.documentElement.classList.remove('ps-hydrating') }, 400); } } catch (e) { }
   </script>
@@ -475,6 +475,7 @@
       <button class="modal-close" id="modalCloseBtn" aria-label="Close">&times;</button>
       <div class="modal-image" id="modalImageWrap">
         <img id="modalImage" src="" alt="">
+        <span class="gallery-counter hidden" id="modalGalleryCounter">1 / 1</span>
         <button type="button" class="gallery-arrow prev hidden" id="modalPrevImg" aria-label="Previous image">&#10094;</button>
         <button type="button" class="gallery-arrow next hidden" id="modalNextImg" aria-label="Next image">&#10095;</button>
         <div class="gallery-dots" id="modalGalleryDots"></div>
@@ -482,6 +483,9 @@
       <div class="modal-details">
         <span class="eyebrow" id="modalGender"></span>
         <h2 id="modalTitle"></h2>
+        <div class="modal-stock-row">
+          <span class="stock-pill" id="modalStockBadge">In Stock</span>
+        </div>
         <div class="modal-meta">
           <div><strong>Size:</strong> <span id="modalSize"></span></div>
           <div><strong>Fragrance Family:</strong> <span id="modalFamily"></span></div>
@@ -490,7 +494,10 @@
         </div>
         <div class="modal-notes-pills" id="modalNotesPills"></div>
         <p id="modalDescription" style="color:#444;"></p>
-        <div class="price" id="modalPrice"></div>
+        <div class="modal-price-wrap">
+          <div class="price" id="modalPrice"></div>
+          <span class="compare-price hidden" id="modalComparePrice"></span>
+        </div>
         <div class="qty-row">
           <div class="qty-control">
             <button type="button" id="qtyDecBtn">&minus;</button>

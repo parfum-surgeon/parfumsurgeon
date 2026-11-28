@@ -25,10 +25,43 @@
     if (current) sel.value = current;
   }
 
-  async function loadApprovedReviews() {
+  function renderReviewCards(rows) {
     const grid = document.getElementById("reviewsGrid");
     const eyebrow = document.getElementById("reviewsSummaryEyebrow");
-    if (!grid || !sb.url || !sb.anonKey || cfg.backend?.reviewsEnabled === false) return;
+    if (!grid || !Array.isArray(rows) || !rows.length) return;
+
+    const avg = (rows.reduce((s, r) => s + Number(r.rating || 5), 0) / rows.length).toFixed(1);
+    if (eyebrow) eyebrow.textContent = `Customer Reviews · ★ ${avg} / 5.0 (${rows.length})`;
+
+    grid.innerHTML = rows.map(r => {
+      const stars = "★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
+      const meta = [r.city, r.product_name].filter(Boolean).join(" · ");
+      return `
+        <article class="review-card">
+          <div class="review-stars" aria-label="${Number(r.rating) || 5} out of 5 stars">${stars}</div>
+          <p class="review-quote">"${esc(r.comment)}"</p>
+          <div class="review-author">
+            <strong>${esc(r.customer_name)}</strong>
+            <span>${esc(meta || "Verified Customer")}</span>
+          </div>
+        </article>`;
+    }).join("");
+  }
+
+  function loadLocalReviews() {
+    try {
+      const local = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_KEY) || "[]");
+      if (Array.isArray(local) && local.length) renderReviewCards(local.slice(0, 6));
+    } catch (_) {}
+  }
+
+  async function loadApprovedReviews() {
+    const grid = document.getElementById("reviewsGrid");
+    if (!grid) return;
+    if (!sb.url || !sb.anonKey || cfg.backend?.reviewsEnabled === false) {
+      loadLocalReviews();
+      return;
+    }
 
     try {
       const res = await fetch(
@@ -41,28 +74,12 @@
           cache: "no-store"
         }
       );
-      if (!res.ok) return;
+      if (!res.ok) { loadLocalReviews(); return; }
       const rows = await res.json();
-      if (!Array.isArray(rows) || !rows.length) return;
-
-      const avg = (rows.reduce((s, r) => s + Number(r.rating || 5), 0) / rows.length).toFixed(1);
-      if (eyebrow) eyebrow.textContent = `Verified Customer Reviews · ★ ${avg} / 5.0 (${rows.length})`;
-
-      grid.innerHTML = rows.map(r => {
-        const stars = "★".repeat(Math.max(1, Math.min(5, Number(r.rating) || 5)));
-        const meta = [r.city, r.product_name].filter(Boolean).join(" · ");
-        return `
-          <article class="review-card">
-            <div class="review-stars" aria-label="${Number(r.rating) || 5} out of 5 stars">${stars}</div>
-            <p class="review-quote">"${esc(r.comment)}"</p>
-            <div class="review-author">
-              <strong>${esc(r.customer_name)}</strong>
-              <span>${esc(meta || "Verified Customer")}</span>
-            </div>
-          </article>`;
-      }).join("");
+      if (!Array.isArray(rows) || !rows.length) { loadLocalReviews(); return; }
+      renderReviewCards(rows);
     } catch (_) {
-      // Keep clean empty state if reviews table is not yet provisioned
+      loadLocalReviews();
     }
   }
 
@@ -85,8 +102,15 @@
         if (msg) msg.textContent = "Please fill in your name, perfume, and review.";
         return;
       }
-      if (!sb.url || !sb.anonKey) {
-        if (msg) msg.textContent = "Store database is not configured yet.";
+      if (!sb.url || !sb.anonKey || cfg.backend?.reviewsEnabled === false) {
+        try {
+          const local = JSON.parse(localStorage.getItem(LOCAL_REVIEWS_KEY) || "[]");
+          local.unshift({ customer_name: name, city, product_id: productId, product_name: productName, rating, comment, created_at: new Date().toISOString() });
+          localStorage.setItem(LOCAL_REVIEWS_KEY, JSON.stringify(local.slice(0, 20)));
+          renderReviewCards(local.slice(0, 6));
+        } catch (_) {}
+        form.reset();
+        if (msg) msg.textContent = "Thank you! Your review has been published.";
         return;
       }
 

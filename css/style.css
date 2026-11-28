@@ -5312,3 +5312,105 @@ img {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ---- Premium Stock Badges, Compare Price & Card Multi-Image Gallery ---- */
+.stock-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  padding: 3px 9px;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+.stock-pill.stock-in {
+  background: rgba(34, 139, 78, 0.12);
+  color: #1d6f40;
+}
+.stock-pill.stock-low {
+  background: rgba(217, 130, 15, 0.14);
+  color: #9a5800;
+}
+.stock-pill.stock-out {
+  background: rgba(180, 45, 45, 0.13);
+  color: #9b2226;
+}
+.card-badge-low {
+  background: #b45309 !important;
+  color: #fff !important;
+}
+.card-badge-out {
+  background: #52525b !important;
+  color: #fff !important;
+}
+.product-card.is-out-of-stock .img-wrap img {
+  opacity: 0.65;
+  filter: grayscale(0.35);
+}
+.price-row-card,
+.modal-price-wrap {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.compare-price {
+  font-size: 0.88rem;
+  color: #8c8577;
+  text-decoration: line-through;
+  font-weight: 500;
+}
+.modal-stock-row {
+  margin: 6px 0 12px;
+}
+.gallery-counter,
+.card-gallery-counter {
+  position: absolute;
+  bottom: 10px;
+  right: 10px;
+  background: rgba(11, 11, 12, 0.78);
+  color: #f4e6c2;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  padding: 4px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(201, 164, 92, 0.35);
+  z-index: 4;
+  pointer-events: none;
+}
+.card-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid rgba(201, 164, 92, 0.45);
+  background: rgba(11, 11, 12, 0.72);
+  color: #f6ead0;
+  font-size: 0.85rem;
+  cursor: pointer;
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease, background 0.2s ease;
+}
+.product-card:hover .card-gallery-arrow,
+.product-card:focus-within .card-gallery-arrow {
+  opacity: 1;
+}
+@media (hover: none) {
+  .card-gallery-arrow { opacity: 0.9; }
+}
+.card-gallery-arrow.prev { left: 8px; }
+.card-gallery-arrow.next { right: 8px; }
+.card-gallery-arrow:hover {
+  background: #c9a45c;
+  color: #0b0b0c;
+}

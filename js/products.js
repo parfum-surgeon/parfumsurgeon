@@ -288,30 +288,74 @@ function renderSignatureGrid() {
   });
 }
 
+function getProductStockInfo(p) {
+  const hasExplicit = p.stock_quantity !== undefined && p.stock_quantity !== null && p.stock_quantity !== ""
+    ? true
+    : (p.stock !== undefined && p.stock !== null && p.stock !== "");
+  const count = hasExplicit ? Math.max(0, Number(p.stock_quantity ?? p.stock)) : 12;
+  const outOfStock = p.inStock === false || count <= 0;
+  const lowStock = !outOfStock && count <= 8;
+  return {
+    count,
+    outOfStock,
+    lowStock,
+    label: outOfStock ? "Out of Stock" : lowStock ? `Only ${count} left` : "In Stock",
+    cls: outOfStock ? "stock-out" : lowStock ? "stock-low" : "stock-in"
+  };
+}
+
+function getComparePrice(p) {
+  const explicit = Number(p.compare_price || p.comparePrice || 0);
+  const price = Number(p.price || 0);
+  if (explicit > price) return explicit;
+  if (p.id === "tester-pack-3" && price < 899) return 899;
+  if (p.id === "tester-pack-5" && price < 1199) return 1199;
+  if (!String(p.id || "").startsWith("tester-pack-") && price > 0 && price < 3499) return 3499;
+  return 0;
+}
+
 function productCardHTML(p, index = 0) {
   const genderLabel = p.gender === "men" ? "Men's" : p.gender === "women" ? "Women's" : "Unisex";
-  const outOfStock = p.inStock === false || Number(p.stock) === 0;
-  const badge = outOfStock
-    ? '<span class="card-badge" style="background:#71717a;color:#fff;">Out of Stock</span>'
-    : (index < 2 ? '<span class="card-badge">Bestseller</span>' : "");
+  const stockInfo = getProductStockInfo(p);
+  const comparePrice = getComparePrice(p);
+  const savePct = comparePrice > p.price ? Math.round(((comparePrice - p.price) / comparePrice) * 100) : 0;
+  const imgs = parseProductImages(p.image, p.id);
+  const primaryImg = imgs[0] || "assets/logo/parfum-surgeon-logo.png";
+  const hasMulti = imgs.length > 1;
+  const badge = stockInfo.outOfStock
+    ? '<span class="card-badge card-badge-out">Out of Stock</span>'
+    : stockInfo.lowStock
+      ? `<span class="card-badge card-badge-low">${stockInfo.label}</span>`
+      : savePct >= 5
+        ? `<span class="card-badge">Save ${savePct}%</span>`
+        : (index < 2 ? '<span class="card-badge">Bestseller</span>' : "");
+  const galleryControls = hasMulti ? `
+        <button type="button" class="card-gallery-arrow prev" data-card-prev aria-label="Previous photo">&#10094;</button>
+        <button type="button" class="card-gallery-arrow next" data-card-next aria-label="Next photo">&#10095;</button>
+        <span class="card-gallery-counter" data-card-counter>1 / ${imgs.length}</span>` : "";
   return `
-    <article class="product-card" data-id="${p.id}">
+    <article class="product-card ${stockInfo.outOfStock ? "is-out-of-stock" : ""}" data-id="${p.id}" data-img-idx="0">
       <div class="img-wrap" data-action="open-modal">
         ${badge}
-        <img src="${resolveAssetPath(getPrimaryProductImage(p.image, p.id))}" alt="${p.name} - Parfum Surgeon ${genderLabel} perfume" loading="lazy" onerror="this.onerror=null;this.src='assets/logo/parfum-surgeon-logo.png';">
+        <img src="${resolveAssetPath(primaryImg)}" alt="${p.name} - Parfum Surgeon ${genderLabel} perfume" loading="lazy" onerror="this.onerror=null;this.src='assets/logo/parfum-surgeon-logo.png';">
+        ${galleryControls}
       </div>
       <div class="card-body">
         <div class="tag-row">
           <span class="tag ${p.gender === "women" ? "tag-women" : "tag-men"}">${genderLabel}</span>
           <span class="tag tag-size">${p.size || "50ml"}</span>
+          <span class="stock-pill ${stockInfo.cls}">${stockInfo.label}</span>
         </div>
         <h3><a href="product.html?id=${encodeURIComponent(p.id)}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
         <p class="short-desc">${p.shortDescription || ""}</p>
-        <div class="price">${Cart.formatPrice(p.price)}</div>
+        <div class="price-row-card">
+          <span class="price">${Cart.formatPrice(p.price)}</span>
+          ${comparePrice > p.price ? `<span class="compare-price">${Cart.formatPrice(comparePrice)}</span>` : ""}
+        </div>
         <div class="card-actions">
           <button class="btn btn-outline-dark" style="border:1px solid #000;color:#000;" data-action="open-modal">Details</button>
-          <button class="btn btn-outline-dark" data-action="add-cart" ${outOfStock ? "disabled" : ""}>${outOfStock ? "Sold Out" : "Add to Cart"}</button>
-          <button class="btn btn-gold" data-action="buy-now" ${outOfStock ? "disabled" : ""}>Buy Now</button>
+          <button class="btn btn-outline-dark" data-action="add-cart" ${stockInfo.outOfStock ? "disabled" : ""}>${stockInfo.outOfStock ? "Sold Out" : "Add to Cart"}</button>
+          <button class="btn btn-gold" data-action="buy-now" ${stockInfo.outOfStock ? "disabled" : ""}>Buy Now</button>
         </div>
       </div>
     </article>
@@ -355,6 +399,19 @@ function renderProductGrid() {
   grid.innerHTML = products.map((p, i) => productCardHTML(p, i)).join("");
   grid.querySelectorAll(".product-card").forEach(card => {
     const id = card.dataset.id;
+    const prod = (STORE_CONFIG.products || []).find(x => x.id === id);
+    const imgs = prod ? parseProductImages(prod.image, prod.id) : [];
+    const stepCardImg = (delta) => {
+      if (imgs.length <= 1) return;
+      const next = (Number(card.dataset.imgIdx || 0) + delta + imgs.length) % imgs.length;
+      card.dataset.imgIdx = String(next);
+      const imgEl = card.querySelector(".img-wrap img");
+      if (imgEl) imgEl.src = resolveAssetPath(imgs[next]);
+      const ctr = card.querySelector("[data-card-counter]");
+      if (ctr) ctr.textContent = `${next + 1} / ${imgs.length}`;
+    };
+    card.querySelector("[data-card-prev]")?.addEventListener("click", e => { e.stopPropagation(); stepCardImg(-1); });
+    card.querySelector("[data-card-next]")?.addEventListener("click", e => { e.stopPropagation(); stepCardImg(1); });
     card.querySelectorAll('[data-action="open-modal"]').forEach(el =>
       el.addEventListener("click", () => openProductModal(id))
     );
@@ -395,6 +452,11 @@ function setModalGalleryIndex(idx) {
   if (dotsEl) {
     dotsEl.querySelectorAll("button").forEach((b, i) => b.classList.toggle("active", i === modalImageIndex));
   }
+  const counterEl = document.getElementById("modalGalleryCounter");
+  if (counterEl) {
+    counterEl.textContent = `${modalImageIndex + 1} / ${modalImages.length}`;
+    counterEl.classList.toggle("hidden", modalImages.length <= 1);
+  }
 }
 
 function openProductModal(id) {
@@ -423,8 +485,32 @@ function openProductModal(id) {
   }
 
   setModalGalleryIndex(0);
+  const stockInfo = getProductStockInfo(product);
+  const comparePrice = getComparePrice(product);
+  const stockBadge = document.getElementById("modalStockBadge");
+  if (stockBadge) {
+    stockBadge.textContent = stockInfo.lowStock ? `${stockInfo.label} in stock` : stockInfo.label;
+    stockBadge.className = `stock-pill ${stockInfo.cls}`;
+  }
+  const addBtn = document.getElementById("modalAddCartBtn");
+  const buyBtn = document.getElementById("modalBuyNowBtn");
+  if (addBtn) {
+    addBtn.disabled = stockInfo.outOfStock;
+    addBtn.textContent = stockInfo.outOfStock ? "Sold Out" : "Add to Cart";
+  }
+  if (buyBtn) buyBtn.disabled = stockInfo.outOfStock;
+
   document.getElementById("modalTitle").textContent = product.name;
   document.getElementById("modalPrice").textContent = Cart.formatPrice(product.price);
+  const compareEl = document.getElementById("modalComparePrice");
+  if (compareEl) {
+    if (comparePrice > product.price) {
+      compareEl.textContent = Cart.formatPrice(comparePrice);
+      compareEl.classList.remove("hidden");
+    } else {
+      compareEl.classList.add("hidden");
+    }
+  }
   document.getElementById("modalDescription").textContent = product.description || product.shortDescription || "A signature 50ml Parfum Surgeon fragrance crafted for lasting impression.";
   document.getElementById("modalGender").textContent = product.gender === "men" ? "Men's Collection" : product.gender === "women" ? "Women's Collection" : "Unisex Collection";
   document.getElementById("modalSize").textContent = product.size || "50ml";
