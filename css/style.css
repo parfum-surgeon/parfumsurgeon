@@ -3965,7 +3965,7 @@ img {
 /* Scents N Stories-inspired realistic hero, trust strip, scent mood chips, deals, and bestseller badges */
 .hero {
   background: linear-gradient(90deg, rgba(9, 9, 11, 0.84) 0%, rgba(9, 9, 11, 0.42) 60%, rgba(9, 9, 11, 0.72) 100%),
-    url("../assets/deals/hero-studio-bg.jpg?v=4") center / cover no-repeat;
+    url("../assets/deals/hero-studio-bg.jpg?v=5") center / cover no-repeat;
 }
 .trust-strip {
   background: #111113;
@@ -4428,7 +4428,7 @@ img {
   background:
     radial-gradient(ellipse at 50% 48%, rgba(9, 9, 11, 0.22) 0%, rgba(9, 9, 11, 0.58) 65%, rgba(9, 9, 11, 0.92) 100%),
     linear-gradient(180deg, rgba(9, 9, 11, 0.72) 0%, rgba(9, 9, 11, 0.28) 46%, rgba(9, 9, 11, 0.88) 100%),
-    url("../assets/deals/hero-studio-bg.jpg?v=3") center 42% / cover no-repeat !important;
+    url("../assets/deals/hero-studio-bg.jpg?v=5") center / cover no-repeat !important;
   background-color: #09090b !important;
   border-bottom: 1px solid rgba(201, 162, 75, 0.25);
   overflow: hidden;
@@ -4529,7 +4529,7 @@ img {
     padding: 20px 14px 26px !important;
     background:
       linear-gradient(180deg, rgba(9, 9, 11, 0.8) 0%, rgba(9, 9, 11, 0.32) 45%, rgba(9, 9, 11, 0.92) 100%),
-      url("../assets/deals/hero-studio-bg.jpg?v=4") center / cover no-repeat !important;
+      url("../assets/deals/hero-studio-bg.jpg?v=5") center / cover no-repeat !important;
     background-color: #09090b !important;
   }
   .hero .eyebrow {
