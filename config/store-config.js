@@ -264,6 +264,36 @@ const STORE_CONFIG = {
       personality: "Elegant, graceful, luminous",
       occasions: "Daytime, office, everyday elegance",
       fragranceFamily: "Floral Fruity"
+    },
+    {
+      id: "tester-pack-3",
+      name: "DISCOVERY SET — PACK OF 3",
+      gender: "unisex",
+      capColor: "black",
+      fragranceImpression: "5ml Tester Pack of 3",
+      size: "3 × 5ml",
+      price: 699,
+      image: "tester-pack-3.jpg",
+      shortDescription: "Experience any 3 Parfum Surgeon signature fragrances in travel-ready 5ml glass atomizers.",
+      description: "Our 5ml Discovery Set (Pack of 3) lets you test three Parfum Surgeon Eau de Parfum creations on your skin before choosing your full 50ml bottle. Each 5ml glass spray vial delivers lasting projection and comes in our signature black-and-gold presentation.",
+      personality: "Versatile, curated, travel-ready",
+      occasions: "Testing at home, travel, everyday carry",
+      fragranceFamily: "Discovery Set (3 × 5ml)"
+    },
+    {
+      id: "tester-pack-5",
+      name: "DISCOVERY SET — PACK OF 5",
+      gender: "unisex",
+      capColor: "black",
+      fragranceImpression: "5ml Tester Pack of 5",
+      size: "5 × 5ml",
+      price: 999,
+      image: "tester-pack-5.jpg",
+      shortDescription: "Explore 5 Parfum Surgeon signature scents in sleek 5ml glass spray vials — our best-value tester kit.",
+      description: "Our 5ml Discovery Set (Pack of 5) brings together five Parfum Surgeon Eau de Parfum creations in convenient 5ml glass spray atomizers. Ideal for discovering your signature scent across office, evening and special occasions, or gifting someone a complete fragrance wardrobe.",
+      personality: "Complete, exploratory, gift-ready",
+      occasions: "Full collection trial, travel, gifting",
+      fragranceFamily: "Discovery Set (5 × 5ml)"
     }
   ],
   analytics: {
