@@ -3965,7 +3965,7 @@ img {
 /* Scents N Stories-inspired realistic hero, trust strip, scent mood chips, deals, and bestseller badges */
 .hero {
   background: linear-gradient(90deg, rgba(9, 9, 11, 0.84) 0%, rgba(9, 9, 11, 0.42) 60%, rgba(9, 9, 11, 0.72) 100%),
-    url("../assets/deals/hero-studio-bg.jpg") center / cover no-repeat;
+    url("../assets/deals/hero-studio-bg.jpg?v=4") center / cover no-repeat;
 }
 .trust-strip {
   background: #111113;
@@ -4922,7 +4922,7 @@ img {
 }
 .collections-row {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 16px;
 }
 .collection-card {
@@ -4967,7 +4967,7 @@ img {
 }
 @media (max-width: 960px) {
   .collections-row {
-    grid-template-columns: repeat(5, minmax(175px, 1fr));
+    grid-template-columns: repeat(6, minmax(175px, 1fr));
     overflow-x: auto;
     scroll-snap-type: x mandatory;
     padding-bottom: 8px;
