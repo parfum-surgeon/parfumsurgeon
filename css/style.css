@@ -6986,3 +6986,312 @@ button, input, select, textarea,
     grid-template-columns: 1fr;
   }
 }
+
+/* =====================================================================
+   RABANNE-INSPIRED LUXURY PDP GALLERY (4-5 PHOTOS + AUTOPLAY VIDEO)
+   ===================================================================== */
+.rb-pdp-section {
+  padding: clamp(28px, 4vw, 56px) clamp(16px, 4vw, 64px) clamp(52px, 6vw, 84px);
+  background: #0b0b0d;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.rb-pdp-layout {
+  max-width: 1320px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.88fr);
+  gap: clamp(28px, 4.5vw, 68px);
+  align-items: start;
+}
+.rb-gallery-shell {
+  display: grid;
+  grid-template-columns: 84px minmax(0, 1fr);
+  gap: 14px;
+  align-items: start;
+}
+.rb-thumbs-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.rb-thumb {
+  position: relative;
+  width: 84px;
+  aspect-ratio: 4 / 5;
+  padding: 0;
+  border: 1.5px solid rgba(255, 255, 255, 0.14);
+  background: #121216;
+  cursor: pointer;
+  overflow: hidden;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.rb-thumb:hover {
+  border-color: rgba(201, 162, 75, 0.65);
+}
+.rb-thumb.is-active {
+  border-color: #e4c878;
+}
+.rb-thumb img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.rb-thumb-film {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  bottom: 4px;
+  background: rgba(7, 7, 9, 0.86);
+  color: #e4c878;
+  font-size: 0.56rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-align: center;
+  padding: 3px 2px;
+  border: 1px solid rgba(201, 162, 75, 0.4);
+}
+.rb-stage-wrap {
+  position: relative;
+  background: #111114;
+  border: 1px solid rgba(201, 162, 75, 0.22);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+}
+.rb-stage {
+  width: 100%;
+  height: 100%;
+}
+.rb-stage-img,
+.rb-stage-video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  animation: rbFadeIn 0.35s ease both;
+}
+.rb-video-wrap {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.rb-video-toggle {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  background: rgba(7, 7, 9, 0.78);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 6px 12px;
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  cursor: pointer;
+  z-index: 4;
+}
+.rb-video-toggle:hover {
+  border-color: #e4c878;
+  color: #e4c878;
+}
+.rb-stage-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  background: rgba(7, 7, 9, 0.68);
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  font-size: 1rem;
+  cursor: pointer;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease;
+}
+.rb-stage-arrow:hover {
+  background: #c9a24b;
+  color: #0b0b0c;
+  border-color: #c9a24b;
+}
+.rb-stage-arrow.prev { left: 12px; }
+.rb-stage-arrow.next { right: 12px; }
+.rb-stage-counter {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  background: rgba(7, 7, 9, 0.78);
+  color: #e4c878;
+  border: 1px solid rgba(201, 162, 75, 0.32);
+  padding: 4px 10px;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  z-index: 4;
+}
+@keyframes rbFadeIn {
+  from { opacity: 0.35; }
+  to { opacity: 1; }
+}
+
+/* Sticky Right-Hand Buy Column (Rabanne Style) */
+.rb-buy-col {
+  position: sticky;
+  top: 96px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.rb-buy-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rb-wish-btn {
+  width: 40px;
+  height: 40px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  font-size: 1.15rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: border-color 0.2s ease, color 0.2s ease;
+}
+.rb-wish-btn.is-saved,
+.rb-wish-btn:hover {
+  border-color: #e4c878;
+  color: #e4c878;
+}
+.rb-rating-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.72);
+}
+.rb-rating-line .stars {
+  color: #e4c878;
+  letter-spacing: 2px;
+  font-size: 0.92rem;
+}
+.rb-controls-row {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: stretch;
+  margin-top: 4px;
+}
+.rb-format-select {
+  background: #141418;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  padding: 12px 14px;
+  font-size: 0.82rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  min-height: 46px;
+}
+.rb-qty-stepper {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  background: #141418;
+  min-height: 46px;
+}
+.rb-qty-stepper button {
+  width: 38px;
+  height: 100%;
+  background: transparent;
+  border: 0;
+  color: #ffffff;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+.rb-qty-stepper span {
+  min-width: 30px;
+  text-align: center;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #ffffff;
+}
+.rb-accordions {
+  margin-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+.rb-acc {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.14);
+}
+.rb-acc summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 15px 4px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.rb-acc summary::-webkit-details-marker { display: none; }
+.rb-acc summary::after {
+  content: "+";
+  color: #e4c878;
+  font-size: 1.1rem;
+  font-weight: 400;
+}
+.rb-acc[open] summary::after {
+  content: "\2212";
+}
+.rb-acc p {
+  padding: 0 4px 16px;
+  font-size: 0.9rem;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.78);
+  margin: 0;
+}
+
+@media (max-width: 960px) {
+  .rb-pdp-layout {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .rb-buy-col {
+    position: static;
+  }
+  .rb-gallery-shell {
+    grid-template-columns: 1fr;
+  }
+  .rb-stage-wrap {
+    order: 1;
+  }
+  .rb-thumbs-rail {
+    order: 2;
+    flex-direction: row;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+  .rb-thumbs-rail::-webkit-scrollbar { display: none; }
+  .rb-thumb {
+    flex: 0 0 68px;
+    width: 68px;
+  }
+}
+@media (max-width: 480px) {
+  .rb-controls-row {
+    grid-template-columns: 1fr;
+  }
+  .rb-qty-stepper {
+    justify-content: space-between;
+    padding: 0 12px;
+  }
+}
