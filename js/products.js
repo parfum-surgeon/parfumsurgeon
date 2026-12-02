@@ -346,7 +346,7 @@ function productCardHTML(p, index = 0) {
           <span class="tag tag-size">${p.size || "50ml"}</span>
           <span class="stock-pill ${stockInfo.cls}">${stockInfo.label}</span>
         </div>
-        <h3><a href="product.html?id=${encodeURIComponent(p.id)}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
+        <h3><a href="${String(p.id).startsWith("tester-pack-") ? "pages/ad-tester-packs.html" : `pages/${encodeURIComponent(p.id)}.html`}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
         <p class="short-desc">${p.shortDescription || ""}</p>
         <div class="price-row-card">
           <span class="price">${Cart.formatPrice(p.price)}</span>

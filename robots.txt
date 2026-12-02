@@ -3,4 +3,35 @@ Allow: /
 Disallow: /checkout.html
 Disallow: /admin.html
 
+# Explicit AI & Answer Engine Crawler Access (ChatGPT, Perplexity, Claude, Google AI)
+User-agent: GPTBot
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
 Sitemap: https://parfumsurgeon.store/sitemap.xml

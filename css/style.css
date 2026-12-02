@@ -6762,3 +6762,227 @@ button, input, select, textarea,
     font-size: clamp(1.6rem, 6.8vw, 2.1rem) !important;
   }
 }
+
+/* =====================================================================
+   DE-CONGESTED LUXURY RHYTHM & MULTI-DEVICE RESPONSIVE SYSTEM
+   (Small Mobile 360px -> Phone -> Tablet -> Laptop -> Ultrawide 2560px)
+   ===================================================================== */
+.container {
+  max-width: min(1320px, 92vw) !important;
+  padding-left: clamp(16px, 3vw, 36px) !important;
+  padding-right: clamp(16px, 3vw, 36px) !important;
+}
+
+.section {
+  padding-top: clamp(56px, 6.5vw, 96px) !important;
+  padding-bottom: clamp(56px, 6.5vw, 96px) !important;
+}
+
+.section-header {
+  margin-bottom: clamp(28px, 3.6vw, 48px) !important;
+}
+
+/* Balanced Product Grid Across Every Screen Width */
+.product-grid {
+  display: grid !important;
+  gap: clamp(14px, 2vw, 28px) !important;
+}
+@media (min-width: 1280px) {
+  .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+  }
+  .collections-row {
+    grid-template-columns: repeat(6, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+}
+@media (min-width: 900px) and (max-width: 1279px) {
+  .product-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  }
+  .collections-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 16px !important;
+  }
+}
+@media (min-width: 769px) and (max-width: 899px) {
+  .product-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 18px !important;
+  }
+  .collections-row {
+    grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+    gap: 14px !important;
+  }
+}
+
+/* Generous Desktop Card & Shop Control Breathing Room */
+.shop-controls {
+  gap: 16px !important;
+  margin-bottom: 18px !important;
+}
+.mood-chips {
+  gap: 10px !important;
+  margin-bottom: 28px !important;
+}
+.product-card .card-body {
+  padding: 16px 16px 18px !important;
+}
+.product-card .price-row-card {
+  margin: 10px 0 12px !important;
+}
+
+/* Clean Desktop Header Nav Spacing (no cramped wrapping on 1280px laptops) */
+@media (min-width: 861px) {
+  .site-header .main-nav {
+    gap: clamp(14px, 1.8vw, 28px) !important;
+    padding-top: 10px !important;
+    padding-bottom: 10px !important;
+  }
+  .site-header .main-nav a {
+    font-size: 0.74rem !important;
+    letter-spacing: 0.16em !important;
+    white-space: nowrap !important;
+  }
+}
+
+/* Static SEO/AEO Product Pages & Buyer Guide Layout */
+.seo-pdp-hero {
+  padding-top: clamp(32px, 4.5vw, 64px) !important;
+  padding-bottom: clamp(44px, 5.5vw, 76px) !important;
+}
+.seo-pdp-grid {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+  gap: clamp(28px, 4.5vw, 64px);
+  align-items: center;
+}
+.seo-pdp-media {
+  background: #111114;
+  border: 1px solid rgba(201, 162, 75, 0.28);
+  padding: clamp(12px, 1.8vw, 22px);
+}
+.seo-pdp-media img {
+  width: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  display: block;
+}
+.seo-pdp-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.seo-pdp-copy h1,
+.aeo-guide-h1 {
+  font-size: clamp(1.9rem, 3.8vw, 3.1rem);
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  line-height: 1.1;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 0;
+}
+.seo-pdp-lead {
+  font-size: 1rem;
+  line-height: 1.7;
+  color: rgba(255, 255, 255, 0.84);
+  margin: 0;
+}
+.seo-crumbs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 0.74rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.6);
+}
+.seo-crumbs a:hover {
+  color: #e4c878;
+}
+.seo-spec-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 8px;
+}
+.seo-spec-grid > div {
+  border: 1px solid rgba(201, 162, 75, 0.2);
+  background: rgba(255, 255, 255, 0.03);
+  padding: 14px 16px;
+}
+.seo-spec-grid span {
+  display: block;
+  font-size: 0.68rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: #d9b76b;
+  margin-bottom: 4px;
+}
+.seo-spec-grid strong {
+  font-size: 0.92rem;
+  color: #ffffff;
+  font-weight: 500;
+}
+.seo-faq-wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+.seo-sec-title {
+  font-size: clamp(1.4rem, 2.8vw, 2.1rem);
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #ffffff;
+  margin: 8px 0 28px;
+}
+.aeo-table-wrap {
+  margin-top: 32px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  border: 1px solid rgba(201, 162, 75, 0.26);
+}
+.aeo-table {
+  width: 100%;
+  min-width: 720px;
+  border-collapse: collapse;
+  background: #111114;
+}
+.aeo-table th,
+.aeo-table td {
+  padding: 14px 16px;
+  text-align: left;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 0.9rem;
+}
+.aeo-table th {
+  background: #070709;
+  color: #e4c878;
+  font-size: 0.72rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+.aeo-table td a {
+  color: #ffffff;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-decoration: underline;
+  text-decoration-color: rgba(201, 162, 75, 0.55);
+}
+.aeo-tbl-btn {
+  padding: 9px 14px !important;
+  font-size: 0.7rem !important;
+  white-space: nowrap;
+}
+@media (max-width: 860px) {
+  .seo-pdp-grid {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+  .seo-spec-grid {
+    grid-template-columns: 1fr;
+  }
+}
