@@ -6420,3 +6420,190 @@ button, input, select, textarea,
   .ps-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
   .product-card .img-wrap img, .collection-card img { transition: none !important; }
 }
+
+/* =====================================================================
+   PRECISION HD FRAMING (DESKTOP ZERO-CROP) & STACKED MOBILE HERO + CARDS
+   ===================================================================== */
+.hero.tf-hero,
+.tf-campaign-band {
+  background: #070709 !important;
+  background-image: none !important;
+  position: relative;
+  overflow: hidden;
+}
+.hero.tf-hero {
+  min-height: clamp(460px, 50vw, 680px) !important;
+  padding: 48px clamp(28px, 6vw, 88px) !important;
+}
+.tf-campaign-band {
+  min-height: clamp(420px, 46vw, 620px) !important;
+  padding: 48px clamp(28px, 6vw, 88px) !important;
+}
+.tf-media-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: #070709;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  pointer-events: none;
+}
+.tf-media-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #070709 0%, rgba(7, 7, 9, 0.88) 32%, rgba(7, 7, 9, 0.28) 48%, rgba(7, 7, 9, 0) 64%);
+  pointer-events: none;
+}
+.tf-hero-media,
+.tf-campaign-media {
+  height: 100%;
+  width: auto;
+  max-width: 100%;
+  object-fit: contain;
+  object-position: right center;
+  display: block;
+}
+.hero.tf-hero .tf-hero-content,
+.tf-campaign-band .tf-campaign-inner {
+  position: relative;
+  z-index: 2;
+}
+
+/* Fix btn-outline-dark text color globally (prevents iOS Safari blue button text) */
+.btn-outline-dark,
+.product-card .card-actions button[data-action="add-cart"],
+.product-card .card-actions button[data-action="open-modal"] {
+  color: #0b0b0c !important;
+  border: 1px solid #0b0b0c !important;
+  background: #ffffff !important;
+}
+.btn-outline-dark:hover,
+.product-card .card-actions button[data-action="add-cart"]:hover {
+  background: #0b0b0c !important;
+  color: #ffffff !important;
+}
+
+/* Mobile Stacked Editorial Layout — ZERO text overlapping bottles, ZERO broken pills/buttons */
+@media (max-width: 768px) {
+  .hero.tf-hero,
+  .tf-campaign-band {
+    min-height: auto !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+    background: #070709 !important;
+  }
+  .tf-media-frame {
+    position: relative !important;
+    inset: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    display: block !important;
+    background: #070709 !important;
+  }
+  .tf-media-frame::after {
+    background: linear-gradient(180deg, rgba(7, 7, 9, 0) 72%, #070709 100%) !important;
+  }
+  .tf-hero-media,
+  .tf-campaign-media {
+    width: 100% !important;
+    height: auto !important;
+    aspect-ratio: 16 / 10 !important;
+    object-fit: cover !important;
+    object-position: 82% center !important;
+  }
+  .hero.tf-hero .tf-hero-content,
+  .tf-campaign-band .tf-campaign-inner {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 20px 18px 28px !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 10px !important;
+    background: #070709 !important;
+  }
+  .hero.tf-hero .eyebrow,
+  .tf-eyebrow {
+    font-size: 0.66rem !important;
+    letter-spacing: 0.2em !important;
+  }
+  .hero.tf-hero h1 {
+    font-size: clamp(1.55rem, 6.8vw, 2rem) !important;
+    line-height: 1.14 !important;
+  }
+  .tf-campaign-inner h2 {
+    font-size: clamp(1.45rem, 6.4vw, 1.85rem) !important;
+  }
+  .hero.tf-hero p,
+  .tf-campaign-inner p {
+    font-size: 0.88rem !important;
+    line-height: 1.5 !important;
+  }
+  .tf-hero-ctas {
+    gap: 14px 18px !important;
+    margin-top: 6px !important;
+  }
+
+  /* Trust Strip — ensure subtitles are visible & crisp on mobile */
+  .trust-item {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 3px !important;
+  }
+  .trust-item span {
+    display: block !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    color: rgba(255, 255, 255, 0.74) !important;
+    font-size: 0.72rem !important;
+  }
+
+  /* Mobile Product Cards — crisp tags (no giant ovals) & full-width non-truncated buttons */
+  .product-card .tag-row {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 4px !important;
+    margin-bottom: 6px !important;
+    overflow: hidden !important;
+  }
+  .product-card .tag,
+  .product-card .stock-pill {
+    white-space: nowrap !important;
+    border-radius: 2px !important;
+    font-size: 0.58rem !important;
+    line-height: 1.1 !important;
+    padding: 3px 6px !important;
+    min-height: 0 !important;
+    height: auto !important;
+    display: inline-flex !important;
+    align-items: center !important;
+  }
+  .product-card .stock-pill.stock-in {
+    display: none !important;
+  }
+  .product-card .card-actions {
+    display: grid !important;
+    grid-template-columns: 1fr !important;
+    gap: 6px !important;
+    margin-top: 8px !important;
+  }
+  .product-card .card-actions button[data-action="open-modal"] {
+    display: none !important;
+  }
+  .product-card .card-actions .btn,
+  .product-card .card-actions button {
+    width: 100% !important;
+    min-height: 38px !important;
+    padding: 8px 6px !important;
+    font-size: 0.7rem !important;
+    letter-spacing: 0.14em !important;
+    white-space: nowrap !important;
+    overflow: visible !important;
+    text-overflow: clip !important;
+  }
+}

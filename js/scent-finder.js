@@ -37,6 +37,21 @@
     return score;
   }
 
+  function getFirstImage(raw, productId) {
+    if (typeof getPrimaryProductImage === "function") {
+      return getPrimaryProductImage(raw, productId);
+    }
+    if (Array.isArray(raw)) return raw.filter(Boolean)[0] || "";
+    const str = String(raw || "").trim();
+    if (str.startsWith("[")) {
+      try {
+        const arr = JSON.parse(str);
+        if (Array.isArray(arr) && arr.length) return String(arr[0] || "").trim();
+      } catch (e) {}
+    }
+    return str.split(",")[0].trim();
+  }
+
   function renderResults() {
     const list = (window.STORE_CONFIG && Array.isArray(window.STORE_CONFIG.products))
       ? window.STORE_CONFIG.products
@@ -44,13 +59,14 @@
     if (!list.length) return;
 
     const ranked = [...list]
+      .filter(p => !String(p.id || "").startsWith("tester-pack-"))
       .map(p => ({ p, score: scoreProduct(p) }))
       .sort((a, b) => b.score - a.score)
       .slice(0, 2)
       .map(x => x.p);
 
     resultsEl.innerHTML = ranked.map(p => {
-      const rawImg = Array.isArray(p.image) ? p.image[0] : String(p.image || "").split(",")[0].trim();
+      const rawImg = getFirstImage(p.image, p.id);
       const img = (typeof resolveAssetPath === "function") ? resolveAssetPath(rawImg) : rawImg;
       const price = typeof formatPrice === "function"
         ? formatPrice(p.price)
@@ -123,7 +139,7 @@
         String(p.name || "").toLowerCase().replace(/\s+/g, "-").includes(slug)
       );
       if (match && match.image) {
-        const raw = Array.isArray(match.image) ? match.image[0] : String(match.image).split(",")[0].trim();
+        const raw = getFirstImage(match.image, match.id);
         const url = (typeof resolveAssetPath === "function") ? resolveAssetPath(raw) : raw;
         const img = card.querySelector("img");
         if (img && url) img.src = url;

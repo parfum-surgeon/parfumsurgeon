@@ -13,7 +13,14 @@
 
   function parseImages(raw) {
     if (Array.isArray(raw)) return raw.filter(Boolean);
-    return String(raw || "").split(",").map(s => s.trim()).filter(Boolean);
+    const str = String(raw || "").trim();
+    if (str.startsWith("[")) {
+      try {
+        const arr = JSON.parse(str);
+        if (Array.isArray(arr)) return arr.filter(Boolean);
+      } catch (e) {}
+    }
+    return str.split(",").map(s => s.trim()).filter(Boolean);
   }
 
   function resolveImg(path) {
