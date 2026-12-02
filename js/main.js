@@ -128,15 +128,43 @@ function initTopPromoTicker() {
 }
 
 function initLuxuryAnimations() {
-  // Subtle header elevation on scroll
-  const header = document.querySelector(".site-header, .ad-header");
-  if (header) {
-    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 18);
-    onScroll();
-    window.addEventListener("scroll", onScroll, { passive: true });
+  // 1. Gold top scroll-progress hairline
+  if (!document.getElementById("psScrollProgress")) {
+    const bar = document.createElement("div");
+    bar.id = "psScrollProgress";
+    bar.className = "ps-scroll-progress";
+    document.body.appendChild(bar);
+  }
+  const progressBar = document.getElementById("psScrollProgress");
+
+  // 2. Subtle floating Back-to-Top button
+  let topBtn = document.getElementById("psBackToTop");
+  if (!topBtn) {
+    topBtn = document.createElement("button");
+    topBtn.id = "psBackToTop";
+    topBtn.type = "button";
+    topBtn.className = "ps-back-top";
+    topBtn.setAttribute("aria-label", "Back to top");
+    topBtn.innerHTML = "&#8593;";
+    topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+    document.body.appendChild(topBtn);
   }
 
-  // Cart icon gentle pulse when item added
+  // 3. Header elevation + scroll progress + back-to-top visibility
+  const header = document.querySelector(".site-header, .ad-header");
+  const onScroll = () => {
+    const y = window.scrollY || 0;
+    if (header) header.classList.toggle("is-scrolled", y > 18);
+    if (topBtn) topBtn.classList.toggle("is-visible", y > 520);
+    if (progressBar) {
+      const docH = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      progressBar.style.transform = `scaleX(${Math.min(1, Math.max(0, y / docH))})`;
+    }
+  };
+  onScroll();
+  window.addEventListener("scroll", onScroll, { passive: true });
+
+  // 4. Cart icon gentle pulse when item added
   document.addEventListener("cart:updated", () => {
     document.querySelectorAll(".cart-btn").forEach(btn => {
       btn.classList.remove("cart-pop");
@@ -145,14 +173,23 @@ function initLuxuryAnimations() {
     });
   });
 
-  // Smooth staggered scroll-reveal (respects prefers-reduced-motion)
+  // 5. Smooth staggered scroll-reveal (including dynamically rendered Supabase cards)
   if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
   if (!("IntersectionObserver" in window)) return;
 
-  const targets = document.querySelectorAll(
-    ".tf-campaign-band, .trust-item, .collection-card, .deal-mini-card, .experience-pillar, .ad-feature-box, .ad-pack-card, .faq-item"
-  );
-  if (!targets.length) return;
+  const revealSelector = [
+    ".section-header",
+    ".tf-campaign-band",
+    ".collection-card",
+    ".product-card",
+    ".deal-mini-card",
+    ".experience-pillar",
+    ".review-card",
+    ".review-ranking-summary",
+    ".ad-feature-box",
+    ".ad-pack-card",
+    ".faq-item"
+  ].join(", ");
 
   const observer = new IntersectionObserver((entries, obs) => {
     entries.forEach(entry => {
@@ -161,12 +198,26 @@ function initLuxuryAnimations() {
         obs.unobserve(entry.target);
       }
     });
-  }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+  }, { threshold: 0.08, rootMargin: "0px 0px -24px 0px" });
 
-  targets.forEach((el, idx) => {
-    el.classList.add("ps-reveal");
-    el.style.transitionDelay = `${Math.min((idx % 4) * 65, 220)}ms`;
-    observer.observe(el);
+  const registerReveals = (rootEl = document) => {
+    const nodes = rootEl.querySelectorAll(revealSelector);
+    nodes.forEach((el, idx) => {
+      if (el.dataset.psRevealBound) return;
+      el.dataset.psRevealBound = "1";
+      el.classList.add("ps-reveal");
+      el.style.transitionDelay = `${Math.min((idx % 4) * 55, 180)}ms`;
+      observer.observe(el);
+    });
+  };
+
+  registerReveals(document);
+
+  // Observe dynamic grids (#productGrid, #dealsGrid, #reviewsGrid) so filtered/loaded cards animate cleanly
+  ["productGrid", "dealsGrid", "reviewsGrid", "finderResults"].forEach(id => {
+    const container = document.getElementById(id);
+    if (!container) return;
+    new MutationObserver(() => registerReveals(container)).observe(container, { childList: true });
   });
 }
 
