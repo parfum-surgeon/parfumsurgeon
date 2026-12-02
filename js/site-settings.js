@@ -44,7 +44,7 @@
     }
     if(s.hero_image){
       const hero=document.querySelector('.hero');
-      const nextBg='linear-gradient(90deg,rgba(0,0,0,.72),rgba(0,0,0,.2)),url("'+s.hero_image.replace(/"/g,'%22')+'")';
+      const nextBg='linear-gradient(90deg,rgba(6,6,8,.78) 0%,rgba(6,6,8,.34) 40%,rgba(6,6,8,.04) 68%,rgba(6,6,8,.08) 100%),url("'+s.hero_image.replace(/"/g,'%22')+'")';
       if(hero&&hero.style.backgroundImage!==nextBg)hero.style.backgroundImage=nextBg;
     }
     if(s.tagline)document.querySelectorAll('.hero .eyebrow').forEach(el=>el.textContent='Parfum Surgeon — '+s.tagline);

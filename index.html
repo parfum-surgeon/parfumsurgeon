@@ -29,7 +29,7 @@
   <meta property="og:image"
     content="https://parfumsurgeon.store/assets/logo/parfum-surgeon-logo.png">
   <link rel="icon" href="assets/logo/parfum-surgeon-logo.png">
-  <link rel="stylesheet" href="css/style.css?v=31">
+  <link rel="stylesheet" href="css/style.css?v=34">
   <script>
     try { if (localStorage.getItem('ps_cached_settings_v1')) { document.documentElement.classList.add('ps-hydrating'); setTimeout(function () { document.documentElement.classList.remove('ps-hydrating') }, 400); } } catch (e) { }
   </script>
@@ -87,7 +87,15 @@
       "name": "What payment methods are accepted?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Customers can pay via Cash on Delivery (COD) or direct Meezan Bank transfer at checkout."
+        "text": "Customers can pay via Cash on Delivery (COD), EasyPaisa, or JazzCash at checkout anywhere in Pakistan."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does Parfum Surgeon offer perfume tester packs or 5ml discovery sets in Pakistan?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Yes, Parfum Surgeon offers 5ml Discovery Sets in Pack of 3 (PKR 699) and Pack of 5 (PKR 999) filled with the exact same high-concentration parfum blends so you can test on your skin before ordering a full 50ml bottle."
       }
     },
     {
@@ -164,6 +172,7 @@
         <a href="index.html?filter=all#shop">Shop All</a>
         <a href="index.html?filter=men#shop">Men's</a>
         <a href="index.html?filter=women#shop">Women's</a>
+        <a href="pages/ad-tester-packs.html">Discovery Sets</a>
         <a href="#deals">Deals</a>
         <a href="pages/fragrance-guide.html">Fragrance Guide</a>
         <a href="pages/blog.html">Journal</a>
@@ -177,14 +186,15 @@
 
   <main id="mainContent">
 
-    <section class="hero" aria-label="Parfum Surgeon Featured Hero">
-      <div class="hero-content">
-        <span class="eyebrow">PARFUM SURGEON · 2026</span>
-        <h1 id="storeHeroTitle">GET YOUR FAVOURITE FRAGRANCE HERE.</h1>
-        <p id="storeHeroText">Luxury 50ml fragrances crafted for lasting impressions.</p>
-        <div class="hero-ctas">
-          <a href="index.html?filter=men#shop" class="btn btn-gold">Men's Collection</a>
-          <a href="index.html?filter=women#shop" class="btn btn-outline">Women's Collection</a>
+    <section class="hero tf-hero" aria-label="Parfum Surgeon Featured Hero">
+      <div class="hero-content tf-hero-content">
+        <span class="eyebrow tf-eyebrow">PARFUM SURGEON &middot; PRIVATE COLLECTION</span>
+        <h1 id="storeHeroTitle">THE ART OF SIGNATURE SCENT</h1>
+        <p id="storeHeroText">High-concentration 50ml parfum creations &amp; 5ml discovery sets, crafted for lasting presence.</p>
+        <div class="hero-ctas tf-hero-ctas">
+          <a href="pages/ad-the-antidote.html" class="tf-link-cta">SHOP THE ANTIDOTE</a>
+          <a href="pages/ad-tester-packs.html" class="tf-link-cta tf-link-cta-gold">DISCOVERY SETS</a>
+          <a href="#shop" class="tf-link-cta tf-link-cta-muted">EXPLORE COLLECTION</a>
         </div>
       </div>
     </section>
@@ -197,6 +207,30 @@
         <div class="trust-item"><strong>Luxury Packaging</strong><span>Black &amp; gold gift-ready presentation</span></div>
       </div>
     </div>
+
+    <section class="tf-editorial-stack" aria-label="Featured Campaigns">
+      <article class="tf-campaign-band tf-campaign-women">
+        <div class="tf-campaign-inner">
+          <span class="tf-eyebrow">WOMEN'S SIGNATURE &middot; 50ML PARFUM</span>
+          <h2>THE SERUM</h2>
+          <p>Luminous peony, sparkling fruit, and warm velvet musk. Effortless daytime-to-evening elegance.</p>
+          <div class="tf-hero-ctas">
+            <a href="pages/ad-the-serum.html" class="tf-link-cta">DISCOVER THE SERUM</a>
+            <a href="index.html?filter=women#shop" class="tf-link-cta tf-link-cta-muted">SHOP WOMEN'S</a>
+          </div>
+        </div>
+      </article>
+      <article class="tf-campaign-band tf-campaign-discovery">
+        <div class="tf-campaign-inner">
+          <span class="tf-eyebrow">TRY BEFORE YOU COMMIT &middot; 5ML ATOMIZERS</span>
+          <h2>DISCOVERY SETS</h2>
+          <p>Experience 3 or 5 Parfum Surgeon signature creations in sleek 5ml glass spray vials starting at PKR 699.</p>
+          <div class="tf-hero-ctas">
+            <a href="pages/ad-tester-packs.html" class="tf-link-cta tf-link-cta-gold">SHOP TESTER PACKS</a>
+          </div>
+        </div>
+      </article>
+    </section>
 
     <section class="section collections-showcase" id="collections">
       <div class="container">
@@ -224,7 +258,7 @@
             <img src="assets/deals/discovery-trio-deal.jpg?v=4" alt="Gifting & Perfume Bundles">
             <span class="collection-label">Gifting &amp; Bundles</span>
           </a>
-          <a href="#shop" class="collection-card" data-col-product="tester-pack-5">
+          <a href="pages/ad-tester-packs.html" class="collection-card">
             <img src="tester-pack-5.jpg" alt="5ml Perfume Discovery Sets &amp; Testers">
             <span class="collection-label">5ml Tester Packs</span>
           </a>
@@ -442,7 +476,11 @@
         </details>
         <details class="faq-item">
           <summary>What payment methods do you accept?</summary>
-          <p>You can check out using Cash on Delivery (COD) or direct Meezan Bank transfer.</p>
+          <p>You can check out using Cash on Delivery (COD), EasyPaisa, or JazzCash anywhere in Pakistan.</p>
+        </details>
+        <details class="faq-item">
+          <summary>Do you offer 5ml perfume tester packs / discovery sets?</summary>
+          <p>Yes — our <a href="pages/ad-tester-packs.html" style="color:var(--color-gold);text-decoration:underline;">5ml Discovery Sets</a> are available in Pack of 3 (PKR 699) and Pack of 5 (PKR 999) with Cash on Delivery.</p>
         </details>
         <details class="faq-item">
           <summary>What bottle size are the fragrances?</summary>

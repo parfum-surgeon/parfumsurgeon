@@ -54,13 +54,13 @@ const STORE_CONFIG = {
       description: "Pay in cash when your order is delivered to your doorstep."
     },
     bankTransfer: {
-      enabled: true,
-      label: "Meezan Bank Transfer",
-      bankName: "Meezan Bank",
-      accountHolder: "Noman Ali",
-      accountNumber: "02140107996166",
-      iban: "ADD-YOUR-IBAN-HERE",
-      instructions: "Transfer the exact order total to the account below, then upload your payment receipt or enter the transaction reference. Your order stays 'Pending Verification' until we confirm the payment."
+      enabled: false,
+      label: "Bank Transfer",
+      bankName: "",
+      accountHolder: "",
+      accountNumber: "",
+      iban: "",
+      instructions: ""
     },
     easypaisa: {
       enabled: true,
@@ -89,7 +89,7 @@ const STORE_CONFIG = {
   backend: {
     supabaseUrl: "https://shtksedfchykyfbwjuoo.supabase.co",          // Supabase project URL
     supabaseAnonKey: "sb_publishable_1p3o7U50k5ycXj9NIkwhEw_f5hLtgQZ",      // public publishable key
-    reviewsEnabled: false,    // Set true after creating the Supabase `reviews` table from supabase/schema.sql
+    reviewsEnabled: true,     // Live Supabase reviews + automatic local fallback
     emailjsPublicKey: "",     // EmailJS public key
     emailjsServiceId: "",     // EmailJS service ID
     emailjsCustomerTemplateId: "",  // EmailJS template ID for customer confirmation

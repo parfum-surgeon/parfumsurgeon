@@ -127,11 +127,55 @@ function initTopPromoTicker() {
   }, 3800);
 }
 
+function initLuxuryAnimations() {
+  // Subtle header elevation on scroll
+  const header = document.querySelector(".site-header, .ad-header");
+  if (header) {
+    const onScroll = () => header.classList.toggle("is-scrolled", window.scrollY > 18);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+  }
+
+  // Cart icon gentle pulse when item added
+  document.addEventListener("cart:updated", () => {
+    document.querySelectorAll(".cart-btn").forEach(btn => {
+      btn.classList.remove("cart-pop");
+      void btn.offsetWidth;
+      btn.classList.add("cart-pop");
+    });
+  });
+
+  // Smooth staggered scroll-reveal (respects prefers-reduced-motion)
+  if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  if (!("IntersectionObserver" in window)) return;
+
+  const targets = document.querySelectorAll(
+    ".tf-campaign-band, .trust-item, .collection-card, .deal-mini-card, .experience-pillar, .ad-feature-box, .ad-pack-card, .faq-item"
+  );
+  if (!targets.length) return;
+
+  const observer = new IntersectionObserver((entries, obs) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add("is-visible");
+        obs.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.12, rootMargin: "0px 0px -30px 0px" });
+
+  targets.forEach((el, idx) => {
+    el.classList.add("ps-reveal");
+    el.style.transitionDelay = `${Math.min((idx % 4) * 65, 220)}ms`;
+    observer.observe(el);
+  });
+}
+
 document.addEventListener("DOMContentLoaded", () => {
   initWhatsAppButton();
   initAdaptiveLogo();
   initNavToggle();
   initFooterYear();
   initTopPromoTicker();
+  initLuxuryAnimations();
   Cart.updateHeaderCount();
 });
