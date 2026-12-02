@@ -29,7 +29,7 @@
   <meta property="og:image"
     content="https://parfumsurgeon.store/assets/logo/parfum-surgeon-logo.png">
   <link rel="icon" href="assets/logo/parfum-surgeon-logo.png">
-  <link rel="stylesheet" href="css/style.css?v=35">
+  <link rel="stylesheet" href="css/style.css?v=36">
   <script>
     try { if (localStorage.getItem('ps_cached_settings_v1')) { document.documentElement.classList.add('ps-hydrating'); setTimeout(function () { document.documentElement.classList.remove('ps-hydrating') }, 400); } } catch (e) { }
   </script>
@@ -188,7 +188,7 @@
 
     <section class="hero tf-hero" aria-label="Parfum Surgeon Featured Hero">
       <div class="tf-media-frame">
-        <img class="tf-hero-media" src="assets/deals/hero-tomford-hd.jpg?v=2" alt="Parfum Surgeon THE ANTIDOTE 50ml Luxury Parfum" fetchpriority="high">
+        <img class="tf-hero-media" id="heroBannerImg" src="assets/deals/hero-tomford-hd.jpg?v=2" alt="Parfum Surgeon THE ANTIDOTE 50ml Luxury Parfum" fetchpriority="high">
       </div>
       <div class="hero-content tf-hero-content">
         <span class="eyebrow tf-eyebrow">PARFUM SURGEON &middot; PRIVATE COLLECTION</span>
@@ -202,19 +202,10 @@
       </div>
     </section>
 
-    <div class="trust-strip" aria-label="Store highlights">
-      <div class="container trust-grid">
-        <div class="trust-item"><strong>12+ Hour Lasting</strong><span>High-concentration 50ml blends</span></div>
-        <div class="trust-item"><strong>Nationwide COD</strong><span>Cash on Delivery across Pakistan</span></div>
-        <div class="trust-item"><strong>30-Day Returns</strong><span>Hassle-free exchange window</span></div>
-        <div class="trust-item"><strong>Luxury Packaging</strong><span>Black &amp; gold gift-ready presentation</span></div>
-      </div>
-    </div>
-
     <section class="tf-editorial-stack" aria-label="Featured Campaigns">
       <article class="tf-campaign-band tf-campaign-women">
         <div class="tf-media-frame">
-          <img class="tf-campaign-media" src="assets/deals/campaign-women-hd.jpg?v=2" alt="Parfum Surgeon THE SERUM Women's 50ml Parfum" loading="lazy">
+          <img class="tf-campaign-media" id="campaignWomenImg" src="assets/deals/campaign-women-hd.jpg?v=2" alt="Parfum Surgeon THE SERUM Women's 50ml Parfum" loading="lazy">
         </div>
         <div class="tf-campaign-inner">
           <span class="tf-eyebrow">WOMEN'S SIGNATURE &middot; 50ML PARFUM</span>
@@ -228,7 +219,7 @@
       </article>
       <article class="tf-campaign-band tf-campaign-discovery">
         <div class="tf-media-frame">
-          <img class="tf-campaign-media" src="assets/deals/campaign-discovery-hd.jpg?v=2" alt="Parfum Surgeon 5ml Discovery Set Tester Packs" loading="lazy">
+          <img class="tf-campaign-media" id="campaignDiscoveryImg" src="assets/deals/campaign-discovery-hd.jpg?v=2" alt="Parfum Surgeon 5ml Discovery Set Tester Packs" loading="lazy">
         </div>
         <div class="tf-campaign-inner">
           <span class="tf-eyebrow">TRY BEFORE YOU COMMIT &middot; 5ML ATOMIZERS</span>
@@ -240,6 +231,31 @@
         </div>
       </article>
     </section>
+
+    <div class="trust-marquee" aria-label="Store highlights">
+      <div class="trust-marquee-track">
+        <div class="trust-marquee-group">
+          <span class="tm-item"><strong>12+ HOUR LASTING</strong> &mdash; High-Concentration 50ml Blends</span>
+          <span class="tm-sep" aria-hidden="true">&#9670;</span>
+          <span class="tm-item"><strong>NATIONWIDE COD</strong> &mdash; Cash on Delivery Across Pakistan</span>
+          <span class="tm-sep" aria-hidden="true">&#9670;</span>
+          <span class="tm-item"><strong>30-DAY RETURNS</strong> &mdash; Hassle-Free Exchange Window</span>
+          <span class="tm-sep" aria-hidden="true">&#9670;</span>
+          <span class="tm-item"><strong>LUXURY PACKAGING</strong> &mdash; Black &amp; Gold Gift-Ready Presentation</span>
+          <span class="tm-sep" aria-hidden="true">&#9670;</span>
+        </div>
+        <div class="trust-marquee-group" aria-hidden="true">
+          <span class="tm-item"><strong>12+ HOUR LASTING</strong> &mdash; High-Concentration 50ml Blends</span>
+          <span class="tm-sep">&#9670;</span>
+          <span class="tm-item"><strong>NATIONWIDE COD</strong> &mdash; Cash on Delivery Across Pakistan</span>
+          <span class="tm-sep">&#9670;</span>
+          <span class="tm-item"><strong>30-DAY RETURNS</strong> &mdash; Hassle-Free Exchange Window</span>
+          <span class="tm-sep">&#9670;</span>
+          <span class="tm-item"><strong>LUXURY PACKAGING</strong> &mdash; Black &amp; Gold Gift-Ready Presentation</span>
+          <span class="tm-sep">&#9670;</span>
+        </div>
+      </div>
+    </div>
 
     <section class="section collections-showcase" id="collections">
       <div class="container">
@@ -639,7 +655,7 @@
   </footer>
 
   <script src="config/store-config.js?v=5"></script>
-  <script src="js/site-settings.js?v=2"></script>
+  <script src="js/site-settings.js?v=3"></script>
   <script src="js/wishlist.js?v=1"></script>
   <script src="js/cart.js?v=9"></script>
   <script src="js/products.js?v=12"></script>

@@ -52,6 +52,14 @@
         if(hero&&hero.style.backgroundImage!==nextBg)hero.style.backgroundImage=nextBg;
       }
     }
+    if(s.campaign_women_image){
+      const wImg=document.getElementById('campaignWomenImg');
+      if(wImg&&wImg.getAttribute('src')!==s.campaign_women_image)wImg.src=s.campaign_women_image;
+    }
+    if(s.campaign_discovery_image){
+      const dImg=document.getElementById('campaignDiscoveryImg');
+      if(dImg&&dImg.getAttribute('src')!==s.campaign_discovery_image)dImg.src=s.campaign_discovery_image;
+    }
     if(s.tagline)document.querySelectorAll('.hero .eyebrow').forEach(el=>el.textContent='Parfum Surgeon — '+s.tagline);
     window.__psHiddenImages=s.hidden_product_images||{};
     document.dispatchEvent(new CustomEvent('store:settings-updated',{detail:s}));

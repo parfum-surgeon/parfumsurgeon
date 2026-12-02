@@ -6607,3 +6607,92 @@ button, input, select, textarea,
     text-overflow: clip !important;
   }
 }
+
+/* =====================================================================
+   SLEEK RIGHT-TO-LEFT LUXURY TRUST MARQUEE TICKER
+   ===================================================================== */
+.trust-marquee {
+  background: #0b0b0d;
+  border-top: 1px solid rgba(201, 162, 75, 0.28);
+  border-bottom: 1px solid rgba(201, 162, 75, 0.28);
+  overflow: hidden;
+  width: 100%;
+  padding: 13px 0;
+  position: relative;
+}
+.trust-marquee::before,
+.trust-marquee::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 48px;
+  z-index: 2;
+  pointer-events: none;
+}
+.trust-marquee::before {
+  left: 0;
+  background: linear-gradient(90deg, #0b0b0d 0%, rgba(11, 11, 13, 0) 100%);
+}
+.trust-marquee::after {
+  right: 0;
+  background: linear-gradient(270deg, #0b0b0d 0%, rgba(11, 11, 13, 0) 100%);
+}
+.trust-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: psMarqueeRTL 34s linear infinite;
+  will-change: transform;
+}
+.trust-marquee:hover .trust-marquee-track,
+.trust-marquee:active .trust-marquee-track {
+  animation-play-state: paused;
+}
+.trust-marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+  gap: 28px;
+  padding-right: 28px;
+}
+.tm-item {
+  white-space: nowrap;
+  font-size: 0.78rem;
+  letter-spacing: 0.11em;
+  color: rgba(255, 255, 255, 0.84);
+  font-weight: 400;
+}
+.tm-item strong {
+  color: #e4c878;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+}
+.tm-sep {
+  color: rgba(201, 162, 75, 0.65);
+  font-size: 0.55rem;
+}
+@keyframes psMarqueeRTL {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+@media (max-width: 768px) {
+  .trust-marquee {
+    padding: 11px 0;
+  }
+  .trust-marquee-track {
+    animation-duration: 28s;
+  }
+  .tm-item {
+    font-size: 0.72rem;
+    letter-spacing: 0.08em;
+  }
+  .trust-marquee-group {
+    gap: 20px;
+    padding-right: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trust-marquee-track {
+    animation: none;
+  }
+}
