@@ -1,153 +1,226 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://parfumsurgeon.store/</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/deals/hero-studio-bg.jpg</image:loc>
+      <image:title>Parfum Surgeon Luxury 50ml Perfumes Collection Pakistan</image:title>
+    </image:image>
+  </url>
+
+  <!-- Canonical Static SEO/AEO Product Pages (Crawlable HTML — Zero JS Dependency) -->
+  <url>
+    <loc>https://parfumsurgeon.store/pages/the-antidote.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-antidote.jpg</image:loc>
+      <image:title>THE ANTIDOTE 50ml Men's Woody Amber Parfum by Parfum Surgeon</image:title>
+    </image:image>
   </url>
   <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-antidote</loc>
+    <loc>https://parfumsurgeon.store/pages/the-serum.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-serum.jpg</image:loc>
+      <image:title>THE SERUM 50ml Women's Floral Fruity Parfum by Parfum Surgeon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/the-compound.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-compound.jpg</image:loc>
+      <image:title>THE COMPOUND 50ml Sweet Oriental Parfum by Parfum Surgeon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/the-formula.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-formula.jpg</image:loc>
+      <image:title>THE FORMULA 50ml Fruity Spicy Parfum by Parfum Surgeon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/the-panacea.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-panacea.jpg</image:loc>
+      <image:title>THE PANACEA 50ml Fresh Spicy Parfum by Parfum Surgeon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/the-dosage.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-dosage.jpg</image:loc>
+      <image:title>THE DOSAGE 50ml Fresh Woody Daily Parfum by Parfum Surgeon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/the-catalyst.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-catalyst.jpg</image:loc>
+      <image:title>THE CATALYST 50ml Tobacco Leather Parfum by Parfum Surgeon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/the-elixir.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-elixir.jpg</image:loc>
+      <image:title>THE ELIXIR 50ml Unisex Aromatic Aquatic Parfum by Parfum Surgeon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/the-prescription.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-prescription.jpg</image:loc>
+      <image:title>THE PRESCRIPTION 50ml Spicy Oriental Parfum by Parfum Surgeon</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/the-remedy.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/the-remedy.jpg</image:loc>
+      <image:title>THE REMEDY 50ml Spicy Woody Evening Parfum by Parfum Surgeon</image:title>
+    </image:image>
+  </url>
+
+  <!-- High-Intent Commercial & Discovery Landing Pages -->
+  <url>
+    <loc>https://parfumsurgeon.store/pages/ad-tester-packs.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/tester-pack-5.jpg</image:loc>
+      <image:title>Parfum Surgeon 5ml Perfume Discovery Sets &amp; Tester Packs Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/best-perfumes-under-3500-pakistan.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/mens-perfumes-pakistan.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-catalyst</loc>
+    <loc>https://parfumsurgeon.store/pages/womens-perfumes-pakistan.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-compound</loc>
+    <loc>https://parfumsurgeon.store/pages/long-lasting-perfumes-pakistan.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-dosage</loc>
+    <loc>https://parfumsurgeon.store/pages/ad-the-antidote.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-elixir</loc>
+    <loc>https://parfumsurgeon.store/pages/ad-the-serum.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
   <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-formula</loc>
+    <loc>https://parfumsurgeon.store/pages/ad-the-compound.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
+    <priority>0.85</priority>
   </url>
-  <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-panacea</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-prescription</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-remedy</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/product.html?id=the-serum</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
+
+  <!-- Editorial, Authority & Trust Pages -->
   <url>
     <loc>https://parfumsurgeon.store/pages/fragrance-guide.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.85</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/blog.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/about.html</loc>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/delivery-info.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/contact.html</loc>
-    <changefreq>monthly</changefreq>
-    <priority>0.7</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/pages/delivery-info.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/track-order.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/return-policy.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/privacy-policy.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/terms.html</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
-  <url>
-    <loc>https://parfumsurgeon.store/pages/mens-perfumes-pakistan.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/pages/womens-perfumes-pakistan.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/pages/long-lasting-perfumes-pakistan.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/pages/ad-the-antidote.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/pages/ad-the-serum.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/pages/ad-the-compound.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/pages/ad-tester-packs.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.9</priority>
-  </url>
-  <url>
-    <loc>https://parfumsurgeon.store/pages/best-perfumes-under-3500-pakistan.html</loc>
-    <changefreq>weekly</changefreq>
-    <priority>0.95</priority>
-  </url>
-  <url><loc>https://parfumsurgeon.store/pages/the-antidote.html</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://parfumsurgeon.store/pages/the-prescription.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://parfumsurgeon.store/pages/the-compound.html</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://parfumsurgeon.store/pages/the-dosage.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://parfumsurgeon.store/pages/the-catalyst.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://parfumsurgeon.store/pages/the-elixir.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://parfumsurgeon.store/pages/the-remedy.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://parfumsurgeon.store/pages/the-formula.html</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
-  <url><loc>https://parfumsurgeon.store/pages/the-panacea.html</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
-  <url><loc>https://parfumsurgeon.store/pages/the-serum.html</loc><changefreq>weekly</changefreq><priority>0.95</priority></url>
 </urlset>

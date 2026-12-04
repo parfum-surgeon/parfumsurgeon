@@ -3,7 +3,22 @@ Allow: /
 Disallow: /checkout.html
 Disallow: /admin.html
 
-# Explicit AI & Answer Engine Crawler Access (ChatGPT, Perplexity, Claude, Google AI)
+# Search & AI / Generative Engine Crawlers (SEO + AEO + GEO)
+User-agent: Googlebot
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
+User-agent: Bingbot
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
 User-agent: GPTBot
 Allow: /
 Disallow: /checkout.html
@@ -29,7 +44,12 @@ Allow: /
 Disallow: /checkout.html
 Disallow: /admin.html
 
-User-agent: Google-Extended
+User-agent: anthropic-ai
+Allow: /
+Disallow: /checkout.html
+Disallow: /admin.html
+
+User-agent: Applebot-Extended
 Allow: /
 Disallow: /checkout.html
 Disallow: /admin.html
