@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Parfum Surgeon | Store Dashboard</title>
 <link rel="icon" href="assets/logo/parfum-surgeon-logo.png">
-<link rel="stylesheet" href="css/style.css?v=50"><style>
+<link rel="stylesheet" href="css/style.css?v=51"><style>
 :root{--gold:#c9a45c;--ink:#111}.admin-body{background:#f3efe7;color:#171717;font-family:'Jost','Montserrat','Helvetica Neue',Arial,sans-serif}.shell{max-width:1440px;margin:auto;padding:22px}.top{background:#111;color:#fff;padding:22px 28px;border-bottom:3px solid var(--gold);display:flex;justify-content:space-between;align-items:center;gap:12px}.top h1{font:600 24px 'Jost','Montserrat',sans-serif;letter-spacing:.1em;text-transform:uppercase;margin:0}.top span{color:var(--gold)}.layout{display:grid;grid-template-columns:220px 1fr;gap:18px;margin-top:18px}.side,.panel{background:white;border:1px solid #e5dece;border-radius:10px;padding:18px}.side button{display:block;width:100%;text-align:left;margin:5px 0;background:#fff;color:#222;border:1px solid #eee;padding:13px;border-radius:6px;cursor:pointer}.side button.active,.side button:hover{background:#111;color:#d9b76b}.panel{margin-bottom:16px}.hidden{display:none!important}.btn{background:#c9a45c;color:#111;border:0;padding:11px 16px;border-radius:5px;font-weight:bold;cursor:pointer}.btn.dark{background:#171717;color:#fff}.btn.red{background:#8f2727;color:white}.field{display:flex;flex-direction:column;gap:6px}.field label{font-size:13px;font-weight:bold}.field input,.field textarea,.field select{width:100%;padding:11px;border:1px solid #ccc;border-radius:5px;font:inherit}.field textarea{min-height:100px;resize:vertical}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.grid.three{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.stat{background:#171717;color:white;padding:18px;border-radius:8px}.stat b{display:block;color:#d8b467;font-size:26px;margin-top:8px}.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:720px}th,td{text-align:left;padding:11px;border-bottom:1px solid #ddd}th{background:#151515;color:#d9b76b}.thumb{width:56px;height:68px;object-fit:contain;background:#111;border-radius:5px;vertical-align:middle;margin-right:10px}.preview{width:130px;height:150px;object-fit:contain;background:#111;border-radius:8px}.note{background:#fff7e4;padding:12px;border-left:4px solid var(--gold);margin:12px 0}.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.login{max-width:480px;margin:45px auto}.muted{color:#777;font-size:12px}.status{margin:10px 0;min-height:20px}.section-title{margin:0 0 14px;font:700 24px Georgia}.actions{display:flex;gap:6px;flex-wrap:wrap}@media(max-width:800px){.layout{grid-template-columns:1fr}.side{display:flex;overflow:auto;gap:6px}.side button{min-width:130px}.stats{grid-template-columns:repeat(2,1fr)}.grid,.grid.three{grid-template-columns:1fr}.shell{padding:10px}}
 
 /* Mobile dashboard ergonomics */
@@ -117,11 +117,72 @@ td{border-bottom:1px solid var(--line)}
 .order-tab.active{background:#000!important;color:#fff!important}
 .order-tab span{border-radius:0}
 .order-tab.active span{background:var(--gold)!important;color:#000!important}
+
+/* Maison dashboard: overview */
+.ov-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;margin:4px 0 18px}
+.ov-kicker{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#9a7b45}
+.ov-title{font-size:clamp(22px,3vw,30px);font-weight:400;letter-spacing:.04em;margin:6px 0 4px}
+.ov-sub{margin:0;color:#6b6b6b}
+.ov-actions{display:flex;flex-wrap:wrap;gap:8px}
+.btn.ghost{background:transparent;color:#111;border:1px solid #cfc6b4}
+.btn.ghost:hover{background:#111;color:#fff}
+.ov-kpis{grid-template-columns:repeat(6,minmax(0,1fr))!important}
+.ov-kpis .stat{display:flex;flex-direction:column;gap:6px}
+.ov-kpis .stat span{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:#6b6b6b}
+.ov-kpis .stat b{font-size:clamp(20px,2.2vw,28px);font-weight:400;margin:0}
+.ov-kpis .stat small{color:#8a8a8a;font-size:11px}
+.ov-grid{display:grid;grid-template-columns:1.6fr 1fr;gap:16px;margin-top:16px}
+.ov-wide{grid-column:1/-1}
+.ov-panel-head{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+.ov-panel-head .section-title{margin:0}
+.ov-chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));align-items:end;gap:6px;height:180px;padding-top:8px;border-bottom:1px solid #e4e1dc}
+.ov-bar{position:relative;background:#111;min-height:2px;border-radius:2px 2px 0 0;transition:height .6s ease}
+.ov-bar.today{background:#c9a45c}
+.ov-bar:hover::after{content:attr(data-tip);position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);background:#111;color:#fff;font-size:11px;padding:4px 7px;white-space:nowrap;border-radius:4px;z-index:2}
+.ov-chart-labels{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;margin-top:6px;font-size:10px;color:#8a8a8a;text-align:center}
+.ov-pipeline{display:grid;gap:10px}
+.ov-pipe-row{display:grid;grid-template-columns:110px 1fr 36px;align-items:center;gap:10px;font-size:13px}
+.ov-pipe-track{height:8px;background:#efebe3;border-radius:8px;overflow:hidden}
+.ov-pipe-fill{height:100%;background:#111}
+.ov-pipe-row b{text-align:right;font-weight:500}
+.ov-table{overflow-x:auto}
+.ov-table table{width:100%;border-collapse:collapse;font-size:13px;min-width:560px}
+.ov-table th{text-align:left;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#8a8a8a;font-weight:500;padding:8px 10px;border-bottom:1px solid #e4e1dc}
+.ov-table td{padding:12px 10px;border-bottom:1px solid #f0ece4;vertical-align:middle}
+.ov-table tr:last-child td{border-bottom:0}
+.pill{display:inline-block;padding:3px 9px;border-radius:999px;font-size:11px;background:#efebe3;color:#3b3b3b;white-space:nowrap}
+.pill.Pending{background:#fff4dc;color:#8a5a00}.pill.Confirmed,.pill.Packed{background:#e8eefc;color:#2b4a8b}.pill.Shipped{background:#e6f3f7;color:#1f5f73}.pill.Delivered,.pill.Completed{background:#e6f2ea;color:#2f6b45}.pill.Cancelled{background:#f8e7e7;color:#9b2c2c}
+.ov-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.ov-list li{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding-bottom:10px;border-bottom:1px solid #f0ece4}
+.ov-list li:last-child{border-bottom:0;padding-bottom:0}
+.ov-list .warn{color:#9b2c2c;font-weight:600}
+@media(max-width:1200px){.ov-kpis{grid-template-columns:repeat(3,minmax(0,1fr))!important}}
+@media(max-width:900px){.ov-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.ov-kpis{grid-template-columns:repeat(2,minmax(0,1fr))!important}.ov-actions{width:100%}.ov-actions .btn{flex:1 1 auto;text-align:center}.ov-chart{height:140px;gap:3px}.ov-chart-labels{gap:3px;font-size:9px}.ov-pipe-row{grid-template-columns:90px 1fr 30px}}
 </style></head><body class="admin-body"><div class="shell">
-<header class="top"><div class="admin-brand"><span class="admin-wordmark">PARFUM SURGEON</span><small>STORE CONTROL CENTER</small></div><button id="logout" class="btn hidden">Sign out</button></header>
+<header class="top"><div class="admin-brand"><img src="assets/logo/parfum-surgeon-logo.png" alt="Parfum Surgeon"><small>STORE CONTROL CENTER</small></div><button id="logout" class="btn hidden">Sign out</button></header>
 <section id="login" class="panel login"><h2 class="section-title">Admin Login</h2><p>Sign in with your authorized administrator email.</p><form id="loginForm"><div class="field"><label>Email</label><input id="email" type="email" autocomplete="username" required></div><div class="field" style="margin-top:12px"><label>Password</label><input id="password" type="password" autocomplete="current-password" required></div><button id="loginBtn" type="submit" class="btn" style="margin-top:14px">Sign in</button></form><p id="loginMsg" class="status" role="status"></p></section>
 <div id="app" class="layout hidden"><nav class="side"><button class="active" data-view="overview">Overview</button><button data-view="products">Products &amp; Images</button><button data-view="orders">Orders</button><button data-view="reviews">Reviews</button><button data-view="coupons">Coupons</button><button data-view="journal">Journal / Blog</button><button data-view="content">Website Content</button></nav><main>
-<section id="overview" class="view"><div class="stats"><div class="stat">Products<b id="statProducts">0</b></div><div class="stat">Low / Out of Stock<b id="statLowStock">0</b></div><div class="stat">Orders<b id="statOrders">0</b></div><div class="stat">Pending<b id="statPending">0</b></div><div class="stat">Sales (PKR)<b id="statSales">0</b></div></div><div class="panel" style="margin-top:16px"><h2 class="section-title">Welcome to your store dashboard</h2><p>Manage every perfume, product photo, price, stock level, description, collection, customer review, discount coupon, journal article, homepage text, and customer order from one place.</p><div class="note">Changes saved here update the connected storefront database immediately. Uploading new product photos appends them to your scrollable gallery (existing photos are never deleted unless you click &times; on a thumbnail).</div></div></section>
+<section id="overview" class="view">
+<div class="ov-head"><div><span class="ov-kicker" id="ovDate"></span><h1 class="ov-title" id="ovGreeting">Good day</h1><p class="ov-sub">Here is how Parfum Surgeon is performing.</p></div>
+<div class="ov-actions"><button class="btn" type="button" data-go="products">+ Add product</button><button class="btn dark" type="button" data-go="journal">Write article</button><a class="btn ghost" href="index.html" target="_blank" rel="noopener">View store &#8599;</a></div></div>
+<div class="stats ov-kpis">
+<div class="stat"><span>Revenue (excl. cancelled)</span><b id="statSales">0</b><small id="kpiSalesNote">PKR, last 200 orders</small></div>
+<div class="stat"><span>This month</span><b id="kpiMonth">0</b><small id="kpiMonthNote">PKR</small></div>
+<div class="stat"><span>Orders</span><b id="statOrders">0</b><small id="kpiToday">0 today</small></div>
+<div class="stat"><span>Awaiting action</span><b id="statPending">0</b><small>Pending orders</small></div>
+<div class="stat"><span>Average order</span><b id="kpiAov">0</b><small>PKR</small></div>
+<div class="stat"><span>Products</span><b id="statProducts">0</b><small><span id="statLowStock">0</span> low / out of stock</small></div>
+</div>
+<div class="ov-grid">
+<div class="panel ov-chart-panel"><div class="ov-panel-head"><h2 class="section-title">Sales, last 14 days</h2><span class="muted" id="ovChartTotal"></span></div><div class="ov-chart" id="ovChart" role="img" aria-label="Daily sales for the last 14 days"></div></div>
+<div class="panel"><div class="ov-panel-head"><h2 class="section-title">Order pipeline</h2></div><div id="ovPipeline" class="ov-pipeline"></div></div>
+<div class="panel ov-wide"><div class="ov-panel-head"><h2 class="section-title">Recent orders</h2><button class="btn ghost" type="button" data-go="orders">All orders &rarr;</button></div><div id="ovRecent" class="ov-table"><p class="muted">Loading orders&hellip;</p></div></div>
+<div class="panel"><div class="ov-panel-head"><h2 class="section-title">Best sellers, 30 days</h2></div><ol id="ovTop" class="ov-list"><li class="muted">No sales yet</li></ol></div>
+<div class="panel"><div class="ov-panel-head"><h2 class="section-title">Stock watch</h2><button class="btn ghost" type="button" data-go="products">Manage &rarr;</button></div><ul id="ovStock" class="ov-list"><li class="muted">All products are well stocked</li></ul></div>
+</div>
+<div class="note" style="margin-top:16px">Changes saved in this dashboard update the live storefront immediately. New product photos are added to the gallery; existing photos are only removed when you click &times; on a thumbnail.</div>
+</section>
 <section id="products" class="view hidden"><div class="panel"><div class="row" style="justify-content:space-between"><h2 class="section-title">Products &amp; Tester Packs</h2><div class="row"><button class="btn dark" type="button" id="syncTesterPacks" title="Ensure 3x5ml &amp; 5x5ml Tester Packs are synced to database">↻ Sync Tester Packs</button><button class="btn" id="newProduct">+ Add product</button></div></div><div class="order-tabs" role="tablist" aria-label="Product type filter" style="margin:12px 0 14px"><button type="button" class="order-tab active" data-prod-tab="all">All Products <span id="prodCountAll">0</span></button><button type="button" class="order-tab" data-prod-tab="perfumes">50ml Perfumes <span id="prodCountPerfumes">0</span></button><button type="button" class="order-tab" data-prod-tab="testers">Tester Packs (5ml) <span id="prodCountTesters">0</span></button></div><div class="table-wrap"><table><thead><tr><th>Product</th><th>Price</th><th>Stock</th><th>Collection</th><th>Visible</th><th>Actions</th></tr></thead><tbody id="productRows"></tbody></table></div></div>
 <div class="panel"><h2 class="section-title" id="formTitle">Add / Edit Product</h2><form id="productForm"><div class="grid three">
 <div class="field"><label>Product ID (unique)</label><input id="pId" required placeholder="the-new-perfume"></div><div class="field"><label>Product name</label><input id="pName" required></div><div class="field"><label>Price (PKR)</label><input id="pPrice" type="number" min="0" required></div>
@@ -309,4 +370,53 @@ async function loadBlogPosts(){
 $('blogForm')?.addEventListener('submit',async e=>{e.preventDefault();try{say('blogMsg','Saving...');const title=$('bTitle').value.trim();const slug=title.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,'')+'-'+Date.now().toString(36);const {error}=await db.from('blog_posts').insert({title,slug,category:$('bCat').value.trim()||'Fragrance Guide',excerpt:$('bExcerpt').value.trim(),content:$('bContent').value.trim(),is_published:$('bPub').checked});if(error)throw error;$('blogForm').reset();say('blogMsg','Article saved.');loadBlogPosts()}catch(err){say('blogMsg',err.message)}});
 
 db.auth.getSession().then(({data})=>{if(data.session)enter().catch(e=>say('loginMsg',e.message))});
-</script></body></html>
+</script>
+<script>
+/* Overview dashboard: derived from the same products/orders already loaded above. */
+(function(){
+ const money=n=>Math.round(n).toLocaleString('en-PK');
+ const e=t=>String(t==null?'':t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+ const day=d=>{const x=new Date(d);x.setHours(0,0,0,0);return x.getTime()};
+ function header(){const now=new Date();const h=now.getHours();const g=h<12?'Good morning':h<17?'Good afternoon':'Good evening';const el=document.getElementById('ovGreeting');if(el)el.textContent=g;const d=document.getElementById('ovDate');if(d)d.textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}
+ window.renderOverview=function(){
+  header();
+  const orders=(typeof orderCache!=='undefined'?orderCache:[])||[];
+  const prods=(typeof products!=='undefined'?products:[])||[];
+  const live=orders.filter(o=>o.order_status!=='Cancelled');
+  const total=live.reduce((n,o)=>n+Number(o.grand_total||0),0);
+  const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v};
+  set('statSales',money(total));set('statOrders',orders.length);set('statPending',orders.filter(o=>o.order_status==='Pending').length);set('statProducts',prods.length);set('statLowStock',prods.filter(p=>Number(p.stock||0)<=5).length);
+  const now=new Date();const mStart=new Date(now.getFullYear(),now.getMonth(),1).getTime();
+  set('kpiMonth',money(live.filter(o=>new Date(o.created_at).getTime()>=mStart).reduce((n,o)=>n+Number(o.grand_total||0),0)));
+  set('kpiMonthNote','PKR, '+now.toLocaleDateString('en-GB',{month:'long'}));
+  const today=day(now);set('kpiToday',orders.filter(o=>day(o.created_at)===today).length+' today');
+  set('kpiAov',live.length?money(total/live.length):'0');
+  // chart
+  const days=[...Array(14)].map((_,i)=>today-(13-i)*864e5);
+  const sums=days.map(d=>live.filter(o=>day(o.created_at)===d).reduce((n,o)=>n+Number(o.grand_total||0),0));
+  const max=Math.max(1,...sums);const chart=document.getElementById('ovChart');
+  if(chart){chart.innerHTML=sums.map((v,i)=>'<div class="ov-bar'+(i===13?' today':'')+'" style="height:'+Math.max(1,v/max*100)+'%" data-tip="'+new Date(days[i]).toLocaleDateString('en-GB',{day:'numeric',month:'short'})+': PKR '+money(v)+'"></div>').join('');
+   let lab=chart.nextElementSibling;if(!lab||!lab.classList.contains('ov-chart-labels')){lab=document.createElement('div');lab.className='ov-chart-labels';chart.after(lab)}
+   lab.innerHTML=days.map((d,i)=>'<span>'+(i%2===1||i===13?new Date(d).getDate():'')+'</span>').join('');}
+  set('ovChartTotal','PKR '+money(sums.reduce((a,b)=>a+b,0)));
+  // pipeline
+  const st=['Pending','Confirmed','Packed','Shipped','Delivered','Cancelled'];const cnt=st.map(s=>orders.filter(o=>(o.order_status||'Pending')===s||(s==='Delivered'&&o.order_status==='Completed')).length);const cmax=Math.max(1,...cnt);
+  const pipe=document.getElementById('ovPipeline');if(pipe)pipe.innerHTML=st.map((s,i)=>'<div class="ov-pipe-row"><span>'+s+'</span><div class="ov-pipe-track"><div class="ov-pipe-fill" style="width:'+(cnt[i]/cmax*100)+'%"></div></div><b>'+cnt[i]+'</b></div>').join('');
+  // recent
+  const rec=document.getElementById('ovRecent');
+  if(rec)rec.innerHTML=orders.length?'<table><thead><tr><th>Order</th><th>Customer</th><th>City</th><th>Date</th><th>Total</th><th>Status</th></tr></thead><tbody>'+orders.slice(0,6).map(o=>'<tr><td><strong>'+e(o.order_id)+'</strong></td><td>'+e(o.customer_name)+'</td><td>'+e(o.city)+'</td><td>'+(o.created_at?new Date(o.created_at).toLocaleDateString('en-GB',{day:'numeric',month:'short'}):'')+'</td><td>PKR '+money(Number(o.grand_total||0))+'</td><td><span class="pill '+e(o.order_status||'Pending')+'">'+e(o.order_status||'Pending')+'</span></td></tr>').join('')+'</tbody></table>':'<p class="muted">No orders yet.</p>';
+  // top sellers
+  const since=today-30*864e5;const tally={};live.filter(o=>new Date(o.created_at).getTime()>=since).forEach(o=>(Array.isArray(o.items)?o.items:[]).forEach(i=>{const k=i.name||i.id||'Item';tally[k]=(tally[k]||0)+Number(i.qty||0)}));
+  const top=Object.entries(tally).sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const tl=document.getElementById('ovTop');if(tl)tl.innerHTML=top.length?top.map(([n,q],i)=>'<li><span>'+(i+1)+'. '+e(n)+'</span><b>'+q+' sold</b></li>').join(''):'<li class="muted">No sales in the last 30 days</li>';
+  // stock
+  const low=prods.filter(p=>Number(p.stock||0)<=5).sort((a,b)=>Number(a.stock||0)-Number(b.stock||0));
+  const sl=document.getElementById('ovStock');if(sl)sl.innerHTML=low.length?low.map(p=>'<li><span>'+e(p.name)+'</span><span class="'+(Number(p.stock||0)===0?'warn':'')+'">'+(Number(p.stock||0)===0?'Out of stock':Number(p.stock)+' left')+'</span></li>').join(''):'<li class="muted">All products are well stocked</li>';
+ };
+ try{const _lo=loadOrders;loadOrders=async function(){const r=await _lo.apply(this,arguments);try{renderOverview()}catch(err){}return r}}catch(err){}
+ try{const _lp=loadProducts;loadProducts=async function(){const r=await _lp.apply(this,arguments);try{renderOverview()}catch(err){}return r}}catch(err){}
+ document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const t=document.querySelector('.side [data-view="'+b.dataset.go+'"]');if(t){t.click();window.scrollTo({top:0,behavior:'smooth'})}}));
+ header();
+})();
+</script>
+</body></html>

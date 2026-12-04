@@ -3,11 +3,11 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://parfumsurgeon.store/</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://parfumsurgeon.store/assets/deals/hero-studio-bg.jpg</image:loc>
+      <image:loc>https://parfumsurgeon.store/assets/films/hero-film.jpg</image:loc>
       <image:title>Parfum Surgeon Luxury 50ml Perfumes Collection Pakistan</image:title>
     </image:image>
   </url>
@@ -15,7 +15,7 @@
   <!-- Canonical Static SEO/AEO Product Pages (Crawlable HTML — Zero JS Dependency) -->
   <url>
     <loc>https://parfumsurgeon.store/pages/the-antidote.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -25,7 +25,7 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/the-serum.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -35,7 +35,7 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/the-compound.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -45,7 +45,7 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/the-formula.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -55,7 +55,7 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/the-panacea.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -65,7 +65,7 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/the-dosage.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -75,7 +75,7 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/the-catalyst.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -85,7 +85,7 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/the-elixir.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -95,7 +95,7 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/the-prescription.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -105,7 +105,7 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/the-remedy.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <image:image>
@@ -117,7 +117,7 @@
   <!-- High-Intent Commercial & Discovery Landing Pages -->
   <url>
     <loc>https://parfumsurgeon.store/pages/ad-tester-packs.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
     <image:image>
@@ -127,43 +127,43 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/best-perfumes-under-3500-pakistan.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.95</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/mens-perfumes-pakistan.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/womens-perfumes-pakistan.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/long-lasting-perfumes-pakistan.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/ad-the-antidote.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/ad-the-serum.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/ad-the-compound.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
@@ -171,56 +171,138 @@
   <!-- Editorial, Authority & Trust Pages -->
   <url>
     <loc>https://parfumsurgeon.store/pages/fragrance-guide.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/blog.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/about.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/delivery-info.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/contact.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/track-order.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/return-policy.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/privacy-policy.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/terms.html</loc>
-    <lastmod>2026-12-04</lastmod>
+    <lastmod>2026-12-05</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.5</priority>
+  </url>
+
+  <!-- The Journal -->
+  <url>
+    <loc>https://parfumsurgeon.store/pages/journal/how-to-choose-a-signature-scent.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/lifestyle/tailoring.jpg</image:loc>
+      <image:title>How to Choose a Signature Scent</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/journal/perfume-notes-explained.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/notes/jasmine.jpg</image:loc>
+      <image:title>Top, Heart and Base Notes, Explained</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/journal/how-to-make-perfume-last-longer.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/lifestyle/lahore-dusk.jpg</image:loc>
+      <image:title>How to Make Perfume Last in Pakistan's Heat</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/journal/best-perfumes-for-weddings-in-pakistan.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/lifestyle/celebration.jpg</image:loc>
+      <image:title>What to Wear to a Wedding: Perfumes for Every Function</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/journal/fragrance-families-explained.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/notes/oud.jpg</image:loc>
+      <image:title>Woody, Oriental, Fresh and Floral: The Fragrance Families</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/journal/parfum-vs-eau-de-parfum.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/notes/amber.jpg</image:loc>
+      <image:title>Parfum, Eau de Parfum, Eau de Toilette: What the Labels Mean</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/journal/perfume-gifting-guide.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/lifestyle/gifting.jpg</image:loc>
+      <image:title>The Art of Giving Fragrance</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/journal/how-to-layer-and-wear-perfume.html</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/notes/rose.jpg</image:loc>
+      <image:title>How to Wear Perfume: A Ritual in Five Steps</image:title>
+    </image:image>
   </url>
 </urlset>
