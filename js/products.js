@@ -98,6 +98,12 @@ function normalizeStoreProduct(p, fallback = {}) {
   };
 }
 
+// Parfums lead the catalogue; 5ml discovery sets follow.
+function sortCatalog(list) {
+  const isSet = p => String(p && p.id || "").startsWith("tester-pack-");
+  return (list || []).slice().sort((a, b) => Number(isSet(a)) - Number(isSet(b)));
+}
+
 const PRODUCTS_CACHE_KEY = "ps_cached_products_v2";
 
 function readCachedProducts() {
@@ -125,13 +131,13 @@ async function loadStoreProducts() {
 
   if (cached) {
     const localMap = new Map(localProducts.map(p => [p.id, p]));
-    STORE_CONFIG.products = cached.map(p => normalizeStoreProduct(p, localMap.get(String(p.id)) || {}));
+    STORE_CONFIG.products = sortCatalog(cached.map(p => normalizeStoreProduct(p, localMap.get(String(p.id)) || {})));
     renderProductGrid();
     renderSignatureGrid();
     renderDealsSection();
     updateCatalogStructuredData(STORE_CONFIG.products);
   } else if (!hasBackend) {
-    STORE_CONFIG.products = localProducts;
+    STORE_CONFIG.products = sortCatalog(localProducts);
     renderProductGrid();
     renderSignatureGrid();
     renderDealsSection();
@@ -159,9 +165,10 @@ async function loadStoreProducts() {
         nextProducts.push(lp);
       }
     });
-    writeCachedProducts(nextProducts);
-    if (JSON.stringify(nextProducts) !== JSON.stringify(STORE_CONFIG.products)) {
-      STORE_CONFIG.products = nextProducts;
+    const sortedProducts = sortCatalog(nextProducts);
+    writeCachedProducts(sortedProducts);
+    if (JSON.stringify(sortedProducts) !== JSON.stringify(STORE_CONFIG.products)) {
+      STORE_CONFIG.products = sortedProducts;
       renderProductGrid();
       renderSignatureGrid();
       renderDealsSection();
@@ -172,7 +179,7 @@ async function loadStoreProducts() {
   } catch (e) {
     console.error("Product API unavailable; showing built-in catalogue:", e);
     if (!cached) {
-      STORE_CONFIG.products = localProducts;
+      STORE_CONFIG.products = sortCatalog(localProducts);
       renderProductGrid();
       renderSignatureGrid();
       renderDealsSection();
@@ -327,7 +334,7 @@ function productCardHTML(p, index = 0) {
     : stockInfo.lowStock
       ? `<span class="card-badge card-badge-low">${stockInfo.label}</span>`
       : savePct >= 5
-        ? `<span class="card-badge">Save ${savePct}%</span>`
+        ? `<span class="card-badge">&minus;${savePct}%</span>`
         : (index < 2 ? '<span class="card-badge">Bestseller</span>' : "");
   const galleryControls = hasMulti ? `
         <button type="button" class="card-gallery-arrow prev" data-card-prev aria-label="Previous photo">&#10094;</button>
@@ -346,15 +353,14 @@ function productCardHTML(p, index = 0) {
           <span class="tag tag-size">${p.size || "50ml"}</span>
           <span class="stock-pill ${stockInfo.cls}">${stockInfo.label}</span>
         </div>
-        <h3><a href="${String(p.id).startsWith("tester-pack-") ? "pages/ad-tester-packs.html" : `pages/${encodeURIComponent(p.id)}.html`}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
+        <h3><a href="${String(p.id).startsWith("tester-pack-") ? "pages/ad-tester-packs.html" : `pages/${encodeURIComponent(p.id)}.html`}">${p.name}</a></h3>
         <p class="short-desc">${p.shortDescription || ""}</p>
         <div class="price-row-card">
           <span class="price">${Cart.formatPrice(p.price)}</span>
           ${comparePrice > p.price ? `<span class="compare-price">${Cart.formatPrice(comparePrice)}</span>` : ""}
         </div>
         <div class="card-actions">
-          <button class="btn btn-outline-dark" style="border:1px solid #000;color:#000;" data-action="open-modal">Details</button>
-          <button class="btn btn-outline-dark" data-action="add-cart" ${stockInfo.outOfStock ? "disabled" : ""}>${stockInfo.outOfStock ? "Sold Out" : "Add to Cart"}</button>
+          <button class="btn btn-outline-dark" data-action="add-cart" ${stockInfo.outOfStock ? "disabled" : ""}>${stockInfo.outOfStock ? "Sold Out" : "Add to Bag"}</button>
           <button class="btn btn-gold" data-action="buy-now" ${stockInfo.outOfStock ? "disabled" : ""}>Buy Now</button>
         </div>
       </div>

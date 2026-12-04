@@ -36,7 +36,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="css/style.css?v=43">
+  <link rel="stylesheet" href="css/style.css?v=50">
   <script>
     try { if (localStorage.getItem('ps_cached_settings_v1')) { document.documentElement.classList.add('ps-hydrating'); setTimeout(function () { document.documentElement.classList.remove('ps-hydrating') }, 400); } } catch (e) { }
   </script>
@@ -217,7 +217,7 @@
 </script>
 </head>
 
-<body>
+<body class="page-home">
   <a href="#mainContent" class="skip-link">Skip to content</a>
 
   <div class="top-promo-bar" role="region" aria-label="Store Announcement">
@@ -268,20 +268,25 @@
 
   <main id="mainContent">
 
-    <section class="hero tf-hero" aria-label="Parfum Surgeon Featured Hero">
+    <section class="hero tf-hero" aria-label="Parfum Surgeon campaign film">
       <div class="tf-media-frame">
-        <img class="tf-hero-media" id="heroBannerImg" src="assets/deals/hero-tomford-hd.jpg?v=2" alt="Parfum Surgeon THE ANTIDOTE 50ml Luxury Parfum" fetchpriority="high">
+        <video class="tf-hero-media ps-film" id="heroFilm" muted loop playsinline preload="metadata"
+          poster="assets/films/hero-film.jpg"
+          data-src-desktop="assets/films/hero-film.mp4" data-src-mobile="assets/films/hero-film-mobile.mp4"
+          data-poster-mobile="assets/films/hero-film-mobile.jpg" aria-hidden="true"></video>
+        <img class="tf-hero-media" id="heroBannerImg" src="assets/deals/hero-tomford-hd.jpg?v=2" alt="Parfum Surgeon THE ANTIDOTE 50ml Luxury Parfum" fetchpriority="high" hidden>
       </div>
       <div class="hero-content tf-hero-content">
         <span class="eyebrow tf-eyebrow">PARFUM SURGEON &middot; PRIVATE COLLECTION</span>
         <h1 id="storeHeroTitle">THE ART OF SIGNATURE SCENT</h1>
         <p id="storeHeroText">High-concentration 50ml parfum creations &amp; 5ml discovery sets, crafted for lasting presence.</p>
         <div class="hero-ctas tf-hero-ctas">
-          <a href="pages/ad-the-antidote.html" class="tf-link-cta">SHOP THE ANTIDOTE</a>
-          <a href="pages/ad-tester-packs.html" class="tf-link-cta tf-link-cta-gold">DISCOVERY SETS</a>
-          <a href="#shop" class="tf-link-cta tf-link-cta-muted">EXPLORE COLLECTION</a>
+          <a href="pages/the-antidote.html" class="tf-link-cta">DISCOVER THE ANTIDOTE</a>
+          <a href="#shop" class="tf-link-cta">SHOP THE COLLECTION</a>
         </div>
       </div>
+      <button type="button" class="ps-film-toggle" data-film-toggle="heroFilm" aria-label="Pause campaign film">Pause</button>
+      <span class="ps-scroll-cue" aria-hidden="true"></span>
     </section>
 
     <section class="tf-editorial-stack" aria-label="Featured Campaigns">
@@ -290,12 +295,12 @@
           <img class="tf-campaign-media" id="campaignWomenImg" src="assets/deals/campaign-women-hd.jpg?v=2" alt="Parfum Surgeon THE SERUM Women's 50ml Parfum" loading="lazy">
         </div>
         <div class="tf-campaign-inner">
-          <span class="tf-eyebrow">WOMEN'S SIGNATURE &middot; 50ML PARFUM</span>
+          <span class="tf-eyebrow">FOR HER &middot; 50ML PARFUM</span>
           <h2>THE SERUM</h2>
           <p>Luminous peony, sparkling fruit, and warm velvet musk. Effortless daytime-to-evening elegance.</p>
           <div class="tf-hero-ctas">
-            <a href="pages/ad-the-serum.html" class="tf-link-cta">DISCOVER THE SERUM</a>
-            <a href="index.html?filter=women#shop" class="tf-link-cta tf-link-cta-muted">SHOP WOMEN'S</a>
+            <a href="pages/the-serum.html" class="tf-link-cta">DISCOVER THE SERUM</a>
+            <a href="index.html?filter=women#shop" class="tf-link-cta">SHOP WOMEN'S</a>
           </div>
         </div>
       </article>
@@ -304,11 +309,11 @@
           <img class="tf-campaign-media" id="campaignDiscoveryImg" src="assets/deals/campaign-discovery-hd.jpg?v=2" alt="Parfum Surgeon 5ml Discovery Set Tester Packs" loading="lazy">
         </div>
         <div class="tf-campaign-inner">
-          <span class="tf-eyebrow">TRY BEFORE YOU COMMIT &middot; 5ML ATOMIZERS</span>
+          <span class="tf-eyebrow">5ML ATOMIZERS &middot; FROM PKR 699</span>
           <h2>DISCOVERY SETS</h2>
           <p>Experience 3 or 5 Parfum Surgeon signature creations in sleek 5ml glass spray vials starting at PKR 699.</p>
           <div class="tf-hero-ctas">
-            <a href="pages/ad-tester-packs.html" class="tf-link-cta tf-link-cta-gold">SHOP TESTER PACKS</a>
+            <a href="pages/ad-tester-packs.html" class="tf-link-cta">SHOP DISCOVERY SETS</a>
           </div>
         </div>
       </article>
@@ -317,32 +322,79 @@
     <div class="trust-marquee" aria-label="Store highlights">
       <div class="trust-marquee-track">
         <div class="trust-marquee-group">
-          <span class="tm-item"><strong>12+ HOUR LASTING</strong> &mdash; High-Concentration 50ml Blends</span>
+          <span class="tm-item"><strong>12+ HOUR LASTING</strong> High-Concentration 50ml Blends</span>
           <span class="tm-sep" aria-hidden="true">&#9670;</span>
-          <span class="tm-item"><strong>NATIONWIDE COD</strong> &mdash; Cash on Delivery Across Pakistan</span>
+          <span class="tm-item"><strong>NATIONWIDE COD</strong> Cash on Delivery Across Pakistan</span>
           <span class="tm-sep" aria-hidden="true">&#9670;</span>
-          <span class="tm-item"><strong>30-DAY RETURNS</strong> &mdash; Hassle-Free Exchange Window</span>
+          <span class="tm-item"><strong>30-DAY RETURNS</strong> Hassle-Free Exchange Window</span>
           <span class="tm-sep" aria-hidden="true">&#9670;</span>
-          <span class="tm-item"><strong>LUXURY PACKAGING</strong> &mdash; Black &amp; Gold Gift-Ready Presentation</span>
+          <span class="tm-item"><strong>LUXURY PACKAGING</strong> Black &amp; Gold Gift-Ready Presentation</span>
           <span class="tm-sep" aria-hidden="true">&#9670;</span>
         </div>
         <div class="trust-marquee-group" aria-hidden="true">
-          <span class="tm-item"><strong>12+ HOUR LASTING</strong> &mdash; High-Concentration 50ml Blends</span>
+          <span class="tm-item"><strong>12+ HOUR LASTING</strong> High-Concentration 50ml Blends</span>
           <span class="tm-sep">&#9670;</span>
-          <span class="tm-item"><strong>NATIONWIDE COD</strong> &mdash; Cash on Delivery Across Pakistan</span>
+          <span class="tm-item"><strong>NATIONWIDE COD</strong> Cash on Delivery Across Pakistan</span>
           <span class="tm-sep">&#9670;</span>
-          <span class="tm-item"><strong>30-DAY RETURNS</strong> &mdash; Hassle-Free Exchange Window</span>
+          <span class="tm-item"><strong>30-DAY RETURNS</strong> Hassle-Free Exchange Window</span>
           <span class="tm-sep">&#9670;</span>
-          <span class="tm-item"><strong>LUXURY PACKAGING</strong> &mdash; Black &amp; Gold Gift-Ready Presentation</span>
+          <span class="tm-item"><strong>LUXURY PACKAGING</strong> Black &amp; Gold Gift-Ready Presentation</span>
           <span class="tm-sep">&#9670;</span>
         </div>
       </div>
     </div>
 
+    <section class="section shop-section-clean" id="shop">
+      <div class="container">
+        <div class="section-header">
+          <span class="eyebrow">The Collection</span>
+          <h2>Signature Parfums</h2>
+          <p>Ten high-concentration 50ml compositions, made to be remembered.</p>
+        </div>
+
+        <div class="shop-controls">
+          <div class="filter-group">
+            <button class="filter-btn active" data-filter="all">All</button>
+            <button class="filter-btn" data-filter="men">Men</button>
+            <button class="filter-btn" data-filter="women">Women</button>
+            <button class="filter-btn" data-filter="unisex">Unisex</button>
+          </div>
+          <div class="search-box">
+            <input type="search" id="productSearch" placeholder="Search perfumes...">
+          </div>
+        </div>
+
+        <div class="mood-chips" id="moodChips" aria-label="Filter by scent profile">
+          <button type="button" class="mood-chip active" data-mood="all">All Notes</button>
+          <button type="button" class="mood-chip" data-mood="woody">Woody &amp; Spicy</button>
+          <button type="button" class="mood-chip" data-mood="fresh">Fresh &amp; Citrus</button>
+          <button type="button" class="mood-chip" data-mood="amber">Amber &amp; Oriental</button>
+          <button type="button" class="mood-chip" data-mood="floral">Floral &amp; Sweet</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <section class="ps-film-band" aria-label="Discovery set film">
+      <div class="tf-media-frame">
+        <video class="ps-film" id="discoveryFilm" muted loop playsinline preload="none"
+          poster="assets/films/discovery-film.jpg" data-src-desktop="assets/films/discovery-film.mp4" aria-hidden="true"></video>
+      </div>
+      <div class="ps-film-copy">
+        <span class="tf-eyebrow">THE DISCOVERY SET</span>
+        <h2>Five signatures.<br>One ritual.</h2>
+        <p>Every Parfum Surgeon creation in 5ml glass atomizers &mdash; the same high-concentration blends, made to be lived in before you choose your full bottle.</p>
+        <a href="pages/ad-tester-packs.html" class="btn">Explore Discovery Sets</a>
+      </div>
+      <button type="button" class="ps-film-toggle" data-film-toggle="discoveryFilm" aria-label="Pause discovery film">Pause</button>
+    </section>
+
     <section class="section collections-showcase" id="collections">
       <div class="container">
         <div class="section-header">
-          <h2>TOP PERFUME COLLECTIONS</h2>
+          <span class="eyebrow">Shop By</span>
+          <h2>Mood &amp; Occasion</h2>
         </div>
         <div class="collections-row" id="collectionsRow">
           <a href="#shop" class="collection-card" data-col-filter="men" data-col-product="the-antidote">
@@ -370,37 +422,6 @@
             <span class="collection-label">5ml Tester Packs</span>
           </a>
         </div>
-      </div>
-    </section>
-
-    <section class="section shop-section-clean" id="shop">
-      <div class="container">
-        <div class="section-header">
-          <h2>OUR BEST SELLERS</h2>
-          <p>Perfumes crafted to make every entrance unforgettable</p>
-        </div>
-
-        <div class="shop-controls">
-          <div class="filter-group">
-            <button class="filter-btn active" data-filter="all">All Products</button>
-            <button class="filter-btn" data-filter="men">Men's Perfumes</button>
-            <button class="filter-btn" data-filter="women">Women's Perfumes</button>
-            <button class="filter-btn" data-filter="unisex">Unisex</button>
-          </div>
-          <div class="search-box">
-            <input type="search" id="productSearch" placeholder="Search perfumes...">
-          </div>
-        </div>
-
-        <div class="mood-chips" id="moodChips" aria-label="Filter by scent profile">
-          <button type="button" class="mood-chip active" data-mood="all">All Notes</button>
-          <button type="button" class="mood-chip" data-mood="woody">Woody &amp; Spicy</button>
-          <button type="button" class="mood-chip" data-mood="fresh">Fresh &amp; Citrus</button>
-          <button type="button" class="mood-chip" data-mood="amber">Amber &amp; Oriental</button>
-          <button type="button" class="mood-chip" data-mood="floral">Floral &amp; Sweet</button>
-        </div>
-
-        <div class="product-grid" id="productGrid"></div>
       </div>
     </section>
 
@@ -737,14 +758,15 @@
   </footer>
 
   <script src="config/store-config.js?v=5"></script>
-  <script src="js/site-settings.js?v=3"></script>
+  <script src="js/site-settings.js?v=4"></script>
   <script src="js/wishlist.js?v=1"></script>
   <script src="js/cart.js?v=9"></script>
-  <script src="js/products.js?v=12"></script>
+  <script src="js/products.js?v=13"></script>
   <script src="js/scent-finder.js?v=3"></script>
   <script src="js/reviews.js?v=1"></script>
   <script src="js/analytics.js?v=1"></script>
-  <script src="js/main.js?v=6"></script>
+  <script src="js/main.js?v=7"></script>
+  <script src="js/films.js?v=1"></script>
 </body>
 
 </html>

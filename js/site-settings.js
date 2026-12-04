@@ -42,8 +42,8 @@
       const w=document.getElementById('whatsappFloat');
       if(w){w.href='https://wa.me/'+s.whatsapp_number.replace(/\D/g,'');w.style.display='flex'}
     }
-    if(s.hero_image){
-      const heroImg=document.querySelector('.tf-hero-media');
+    if(s.hero_image && !document.getElementById('heroFilm')){
+      const heroImg=document.querySelector('img.tf-hero-media');
       if(heroImg){
         if(heroImg.getAttribute('src')!==s.hero_image)heroImg.src=s.hero_image;
       }else{

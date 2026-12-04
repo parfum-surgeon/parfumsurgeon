@@ -13,7 +13,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
-  <link rel="stylesheet" href="../css/style.css?v=42">
+  <link rel="stylesheet" href="../css/style.css?v=50">
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -64,7 +64,7 @@
   <script src="../config/store-config.js"></script>
   <script src="../js/wishlist.js?v=1"></script>
   <script src="../js/cart.js?v=8"></script>
-  <script src="../js/main.js?v=6"></script>
+  <script src="../js/main.js?v=7"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const grid = document.getElementById("catProductGrid");
@@ -73,12 +73,12 @@
         const raw = Array.isArray(p.image) ? p.image[0] : String(p.image || "").split(",")[0].trim();
         const img = raw.startsWith("http") ? raw : `../${raw}`;
         return `
-          <article class="product-card" style="padding:16px;">
+          <article class="product-card">
             <a href="../product.html?id=${encodeURIComponent(p.id)}" class="product-image" style="display:block;"><img src="${img}" alt="${p.name} men's perfume Pakistan" loading="lazy"></a>
-            <div class="product-body" style="padding:12px 0 0;">
+            <div class="product-body">
               <h3><a href="../product.html?id=${encodeURIComponent(p.id)}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
               <p style="font-size:0.86rem;color:#52525b;">${p.shortDescription || ""}</p>
-              <div class="product-price" style="font-weight:700;margin-bottom:10px;">PKR ${Number(p.price || 0).toLocaleString("en-PK")}</div>
+              <div class="product-price" style="margin-bottom:14px;">PKR ${Number(p.price || 0).toLocaleString("en-PK")}</div>
               <div style="display:flex;gap:8px;">
                 <a href="../product.html?id=${encodeURIComponent(p.id)}" class="btn btn-outline" style="color:#0b0b0c;border-color:#0b0b0c;flex:1;text-align:center;">Notes</a>
                 <button type="button" class="btn btn-gold cat-buy" data-id="${p.id}" style="flex:1;">Buy Now</button>
