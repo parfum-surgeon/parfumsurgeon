@@ -43,7 +43,7 @@ def head(r, title, desc, path, image, og_type="website", schema=(), extra=""):
 def header(r, active=""):
     def a(href, label, key):
         cls = ' class="active"' if key == active else ""
-        return f'<a href="{r}{href}"{cls}>{label}</a>'
+        return f'<a href="{href if href.startswith("/") else r + href}"{cls}>{label}</a>'
     return f'''<body class="ps-editorial">
   <a class="ps-skip" href="#main">Skip to content</a>
   <div class="top-promo-bar">Cash on Delivery across Pakistan &nbsp;&bull;&nbsp; Parfum concentration, 12+ hour longevity</div>
@@ -125,7 +125,7 @@ def footer(r, scripts=()):
     </div>
   </footer>
 
-  <script src="{r}config/store-config.js?v=6"></script>
+  <script src="{r}config/store-config.js?v=7"></script>
   <script src="{r}js/site-settings.js?v=4"></script>
   <script src="{r}js/wishlist.js?v=1"></script>
   <script src="{r}js/cart.js?v=9"></script>

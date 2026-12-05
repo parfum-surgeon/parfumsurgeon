@@ -5,14 +5,13 @@ GOLD = {'serum', 'elixir'}
 SITE = 'https://parfumsurgeon.store'
 def shots(pid):
     n = 'THE ' + pid.upper(); d = f'assets/products/the-{pid}/'
-    last = ('04-cap.jpg', f'{n}: hand-polished gold cap, embossed crest', 'The Gold Cap') if pid in GOLD else \
-           ('04-presentation.jpg', f'{n} resting in its black satin presentation box', 'The Presentation')
-    return [(d + '01-hero.jpg', f'{n} 50ml Parfum bottle, Parfum Surgeon', 'The Bottle'),
-            (d + '02-angle.jpg', f'{n} 50ml Parfum, three-quarter view', 'Three-Quarter'),
-            (d + '03-box.jpg', f'{n} signature black and gold box', 'The Box'),
-            (d + last[0], last[1], last[2])]
+    cap = 'gold' if pid in GOLD else 'black'
+    return [(d + '01-hero.jpg', f'{n} 50ml Parfum bottle with {cap} cap, Parfum Surgeon studio photograph', 'The Bottle'),
+            (d + '02-box.jpg', f'{n} 50ml Parfum with its black and gold presentation box', 'Bottle & Box'),
+            (d + '03-macro.jpg', f'{n} {cap} cap and Parfum Surgeon crest, close-up', 'The Detail'),
+            (d + '04-flatlay.jpg', f'{n} 50ml Parfum lying on black glass, still life', 'Still Life')]
 for pid in IDS:
-    f = f'pages/the-{pid}'; s = open(f, encoding='utf-8').read(); sh = shots(pid); n = 'THE ' + pid.upper()
+    f = f'pages/the-{pid}.html'; s = open(f, encoding='utf-8').read(); sh = shots(pid); n = 'THE ' + pid.upper()
     slides = [{"type": "image", "src": "../" + sh[0][0], "alt": sh[0][1], "label": sh[0][2]},
               {"type": "video", "src": f"../assets/films/the-{pid}-film.mp4", "poster": f"../assets/films/the-{pid}-film.jpg",
                "label": "The Film", "alt": f"{n} campaign film: unboxing and bottle"}] + \
@@ -28,5 +27,6 @@ cfg = 'config/store-config.js'; s = open(cfg, encoding='utf-8').read()
 for pid in IDS:
     arr = json.dumps([a for a, _, _ in shots(pid)])
     s = s.replace(f'image: "the-{pid}.jpg"', f'image: {arr}')
+    s = re.sub(r'image: \[[^\]]*the-' + pid + r'/[^\]]*\]', 'image: ' + arr, s)
 open(cfg, 'w', encoding='utf-8').write(s)
 print('placed')

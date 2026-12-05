@@ -416,7 +416,7 @@ blog = (head(r, "The Journal: Fragrance Guides & Rituals | Parfum Surgeon",
     </div>
   </main>
 ''' + footer(r, ["js/journal.js?v=1"]))
-(ROOT / "pages" / "blog").write_text(blog, encoding="utf-8")
+(ROOT / "pages" / "blog.html").write_text(blog, encoding="utf-8")
 print("blog index")
 
 # ---------------- About
@@ -477,7 +477,7 @@ about = (head(r, "The Maison: Our Story | Parfum Surgeon, Lahore",
     </section>
   </main>
 ''' + footer(r))
-(ROOT / "pages" / "about").write_text(about, encoding="utf-8")
+(ROOT / "pages" / "about.html").write_text(about, encoding="utf-8")
 print("about")
 
 # ---------------- Dashboard article reader
@@ -502,6 +502,6 @@ reader = (head(r, "The Journal | Parfum Surgeon", "An article from the Parfum Su
     </div>
   </main>
 ''' + footer(r, ["js/journal.js?v=1"]))
-(OUT / "article").write_text(reader, encoding="utf-8")
+(OUT / "article.html").write_text(reader, encoding="utf-8")
 print("reader")
 print(json.dumps([a["slug"] for a in ARTICLES]))
