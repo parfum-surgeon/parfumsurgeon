@@ -1301,3 +1301,22 @@ button, a, input, select, textarea, summary { touch-action: manipulation; }
 }
 .ps-auth-tabs > .btn { flex: 1 1 0; min-width: 0; padding-left: 10px; padding-right: 10px; white-space: normal; }
 @media (max-width: 760px) { .top-promo-text { white-space: normal; text-overflow: clip; } }
+
+/* ---------- Atelier reel (real product films) ---------- */
+.ps-reel { background: var(--stone); overflow: hidden; }
+.ps-reel-head { max-width: 1600px; margin: 0 auto clamp(28px, 4vw, 48px); padding: 0 var(--pad-x); }
+.ps-reel-head h2 { font-size: clamp(1.7rem, 3.4vw, 2.8rem); margin: 10px 0 14px; letter-spacing: var(--track-head); text-transform: uppercase; }
+.ps-reel-head p { max-width: 620px; color: var(--mute); }
+.ps-reel-track { display: grid; grid-auto-flow: column; grid-auto-columns: clamp(230px, 24vw, 340px); gap: clamp(12px, 1.6vw, 22px);
+  overflow-x: auto; scroll-snap-type: x mandatory; padding: 0 var(--pad-x) 18px; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+.ps-reel-track:focus-visible { outline: 1px solid var(--gold); outline-offset: 4px; }
+.ps-reel-card { scroll-snap-align: start; color: var(--ink); text-decoration: none; display: block; }
+.ps-reel-media { aspect-ratio: 4 / 5; background: #0d0d0d; overflow: hidden; }
+.ps-reel-media video { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .9s var(--ease); }
+.ps-reel-card:hover .ps-reel-media video { transform: scale(1.03); }
+.ps-reel-meta { display: grid; gap: 4px; padding: 14px 2px 0; }
+.ps-reel-tag { font-size: .7rem; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--gold); }
+.ps-reel-meta strong { font-size: 1rem; letter-spacing: var(--track-head); font-weight: 500; }
+.ps-reel-cta { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
+.ps-reel-card:hover .ps-reel-cta { color: var(--ink); }
+@media (max-width: 640px) { .ps-reel-track { grid-auto-columns: 72vw; } }

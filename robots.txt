@@ -1,68 +1,68 @@
 User-agent: *
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 # Search & AI / Generative Engine Crawlers (SEO + AEO + GEO)
 User-agent: Googlebot
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 User-agent: Google-Extended
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 User-agent: Bingbot
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 User-agent: GPTBot
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 User-agent: ChatGPT-User
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 User-agent: anthropic-ai
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 User-agent: Applebot-Extended
 Allow: /
-Disallow: /checkout.html
-Disallow: /admin.html
-Disallow: /pages/journal/article.html
+Disallow: /checkout
+Disallow: /admin
+Disallow: /pages/journal/article
 
 Sitemap: https://parfumsurgeon.store/sitemap.xml

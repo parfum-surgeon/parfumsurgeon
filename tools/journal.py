@@ -8,7 +8,7 @@ OUT = ROOT / "pages" / "journal"
 OUT.mkdir(parents=True, exist_ok=True)
 DATE = "2026-12-05"
 
-P = lambda pid, name: f'<a href="../{pid}.html">{name}</a>'
+P = lambda pid, name: f'<a href="../{pid}">{name}</a>'
 
 ARTICLES = [
 dict(
@@ -35,17 +35,17 @@ dict(
 <p>Think of the scents you already enjoy: a freshly peeled orange, a cedar wardrobe, vanilla in a dessert, a garden after rain. They point you to your family.</p>
 
 <h2>2. Test on skin, then wait</h2>
-<p>A fragrance changes as it dries. The first minute is dominated by the <a href="perfume-notes-explained.html">top notes</a>, the lightest and most fleeting materials. The true character emerges in the heart after twenty minutes or so, and the base, which is what others will remember, settles in after two to four hours.</p>
+<p>A fragrance changes as it dries. The first minute is dominated by the <a href="perfume-notes-explained">top notes</a>, the lightest and most fleeting materials. The true character emerges in the heart after twenty minutes or so, and the base, which is what others will remember, settles in after two to four hours.</p>
 <p>Spray once on the inside of the wrist, resist rubbing, and live with it for an afternoon. If you still enjoy it at the end of the day, it is a serious candidate.</p>
 
 <h2>3. Choose for your life, not for a moment</h2>
-<p>Consider where you will wear it most. A dense, spiced amber that is magnificent at a winter wedding can feel heavy in a Lahore office in June. Many people keep two signatures: a fresh one for daylight and a warmer one for evenings. Our guide to <a href="how-to-make-perfume-last-longer.html">wearing perfume in Pakistan's heat</a> goes further.</p>
+<p>Consider where you will wear it most. A dense, spiced amber that is magnificent at a winter wedding can feel heavy in a Lahore office in June. Many people keep two signatures: a fresh one for daylight and a warmer one for evenings. Our guide to <a href="how-to-make-perfume-last-longer">wearing perfume in Pakistan's heat</a> goes further.</p>
 
 <h2>4. Let character decide</h2>
 <p>Once you have two or three contenders, ask which feels most like you on an ordinary day. A signature should feel like an extension of your personality: composed, assured and entirely your own, rather than a costume.</p>
 
 <h2>5. Wear before you commit</h2>
-<p>The surest method is to wear each candidate for several days. Our <a href="../ad-tester-packs.html">Discovery Sets</a> contain 5ml glass atomisers filled from the same parfum batches as the 50ml bottles: three scents for PKR 699, or five for PKR 999.</p>
+<p>The surest method is to wear each candidate for several days. Our <a href="../ad-tester-packs">Discovery Sets</a> contain 5ml glass atomisers filled from the same parfum batches as the 50ml bottles: three scents for PKR 699, or five for PKR 999.</p>
 """,
  faq=[("How do I find my signature perfume?", "Identify the fragrance family you are drawn to (fresh, woody, spiced or floral), test two or three candidates on skin, judge each after several hours, and wear your favourites for a few days before buying a full bottle."),
       ("How long should I wait before judging a perfume?", "Wait at least two hours. The opening top notes fade within minutes; the heart and base notes, which define how a perfume really smells on you, take two to four hours to settle."),
@@ -76,7 +76,7 @@ dict(
 
 <h2>How to read a pyramid before you buy</h2>
 <p>Read from the bottom up. If you love the base notes, you will probably enjoy the perfume for most of the day, even if the opening is not immediately to your taste. A perfume chosen only for its top notes often disappoints an hour later.</p>
-<p>Each Parfum Surgeon product page shows its full olfactory pyramid, with a photograph of every note. Start with {P("the-antidote","THE ANTIDOTE")} or browse <a href="../../index.html#ingredients">the library of notes</a> on our homepage.</p>
+<p>Each Parfum Surgeon product page shows its full olfactory pyramid, with a photograph of every note. Start with {P("the-antidote","THE ANTIDOTE")} or browse <a href="/#ingredients">the library of notes</a> on our homepage.</p>
 """,
  faq=[("What are top, heart and base notes in perfume?", "They are the three stages of a fragrance. Top notes are the light opening that fades within about 30 minutes, heart notes are the main character lasting several hours, and base notes are the rich foundation that can last all day."),
       ("Which perfume notes last the longest?", "Base notes last longest: woods, amber, resins, vanilla, musk, leather and tobacco. Perfumes with rich bases generally have the best longevity."),
@@ -107,7 +107,7 @@ dict(
 <p>Rubbing your wrists together creates friction and heat that breaks down the delicate top notes. Spray, and let it dry naturally.</p>
 
 <h2>Choose the right concentration</h2>
-<p>Concentration matters more than anything else. Parfum and Eau de Parfum contain a higher proportion of aromatic oils than Eau de Toilette, so they last longer. Read our explanation of <a href="parfum-vs-eau-de-parfum.html">perfume concentrations</a>. Every Parfum Surgeon signature is blended at parfum concentration and is built to last 10 to 12 hours or more on skin.</p>
+<p>Concentration matters more than anything else. Parfum and Eau de Parfum contain a higher proportion of aromatic oils than Eau de Toilette, so they last longer. Read our explanation of <a href="parfum-vs-eau-de-parfum">perfume concentrations</a>. Every Parfum Surgeon signature is blended at parfum concentration and is built to last 10 to 12 hours or more on skin.</p>
 
 <h2>Choose the right notes for summer</h2>
 <p>Fresh citrus and aquatic notes feel wonderful in the heat but are naturally lighter. For daytime longevity, look for a fresh opening resting on a woody or musky base, such as {P("the-dosage","THE DOSAGE")}, {P("the-elixir","THE ELIXIR")} or {P("the-panacea","THE PANACEA")}. Save dense ambers and vanillas for evenings and cooler months.</p>
@@ -116,7 +116,7 @@ dict(
 <p>Light, heat and air are the enemies of perfume. Keep bottles in their box, in a cupboard, away from windows and bathrooms. Never leave perfume in a car in summer: a few hours on a hot day can permanently alter the scent.</p>
 
 <h2>Carry a refill</h2>
-<p>For long days, a 5ml atomiser in a pocket or handbag lets you refresh before the evening. Our <a href="../ad-tester-packs.html">Discovery Sets</a> are made for exactly this.</p>
+<p>For long days, a 5ml atomiser in a pocket or handbag lets you refresh before the evening. Our <a href="../ad-tester-packs">Discovery Sets</a> are made for exactly this.</p>
 """,
  faq=[("How can I make my perfume last longer in summer?", "Apply after a shower to moisturised skin, spray pulse points and once on clothing, avoid rubbing, choose a parfum or eau de parfum concentration, and store the bottle away from heat."),
       ("Where should I spray perfume to make it last?", "On pulse points (the neck, collarbone, inner elbows and behind the ears) and lightly on clothing, which holds fragrance longer than skin."),
@@ -152,7 +152,7 @@ dict(
 <p>Wedding halls are warm and crowded. With a parfum concentration, three sprays (neck, chest and one on clothing) are enough for the whole evening.</p>
 
 <h2>As a gift</h2>
-<p>A fragrance is one of the most personal wedding gifts. If you are unsure of their taste, a <a href="../ad-tester-packs.html">Discovery Set</a> lets the couple choose. See also <a href="perfume-gifting-guide.html">our gifting guide</a>.</p>
+<p>A fragrance is one of the most personal wedding gifts. If you are unsure of their taste, a <a href="../ad-tester-packs">Discovery Set</a> lets the couple choose. See also <a href="perfume-gifting-guide">our gifting guide</a>.</p>
 """,
  faq=[("Which perfume is best for a wedding in Pakistan?", "For the baraat and winter evenings choose rich woody, amber or tobacco-leather scents such as THE ANTIDOTE or THE CATALYST. For the mehndi choose brighter fruity or spiced scents such as THE FORMULA, and for women THE SERUM."),
       ("How much perfume should I wear to a wedding?", "With a parfum concentration, three sprays are usually enough: the sides of the neck, the chest and once on clothing. Wedding venues are warm and crowded, so less is more."),
@@ -192,7 +192,7 @@ dict(
 <p>A rich, mature sub-family of dried leaf, smoke and supple leather. {P("the-catalyst","THE CATALYST")} belongs here.</p>
 
 <h2>Which family is yours?</h2>
-<p>If you are drawn to clean laundry and citrus, start with fresh. If you love the smell of a wood-panelled room or a cashmere coat, start with woody or amber. Our <a href="../../index.html#scentFinder">thirty-second consultation</a> will suggest a match.</p>
+<p>If you are drawn to clean laundry and citrus, start with fresh. If you love the smell of a wood-panelled room or a cashmere coat, start with woody or amber. Our <a href="/#scentFinder">thirty-second consultation</a> will suggest a match.</p>
 """,
  faq=[("What are the main fragrance families?", "The main families are fresh (citrus and herbs), aquatic, floral, woody and amber (also called oriental). Leather, tobacco and gourmand are common sub-families."),
       ("What is the difference between woody and oriental perfumes?", "Woody perfumes are dry and grounded, built on cedar, sandalwood and vetiver. Oriental, or amber, perfumes are warmer and sweeter, built on resins, vanilla and spice."),
@@ -226,7 +226,7 @@ dict(
 <p>A higher concentration lasts longer, but it does not necessarily project further. Parfum often sits closer to the skin, wearing as a refined aura rather than a cloud. Many people find this more elegant, particularly in the office or at dinner.</p>
 
 <h2>Which should you choose?</h2>
-<p>In a warm climate, where fragrance evaporates quickly, a higher concentration offers far better value: fewer sprays and longer wear. Every Parfum Surgeon signature is blended at parfum concentration and formulated for 10 to 12 hours or more on skin. Our guide to <a href="how-to-make-perfume-last-longer.html">making perfume last in the heat</a> has more advice.</p>
+<p>In a warm climate, where fragrance evaporates quickly, a higher concentration offers far better value: fewer sprays and longer wear. Every Parfum Surgeon signature is blended at parfum concentration and formulated for 10 to 12 hours or more on skin. Our guide to <a href="how-to-make-perfume-last-longer">making perfume last in the heat</a> has more advice.</p>
 """,
  faq=[("What is the difference between parfum and eau de parfum?", "Parfum (extrait) contains a higher concentration of aromatic oils, typically around 20 to 30 percent, compared with around 15 to 20 percent for eau de parfum. Parfum usually lasts longer and sits closer to the skin."),
       ("Does eau de toilette last as long as eau de parfum?", "No. Eau de toilette has a lower oil concentration, typically 5 to 15 percent, so it is lighter and usually lasts a few hours rather than most of the day."),
@@ -253,10 +253,10 @@ dict(
 <p><strong>For him:</strong> a woody amber such as {P("the-antidote","THE ANTIDOTE")} is versatile and widely admired. <strong>For her:</strong> {P("the-serum","THE SERUM")}, with peony, magnolia and soft musk, is graceful at any hour. <strong>For anyone:</strong> {P("the-elixir","THE ELIXIR")} is unisex and fresh.</p>
 
 <h2>When in doubt, give the choice</h2>
-<p>A <a href="../ad-tester-packs.html">Discovery Set</a> is a gift of exploration: three or five signatures in 5ml glass atomisers, so the recipient can wear each and find the one that is truly theirs.</p>
+<p>A <a href="../ad-tester-packs">Discovery Set</a> is a gift of exploration: three or five signatures in 5ml glass atomisers, so the recipient can wear each and find the one that is truly theirs.</p>
 
 <h2>Occasions</h2>
-<p>Eid, weddings, birthdays and anniversaries are natural moments. For weddings, see <a href="best-perfumes-for-weddings-in-pakistan.html">our guide to wedding fragrances</a>.</p>
+<p>Eid, weddings, birthdays and anniversaries are natural moments. For weddings, see <a href="best-perfumes-for-weddings-in-pakistan">our guide to wedding fragrances</a>.</p>
 """,
  faq=[("What is a good perfume gift for a man in Pakistan?", "A versatile woody amber such as THE ANTIDOTE is a safe and elegant choice. For a fresher daytime scent, choose THE DOSAGE."),
       ("What is a good perfume gift for a woman?", "THE SERUM, a floral fruity with peony, magnolia and soft musk, is graceful and easy to wear at any hour. THE ELIXIR is a unisex alternative."),
@@ -289,9 +289,9 @@ dict(
 <p>With a parfum concentration, three to four sprays are plenty. In an office, a car or a small room, two may be better. The ideal is a fragrance discovered by those close to you, not announced to the whole room.</p>
 
 <h2>5. Consider layering</h2>
-<p>Layering two fragrances creates a signature no one else wears. Apply the heavier scent first and the lighter one over it. A fresh citrus such as {P("the-dosage","THE DOSAGE")} over a woody amber such as {P("the-antidote","THE ANTIDOTE")} works beautifully. Experiment with the 5ml atomisers in our <a href="../ad-tester-packs.html">Discovery Sets</a>.</p>
+<p>Layering two fragrances creates a signature no one else wears. Apply the heavier scent first and the lighter one over it. A fresh citrus such as {P("the-dosage","THE DOSAGE")} over a woody amber such as {P("the-antidote","THE ANTIDOTE")} works beautifully. Experiment with the 5ml atomisers in our <a href="../ad-tester-packs">Discovery Sets</a>.</p>
 
-<p>For climate-specific advice, read <a href="how-to-make-perfume-last-longer.html">how to make perfume last in Pakistan's heat</a>.</p>
+<p>For climate-specific advice, read <a href="how-to-make-perfume-last-longer">how to make perfume last in Pakistan's heat</a>.</p>
 """,
  faq=[("How many sprays of perfume should I use?", "Three to four sprays of a parfum concentration is enough for most occasions; two is ideal in offices and enclosed spaces."),
       ("Where is the best place to apply perfume?", "The sides of the neck, the collarbone and the inner elbows, with an optional spray on clothing for extra longevity."),
@@ -314,23 +314,23 @@ def article_page(a):
     schema = [
       {"@context": "https://schema.org", "@type": "Article", "headline": a["title"], "description": a["desc"],
        "image": [f"{SITE}/{img}"], "datePublished": DATE, "dateModified": DATE,
-       "author": {"@type": "Organization", "name": "Parfum Surgeon Atelier", "url": SITE + "/pages/about.html"},
+       "author": {"@type": "Organization", "name": "Parfum Surgeon Atelier", "url": SITE + "/pages/about"},
        "publisher": ORG, "mainEntityOfPage": f"{SITE}/{path}", "inLanguage": "en-PK",
        "articleSection": a["kind"].replace("The ", ""), "timeRequired": f"PT{a['minutes']}M"},
-      crumbs([("Home", ""), ("The Journal", "pages/blog.html"), (a["title"], path)]),
+      crumbs([("Home", ""), ("The Journal", "pages/blog"), (a["title"], path)]),
       {"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [
         {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": ans}} for q, ans in a["faq"]]},
     ]
     take = "\n".join(f"          <li>{esc(t)}</li>" for t in a["takeaways"])
     faq = "\n".join(f'          <details class="rb-acc"><summary>{esc(q)}</summary><p>{esc(ans)}</p></details>' for q, ans in a["faq"])
-    rel = "\n".join(f'''        <a class="ps-rel-card" href="../{pid}.html">
+    rel = "\n".join(f'''        <a class="ps-rel-card" href="../{pid}">
           <figure><img src="{r}{pid}.jpg" alt="{PRODUCTS[pid][0]} 50ml parfum" loading="lazy"></figure>
           <span class="tf-eyebrow">{PRODUCTS[pid][1]}</span>
           <strong>{PRODUCTS[pid][0]}</strong>
         </a>''' for pid in a["related"])
     more = [x for x in ARTICLES if x["slug"] != a["slug"]][:3]
     more_html = "\n".join(f'          <li><a href="{x["slug"]}.html">{esc(x["title"])}</a></li>' for x in more)
-    body = a["body"].replace('href="../ad-tester-packs.html"', 'href="../ad-tester-packs.html"')
+    body = a["body"].replace('href="../ad-tester-packs"', 'href="../ad-tester-packs"')
     return (head(r, a["seo"], a["desc"], path, img, "article", schema,
                  f'\n  <meta property="article:published_time" content="{DATE}">\n  <meta property="article:section" content="{esc(a["kind"])}">')
       + header(r, "journal") + f'''
@@ -338,7 +338,7 @@ def article_page(a):
     <header class="ps-article-hero">
       <figure class="ps-article-cover"><img src="{r}{img}" alt="" fetchpriority="high" decoding="async"></figure>
       <div class="ps-article-head">
-        <nav class="seo-crumbs" aria-label="Breadcrumb"><a href="{r}index.html">Home</a> <span>/</span> <a href="../blog.html">The Journal</a></nav>
+        <nav class="seo-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="../blog">The Journal</a></nav>
         <span class="tf-eyebrow">{esc(a["kind"])}</span>
         <h1>{esc(a["title"])}</h1>
         <p class="ps-article-meta">By the Parfum Surgeon Atelier &middot; <time datetime="{DATE}">5 December 2026</time> &middot; {a["minutes"]} min read</p>
@@ -395,15 +395,15 @@ for i, a in enumerate(ARTICLES):
         </div>
       </a>''')
 blog_schema = [
-  {"@context": "https://schema.org", "@type": "Blog", "name": "The Parfum Surgeon Journal", "url": SITE + "/pages/blog.html",
+  {"@context": "https://schema.org", "@type": "Blog", "name": "The Parfum Surgeon Journal", "url": SITE + "/pages/blog",
    "description": "Guides, rituals and the craft of fine fragrance from Parfum Surgeon, Lahore.", "publisher": ORG, "inLanguage": "en-PK",
    "blogPost": [{"@type": "BlogPosting", "headline": a["title"], "url": f"{SITE}/pages/journal/{a['slug']}.html",
                  "datePublished": DATE, "image": f"{SITE}/assets/{a['img']}"} for a in ARTICLES]},
-  crumbs([("Home", ""), ("The Journal", "pages/blog.html")]),
+  crumbs([("Home", ""), ("The Journal", "pages/blog")]),
 ]
 blog = (head(r, "The Journal: Fragrance Guides & Rituals | Parfum Surgeon",
              "The Parfum Surgeon Journal: considered guides to choosing a signature scent, perfume notes, concentrations, wearing fragrance in Pakistan's climate, weddings and gifting.",
-             "pages/blog.html", "assets/lifestyle/tailoring.jpg", "website", blog_schema)
+             "pages/blog", "assets/lifestyle/tailoring.jpg", "website", blog_schema)
         + header(r, "journal") + f'''
   <main id="main" class="ps-journal">
     <header class="ps-journal-head">
@@ -416,21 +416,21 @@ blog = (head(r, "The Journal: Fragrance Guides & Rituals | Parfum Surgeon",
     </div>
   </main>
 ''' + footer(r, ["js/journal.js?v=1"]))
-(ROOT / "pages" / "blog.html").write_text(blog, encoding="utf-8")
+(ROOT / "pages" / "blog").write_text(blog, encoding="utf-8")
 print("blog index")
 
 # ---------------- About
 about_schema = [
-  {"@context": "https://schema.org", "@type": "AboutPage", "name": "The Maison | Parfum Surgeon", "url": SITE + "/pages/about.html",
+  {"@context": "https://schema.org", "@type": "AboutPage", "name": "The Maison | Parfum Surgeon", "url": SITE + "/pages/about",
    "mainEntity": {**ORG, "@context": "https://schema.org", "foundingLocation": {"@type": "Place", "name": "Lahore, Pakistan"},
                   "areaServed": "PK", "email": "parfumsurgeon@gmail.com",
                   "sameAs": ["https://www.instagram.com/parfumsurgeon"],
                   "description": "Parfum Surgeon is a fragrance house in Lahore, Pakistan, offering ten signature parfums for men and women and 5ml Discovery Sets, delivered nationwide with Cash on Delivery."}},
-  crumbs([("Home", ""), ("The Maison", "pages/about.html")]),
+  crumbs([("Home", ""), ("The Maison", "pages/about")]),
 ]
 about = (head(r, "The Maison: Our Story | Parfum Surgeon, Lahore",
               "Parfum Surgeon is a fragrance house in Lahore, Pakistan. Ten signature parfums composed with precision, built for our climate and presented in black and gold.",
-              "pages/about.html", "assets/lifestyle/lahore-night.jpg", "website", about_schema)
+              "pages/about", "assets/lifestyle/lahore-night.jpg", "website", about_schema)
          + header(r, "about") + f'''
   <main id="main">
     <section class="ps-about-hero">
@@ -470,19 +470,19 @@ about = (head(r, "The Maison: Our Story | Parfum Surgeon, Lahore",
         <h2>Find Your Signature</h2>
         <p>Explore the collection, or begin with a Discovery Set: three or five signatures in 5ml glass atomisers, from PKR 699.</p>
         <div class="ps-cta-pair">
-          <a href="{r}index.html?filter=all#shop" class="btn btn-gold">The Collection</a>
-          <a href="ad-tester-packs.html" class="tf-link-cta">Discovery Sets</a>
+          <a href="/?filter=all#shop" class="btn btn-gold">The Collection</a>
+          <a href="ad-tester-packs" class="tf-link-cta">Discovery Sets</a>
         </div>
       </div>
     </section>
   </main>
 ''' + footer(r))
-(ROOT / "pages" / "about.html").write_text(about, encoding="utf-8")
+(ROOT / "pages" / "about").write_text(about, encoding="utf-8")
 print("about")
 
 # ---------------- Dashboard article reader
 r = "../../"
-reader = (head(r, "The Journal | Parfum Surgeon", "An article from the Parfum Surgeon Journal.", "pages/journal/article.html",
+reader = (head(r, "The Journal | Parfum Surgeon", "An article from the Parfum Surgeon Journal.", "pages/journal/article",
                "assets/lifestyle/tailoring.jpg", "article", ()).replace('index,follow,max-image-preview:large', 'noindex,follow')
           + header(r, "journal") + f'''
   <main id="main" class="ps-article" >
@@ -490,7 +490,7 @@ reader = (head(r, "The Journal | Parfum Surgeon", "An article from the Parfum Su
       <header class="ps-article-hero">
         <figure class="ps-article-cover"><img data-j-cover src="{r}assets/lifestyle/tailoring.jpg" alt=""></figure>
         <div class="ps-article-head">
-          <nav class="seo-crumbs" aria-label="Breadcrumb"><a href="{r}index.html">Home</a> <span>/</span> <a href="../blog.html">The Journal</a></nav>
+          <nav class="seo-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> <span>/</span> <a href="../blog">The Journal</a></nav>
           <span class="tf-eyebrow" data-j-kind>The Journal</span>
           <h1 data-j-title>Loading&hellip;</h1>
           <p class="ps-article-meta">By the Parfum Surgeon Atelier &middot; <span data-j-date></span></p>
@@ -502,6 +502,6 @@ reader = (head(r, "The Journal | Parfum Surgeon", "An article from the Parfum Su
     </div>
   </main>
 ''' + footer(r, ["js/journal.js?v=1"]))
-(OUT / "article.html").write_text(reader, encoding="utf-8")
+(OUT / "article").write_text(reader, encoding="utf-8")
 print("reader")
 print(json.dumps([a["slug"] for a in ARTICLES]))

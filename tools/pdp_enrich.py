@@ -81,7 +81,7 @@ P = {
 def esc(s): return html.escape(s, quote=True)
 
 for pid, d in P.items():
-    f = ROOT / "pages" / f"{pid}.html"
+    f = ROOT / "pages" / f"{pid}"
     s = f.read_text(encoding="utf-8-sig")
     name = pid.replace("the-", "THE ").upper()
     fam = re.search(r'<strong>Family:</strong>\s*([^&<]+)', s).group(1).strip()

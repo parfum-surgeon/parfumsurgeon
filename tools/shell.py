@@ -35,7 +35,7 @@ def head(r, title, desc, path, image, og_type="website", schema=(), extra=""):
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="stylesheet" href="{r}css/style.css?v=51">
+  <link rel="stylesheet" href="{r}css/style.css?v=52">
 {ld}{extra}
 </head>
 '''
@@ -49,26 +49,26 @@ def header(r, active=""):
   <div class="top-promo-bar">Cash on Delivery across Pakistan &nbsp;&bull;&nbsp; Parfum concentration, 12+ hour longevity</div>
   <header class="site-header site-header-editorial">
     <div class="header-inner">
-      <a href="{r}index.html" class="logo-link" aria-label="Parfum Surgeon, home">
+      <a href="/" class="logo-link" aria-label="Parfum Surgeon, home">
         <img id="storeLogo" src="{r}assets/logo/parfum-surgeon-logo.png" alt="Parfum Surgeon">
       </a>
       <div class="header-actions">
-        <a href="{r}pages/wishlist.html" class="header-icon-link" aria-label="Wishlist">&#9825;<span class="wishlist-count hidden" id="headerWishlistCount">0</span></a>
-        <a href="{r}pages/account.html" class="header-icon-link" aria-label="My Account">&#128100;</a>
-        <a href="{r}checkout.html" class="cart-btn" aria-label="Bag">&#128722;<span class="cart-count">0</span></a>
+        <a href="{r}pages/wishlist" class="header-icon-link" aria-label="Wishlist">&#9825;<span class="wishlist-count hidden" id="headerWishlistCount">0</span></a>
+        <a href="{r}pages/account" class="header-icon-link" aria-label="My Account">&#128100;</a>
+        <a href="{r}checkout" class="cart-btn" aria-label="Bag">&#128722;<span class="cart-count">0</span></a>
         <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-controls="mainNav" aria-expanded="false">&#9776;</button>
       </div>
       <nav class="main-nav" id="mainNav" aria-label="Main">
-        {a("index.html", "Home", "home")}
-        {a("index.html?filter=all#shop", "The Collection", "shop")}
-        {a("index.html?filter=men#shop", "For Him", "men")}
-        {a("index.html?filter=women#shop", "For Her", "women")}
-        {a("pages/ad-tester-packs.html", "Discovery Sets", "sets")}
-        {a("pages/blog.html", "The Journal", "journal")}
-        {a("pages/about.html", "The Maison", "about")}
-        {a("pages/contact.html", "Contact", "contact")}
-        <a href="{r}pages/wishlist.html" class="mobile-only-nav">Wishlist</a>
-        <a href="{r}pages/account.html" class="mobile-only-nav">My Account</a>
+        {a("/", "Home", "home")}
+        {a("/?filter=all#shop", "The Collection", "shop")}
+        {a("/?filter=men#shop", "For Him", "men")}
+        {a("/?filter=women#shop", "For Her", "women")}
+        {a("pages/ad-tester-packs", "Discovery Sets", "sets")}
+        {a("pages/blog", "The Journal", "journal")}
+        {a("pages/about", "The Maison", "about")}
+        {a("pages/contact", "Contact", "contact")}
+        <a href="{r}pages/wishlist" class="mobile-only-nav">Wishlist</a>
+        <a href="{r}pages/account" class="mobile-only-nav">My Account</a>
       </nav>
     </div>
   </header>
@@ -81,7 +81,7 @@ def footer(r, scripts=()):
     <div class="container">
       <div class="footer-grid">
         <div class="footer-brand">
-          <a href="{r}index.html" class="footer-logo-link" aria-label="Parfum Surgeon, home">
+          <a href="/" class="footer-logo-link" aria-label="Parfum Surgeon, home">
             <img class="footer-logo" src="{r}assets/logo/parfum-surgeon-logo.png" alt="Parfum Surgeon" loading="lazy">
           </a>
           <p>Maison de parfum, Lahore. Ten signatures composed to be remembered.</p>
@@ -93,30 +93,30 @@ def footer(r, scripts=()):
         <div>
           <h4>The Collection</h4>
           <ul>
-            <li><a href="{r}index.html?filter=all#shop">All Parfums</a></li>
-            <li><a href="{r}pages/mens-perfumes-pakistan.html">For Him</a></li>
-            <li><a href="{r}pages/womens-perfumes-pakistan.html">For Her</a></li>
-            <li><a href="{r}pages/ad-tester-packs.html">Discovery Sets</a></li>
-            <li><a href="{r}pages/long-lasting-perfumes-pakistan.html">Long-Lasting Perfumes</a></li>
+            <li><a href="/?filter=all#shop">All Parfums</a></li>
+            <li><a href="{r}pages/mens-perfumes-pakistan">For Him</a></li>
+            <li><a href="{r}pages/womens-perfumes-pakistan">For Her</a></li>
+            <li><a href="{r}pages/ad-tester-packs">Discovery Sets</a></li>
+            <li><a href="{r}pages/long-lasting-perfumes-pakistan">Long-Lasting Perfumes</a></li>
           </ul>
         </div>
         <div>
           <h4>The Maison</h4>
           <ul>
-            <li><a href="{r}pages/about.html">Our Story</a></li>
-            <li><a href="{r}pages/blog.html">The Journal</a></li>
-            <li><a href="{r}pages/fragrance-guide.html">Fragrance Guide</a></li>
-            <li><a href="{r}pages/contact.html">Contact</a></li>
+            <li><a href="{r}pages/about">Our Story</a></li>
+            <li><a href="{r}pages/blog">The Journal</a></li>
+            <li><a href="{r}pages/fragrance-guide">Fragrance Guide</a></li>
+            <li><a href="{r}pages/contact">Contact</a></li>
           </ul>
         </div>
         <div>
           <h4>Client Care</h4>
           <ul>
-            <li><a href="{r}pages/track-order.html">Track an Order</a></li>
-            <li><a href="{r}pages/delivery-info.html">Delivery</a></li>
-            <li><a href="{r}pages/return-policy.html">Returns &amp; Exchange</a></li>
-            <li><a href="{r}pages/privacy-policy.html">Privacy</a></li>
-            <li><a href="{r}pages/terms.html">Terms</a></li>
+            <li><a href="{r}pages/track-order">Track an Order</a></li>
+            <li><a href="{r}pages/delivery-info">Delivery</a></li>
+            <li><a href="{r}pages/return-policy">Returns &amp; Exchange</a></li>
+            <li><a href="{r}pages/privacy-policy">Privacy</a></li>
+            <li><a href="{r}pages/terms">Terms</a></li>
             <li><a href="mailto:parfumsurgeon@gmail.com">parfumsurgeon@gmail.com</a></li>
           </ul>
         </div>
@@ -125,7 +125,7 @@ def footer(r, scripts=()):
     </div>
   </footer>
 
-  <script src="{r}config/store-config.js?v=5"></script>
+  <script src="{r}config/store-config.js?v=6"></script>
   <script src="{r}js/site-settings.js?v=4"></script>
   <script src="{r}js/wishlist.js?v=1"></script>
   <script src="{r}js/cart.js?v=9"></script>

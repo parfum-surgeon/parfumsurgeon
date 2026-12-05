@@ -87,7 +87,7 @@ const Cart = {
     try {
       // Keep the customer's regular cart untouched; checkout temporarily uses this one item.
       sessionStorage.setItem(BUY_NOW_KEY, JSON.stringify({ productId: pid, qty: buyQty }));
-      window.location.href = resolveAssetPath("checkout.html");
+      window.location.href = resolveAssetPath("checkout");
     } catch (e) {
       if (typeof showToast === "function") {
         showToast("Quick checkout is unavailable in this browser. Please use Add to Cart.");
@@ -207,7 +207,7 @@ const Cart = {
         <div class="summary-row"><span>Subtotal</span><span>${Cart.formatPrice(subtotal)}</span></div>
         <div class="summary-row"><span>Delivery</span><span>${delivery === 0 ? "Free" : Cart.formatPrice(delivery)}</span></div>
         <div class="summary-row total"><span>Total</span><span>${Cart.formatPrice(grandTotal)}</span></div>
-        <a href="${resolveAssetPath("checkout.html")}" class="btn btn-gold btn-block">Proceed to Checkout</a>
+        <a href="${resolveAssetPath("checkout")}" class="btn btn-gold btn-block">Proceed to Checkout</a>
       `;
     }
   },

@@ -96,11 +96,11 @@
     const img = resolveImg(parseImages(p.image)[0]);
     return `
       <article class="product-card" style="padding:14px;">
-        <a href="product.html?id=${encodeURIComponent(p.id)}" class="product-image" style="display:block;">
+        <a href="product?id=${encodeURIComponent(p.id)}" class="product-image" style="display:block;">
           <img src="${img}" alt="${p.name} 50ml perfume" loading="lazy">
         </a>
         <div class="product-body" style="padding:12px 0 0;">
-          <h3 style="margin:0 0 6px;font-size:1rem;"><a href="product.html?id=${encodeURIComponent(p.id)}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
+          <h3 style="margin:0 0 6px;font-size:1rem;"><a href="product?id=${encodeURIComponent(p.id)}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
           <div class="product-price" style="font-weight:700;color:#0b0b0c;">${formatPKR(p.price)}</div>
         </div>
       </article>`;
@@ -128,7 +128,7 @@
     const metaDesc = document.querySelector('meta[name="description"]');
     if (metaDesc) metaDesc.setAttribute("content", product.seo_description || product.shortDescription || `Buy ${product.name} 50ml perfume in Pakistan at Parfum Surgeon.`);
     const canon = document.getElementById("productCanonical");
-    if (canon) canon.href = `https://parfumsurgeon.store/product.html?id=${encodeURIComponent(product.id)}`;
+    if (canon) canon.href = `https://parfumsurgeon.store/product?id=${encodeURIComponent(product.id)}`;
 
     document.getElementById("pdpBreadcrumbName").textContent = product.name;
     document.getElementById("pdpCategory").textContent = `${genderLabel} · ${product.size || "50ml"}`;
@@ -227,7 +227,7 @@
           Cart.buyNow(product.id, qty);
         } else if (window.Cart && typeof Cart.add === "function") {
           Cart.add(product.id, qty);
-          window.location.href = "checkout.html";
+          window.location.href = "checkout";
         }
       });
     }
@@ -259,7 +259,7 @@
         brand: { "@type": "Brand", name: "Parfum Surgeon" },
         offers: {
           "@type": "Offer",
-          url: `https://parfumsurgeon.store/product.html?id=${encodeURIComponent(product.id)}`,
+          url: `https://parfumsurgeon.store/product?id=${encodeURIComponent(product.id)}`,
           priceCurrency: "PKR",
           price: activePrice,
           availability: outOfStock ? "https://schema.org/OutOfStock" : "https://schema.org/InStock"

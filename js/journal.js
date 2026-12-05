@@ -1,5 +1,5 @@
 /* Journal: merges articles written in the store dashboard (Supabase blog_posts)
-   into the static Journal index, and renders them on journal/article.html?slug=... */
+   into the static Journal index, and renders them on journal/article?slug=... */
 (function () {
   var sb = window.STORE_CONFIG && window.STORE_CONFIG.supabase;
   if (!sb || !sb.url || !sb.anonKey) return;
@@ -17,7 +17,7 @@
     api("select=title,category,excerpt,slug,created_at&is_published=eq.true&order=created_at.desc").then(function (rows) {
       if (!Array.isArray(rows) || !rows.length) return;
       var html = rows.map(function (p) {
-        return '<a class="ps-jcard" href="journal/article.html?slug=' + encodeURIComponent(p.slug) + '">' +
+        return '<a class="ps-jcard" href="journal/article?slug=' + encodeURIComponent(p.slug) + '">' +
           '<figure><img src="../assets/lifestyle/' + cover(p.slug || p.title) + '.jpg" alt="" loading="lazy"></figure>' +
           '<div class="ps-jcard-copy"><span class="tf-eyebrow">' + esc(p.category || "The Journal") + '</span>' +
           '<h2>' + esc(p.title) + '</h2><p>' + esc(p.excerpt || "") + '</p><span class="tf-link-cta">Read the Article</span></div></a>';

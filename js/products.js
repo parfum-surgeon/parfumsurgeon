@@ -72,9 +72,9 @@ function shouldPreferRepoImage(row, fallback) {
   if (!fallback || !fallback.image) return false;
   if (!row || !row.image) return true;
   const updatedMs = row.updated_at ? Date.parse(row.updated_at) : 0;
-  // Ignore pre-refresh (2026-11-14) Supabase image URLs so the new studio photos show immediately;
-  // any newer image saved via Store Control Center (updated_at > 2026-11-15T18:00Z) still wins.
-  return !updatedMs || updatedMs < Date.parse("2026-11-15T18:00:00Z");
+  // Ignore pre-shoot (2026-12-05) Supabase image URLs so the new studio photos show immediately;
+  // any newer image saved via Store Control Center (updated_at > 2026-12-05T18:00Z) still wins.
+  return !updatedMs || updatedMs < Date.parse("2026-12-05T18:00:00Z");
 }
 
 function normalizeStoreProduct(p, fallback = {}) {
@@ -258,7 +258,7 @@ function renderDealsSection() {
         if (!bundle) return;
         try { sessionStorage.removeItem("parfumSurgeonBuyNow"); } catch (e) {}
         bundle.items.forEach(p => Cart.add(p.id, 1));
-        window.location.href = "checkout.html";
+        window.location.href = "checkout";
       });
     });
   }
@@ -353,7 +353,7 @@ function productCardHTML(p, index = 0) {
           <span class="tag tag-size">${p.size || "50ml"}</span>
           <span class="stock-pill ${stockInfo.cls}">${stockInfo.label}</span>
         </div>
-        <h3><a href="${String(p.id).startsWith("tester-pack-") ? "pages/ad-tester-packs.html" : `pages/${encodeURIComponent(p.id)}.html`}">${p.name}</a></h3>
+        <h3><a href="${String(p.id).startsWith("tester-pack-") ? "pages/ad-tester-packs" : `pages/${encodeURIComponent(p.id)}`}">${p.name}</a></h3>
         <p class="short-desc">${p.shortDescription || ""}</p>
         <div class="price-row-card">
           <span class="price">${Cart.formatPrice(p.price)}</span>

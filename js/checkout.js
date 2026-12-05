@@ -38,7 +38,7 @@ function renderOrderSummary() {
       <div class="text-center" style="padding:60px 20px;">
         <h2>Your cart is empty</h2>
         <p style="margin:14px 0 20px;color:#666;">Add a few signature scents before checking out.</p>
-        <a href="index.html" class="btn btn-gold">Continue Shopping</a>
+        <a href="/" class="btn btn-gold">Continue Shopping</a>
       </div>`;
     return false;
   }
@@ -258,7 +258,7 @@ function renderConfirmation(order) {
       <p style="margin-top:26px;font-size:0.9rem;color:#777;">
         Need help with your order? Email us at <a href="mailto:${STORE_CONFIG.brand.supportEmail}" style="color:var(--color-gold);">${STORE_CONFIG.brand.supportEmail}</a>
       </p>
-      <a href="index.html" class="btn btn-dark mt-4">Back to Home</a>
+      <a href="/" class="btn btn-dark mt-4">Back to Home</a>
     </div>
   `;
 }
