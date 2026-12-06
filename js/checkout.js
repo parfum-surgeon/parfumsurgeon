@@ -43,12 +43,19 @@ function renderOrderSummary() {
     return false;
   }
 
-  listEl.innerHTML = items.map(i => `
+  const esc = v => String(v == null ? "" : v).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  listEl.innerHTML = items.map(i => {
+    const product = (STORE_CONFIG.products || []).find(p => String(p.id) === String(i.id));
+    const regular = product && window.PSSale ? PSSale.regularPrice(product) : 0;
+    const was = regular > i.price ? `<s>${Cart.formatPrice(regular * i.qty)}</s>` : "";
+    const img = i.image ? (typeof resolveAssetPath === "function" ? resolveAssetPath(i.image) : i.image).replace(/(assets\/products\/the-[a-z]+\/0[1-4]-[a-z]+)\.jpg/, "$1-sm.jpg") : "";
+    return `
     <div class="order-summary-item">
-      <span>${i.name} (${i.size}) &times; ${i.qty}</span>
-      <span>${Cart.formatPrice(i.lineTotal)}</span>
-    </div>
-  `).join("");
+      ${img ? `<img src="${esc(img)}" alt="" loading="lazy">` : "<span></span>"}
+      <div class="osi-text"><strong>${esc(i.name)}</strong><span>${esc(i.size)} &middot; Qty ${i.qty}</span></div>
+      <div class="osi-price">${was}<span>${Cart.formatPrice(i.lineTotal)}</span></div>
+    </div>`;
+  }).join("");
 
   totalsEl.innerHTML = `
     <div class="summary-row"><span>Subtotal</span><span>${Cart.formatPrice(subtotal)}</span></div>

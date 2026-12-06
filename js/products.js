@@ -305,7 +305,8 @@ function renderSaleSection() {
     set("nyNote", `Sale prices apply automatically at checkout until ${d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}, while stocks last.`);
   }
   const label = g => g === "women" ? "For Her" : g === "men" ? "For Him" : "Unisex";
-  grid.innerHTML = items.map(p => `
+  const shown = items.slice(0, 4);   // the full sale range is in the collection below, flagged "Sale"
+  grid.innerHTML = shown.map(p => `
     <article class="ny-card" data-id="${p.id}">
       <a class="ny-card-media" href="pages/${encodeURIComponent(p.id)}" aria-label="${p.name}">
         <span class="ny-badge">&minus;${p.sale_percent}%</span>
@@ -320,7 +321,8 @@ function renderSaleSection() {
           <button type="button" class="btn" data-ny-buy="${p.id}">Buy Now</button>
         </div>
       </div>
-    </article>`).join("");
+    </article>`).join("") + (items.length > shown.length
+      ? `<a class="ny-more tf-link-cta" href="#shop">See all ${items.length} parfums on sale</a>` : "");
   grid.querySelectorAll("[data-ny-add]").forEach(b => b.addEventListener("click", () => Cart.add(b.dataset.nyAdd, 1)));
   grid.querySelectorAll("[data-ny-buy]").forEach(b => b.addEventListener("click", () => Cart.buyNow(b.dataset.nyBuy, 1)));
   const cd = document.getElementById("nyCountdown");
@@ -405,10 +407,8 @@ function productCardHTML(p, index = 0) {
     : stockInfo.lowStock
       ? `<span class="card-badge card-badge-low">${stockInfo.label}</span>`
       : p.on_sale
-        ? `<span class="card-badge card-badge-sale">New Year &minus;${p.sale_percent}%</span>`
-      : savePct >= 5
-        ? `<span class="card-badge">&minus;${savePct}%</span>`
-        : (index < 2 ? '<span class="card-badge">Bestseller</span>' : "");
+        ? `<span class="card-badge card-badge-sale">Sale &minus;${p.sale_percent}%</span>`
+      : (index < 2 ? '<span class="card-badge">Bestseller</span>' : "");
   const galleryControls = hasMulti ? `
         <button type="button" class="card-gallery-arrow prev" data-card-prev aria-label="Previous photo">&#10094;</button>
         <button type="button" class="card-gallery-arrow next" data-card-next aria-label="Next photo">&#10095;</button>

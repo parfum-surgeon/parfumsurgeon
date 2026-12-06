@@ -37,7 +37,7 @@ def head(r, title, desc, path, image, og_type="website", schema=(), extra=""):
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="{r}css/style.css?v=58">
+  <link rel="stylesheet" href="{r}css/style.css?v=67">
 {ld}{extra}
 </head>
 '''
@@ -127,7 +127,7 @@ def footer(r, scripts=()):
     </div>
   </footer>
 
-  <script src="{r}config/store-config.js?v=9"></script>
+  <script src="{r}config/store-config.js?v=10"></script>
   <script src="{r}js/sale.js?v=1"></script>
   <script src="{r}js/site-settings.js?v=5"></script>
   <script src="{r}js/wishlist.js?v=1"></script>
