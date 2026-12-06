@@ -105,13 +105,19 @@ function initFooterYear() {
 function initTopPromoTicker() {
   const bar = document.querySelector(".top-promo-bar");
   if (!bar) return;
-  const messages = [
+  const messages = [];
+  if (window.PSSale && PSSale.active()) {
+    const c = PSSale.config();
+    messages.push(`${c.title || "The New Year Sale"}: ${c.percent}% off selected parfums`);
+  }
+  messages.push(
     "Nationwide Cash on Delivery across Pakistan",
     "12+ Hour Lasting 50ml Perfumes",
     "30-Day Hassle-Free Exchange Policy",
     "Curated 2-Bottle & 3-Bottle Signature Bundles"
-  ];
+  );
   let span = bar.querySelector(".top-promo-text");
+  if (span) span.textContent = messages[0];
   if (!span) {
     bar.innerHTML = `<span class="top-promo-text">${messages[0]}</span>`;
     span = bar.querySelector(".top-promo-text");

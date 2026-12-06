@@ -59,7 +59,7 @@
         list = rows.map(r => {
           const fb = byId.get(String(r.id)) || {};
           const updatedMs = r.updated_at ? Date.parse(r.updated_at) : 0;
-          const useRepoImage = fb.image && (!r.image || !updatedMs || updatedMs < Date.parse("2026-11-15T18:00:00Z"));
+          const useRepoImage = window.psPreferRepoImage ? psPreferRepoImage(r.image, fb.image) : (fb.image && (!r.image || !updatedMs || updatedMs < Date.parse("2026-11-15T18:00:00Z")));
           return {
             ...fb,
             ...r,
@@ -118,8 +118,9 @@
     if (!product) return;
 
     const genderLabel = product.gender === "women" ? "Women's Collection" : product.gender === "unisex" ? "Unisex Collection" : "Men's Collection";
-    const sale = Number(product.sale_price || product.salePrice || 0);
-    const basePrice = Number(product.price || 0);
+    const priced = window.PSSale ? PSSale.apply(product) : product;
+    const sale = priced.on_sale ? Number(priced.price) : Number(product.sale_price || product.salePrice || 0);
+    const basePrice = Number(priced.regular_price ?? product.price ?? 0);
     const activePrice = (sale > 0 && sale < basePrice) ? sale : basePrice;
     const outOfStock = product.inStock === false || Number(product.stock) === 0;
 

@@ -42,7 +42,7 @@
         rows.forEach(r => {
           const fb = byId.get(String(r.id)) || {};
           const updatedMs = r.updated_at ? Date.parse(r.updated_at) : 0;
-          const useRepoImg = fb.image && (!r.image || !updatedMs || updatedMs < Date.parse("2026-11-15T18:00:00Z"));
+          const useRepoImg = window.psPreferRepoImage ? psPreferRepoImage(r.image, fb.image) : (fb.image && (!r.image || !updatedMs || updatedMs < Date.parse("2026-11-15T18:00:00Z")));
           byId.set(String(r.id), {
             ...fb,
             ...r,
@@ -82,10 +82,22 @@
     const map = await loadLiveCatalog();
 
     // Update any element bound to a product's live price, image, name, or description
-    document.querySelectorAll("[data-live-price]").forEach(el => {
-      const p = map.get(el.dataset.livePrice);
-      if (p && p.price) el.textContent = formatPKR(p.price);
-    });
+    const renderPrices = () => {
+      document.querySelectorAll("[data-live-price]").forEach(el => {
+        const raw = map.get(el.dataset.livePrice);
+        if (!raw || !raw.price) return;
+        const p = window.PSSale ? PSSale.apply(raw) : raw;
+        if (p.on_sale) {
+          el.innerHTML = formatPKR(p.price) + ' <s class="ps-was">' + formatPKR(p.regular_price) + '</s>' +
+            (el.closest(".ad-sticky-mobile") ? "" : ' <span class="ps-sale-chip">New Year &minus;' + p.sale_percent + '%</span>');
+        } else {
+          el.textContent = formatPKR(p.price);
+        }
+      });
+      if (window.PSSale) cfg.products = PSSale.applyAll(Array.from(map.values()));
+    };
+    renderPrices();
+    document.addEventListener("sale:updated", renderPrices);
     document.querySelectorAll("[data-live-img]").forEach(el => {
       const p = map.get(el.dataset.liveImg);
       if (!p) return;

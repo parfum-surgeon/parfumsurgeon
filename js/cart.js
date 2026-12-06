@@ -130,7 +130,7 @@ const Cart = {
     return items.map(item => {
       const product = (STORE_CONFIG.products || []).find(p => String(p.id) === String(item.productId));
       if (!product) return null;
-      const unitPrice = Number(product.price || 0);
+      const unitPrice = Number(window.PSSale ? PSSale.salePrice(product) : (product.price || 0));
       const qty = Math.max(1, Math.floor(Number(item.qty) || 1));
       return {
         id: String(product.id),

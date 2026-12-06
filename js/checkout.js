@@ -269,7 +269,7 @@ async function syncLiveProductsForCheckout() {
     if (cachedRaw) {
       const cached = JSON.parse(cachedRaw);
       if (Array.isArray(cached) && cached.length) {
-        STORE_CONFIG.products = cached.map(p => ({ ...p, price: Number(p.price ?? 0) }));
+        STORE_CONFIG.products = cached.map(p => ({ ...p, price: Number(p.regular_price ?? p.price ?? 0) }));
       }
     }
   } catch (e) {}
@@ -289,7 +289,7 @@ async function syncLiveProductsForCheckout() {
     const synced = rows.map(row => {
       const fb = localById.get(String(row.id)) || {};
       const updatedMs = row.updated_at ? Date.parse(row.updated_at) : 0;
-      const useRepoImage = fb.image && (!row.image || !updatedMs || updatedMs < Date.parse("2026-11-15T18:00:00Z"));
+      const useRepoImage = window.psPreferRepoImage ? psPreferRepoImage(row.image, fb.image) : (fb.image && (!row.image || !updatedMs || updatedMs < Date.parse("2026-11-15T18:00:00Z")));
       return {
         ...fb,
         ...row,
@@ -306,7 +306,7 @@ async function syncLiveProductsForCheckout() {
         synced.push(lp);
       }
     });
-    STORE_CONFIG.products = synced;
+    STORE_CONFIG.products = window.PSSale ? PSSale.applyAll(synced) : synced;
     try { localStorage.setItem("ps_cached_products_v2", JSON.stringify(STORE_CONFIG.products)); } catch (e) {}
   } catch (e) {
     console.warn("Checkout product sync unavailable; using cached/built-in catalogue.", e);

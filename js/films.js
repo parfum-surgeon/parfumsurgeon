@@ -9,7 +9,7 @@
 (function () {
   const reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const saveData = !!(navigator.connection && navigator.connection.saveData);
-  const isPhone = () => window.matchMedia("(max-width: 760px)").matches;
+  const isPhone = () => window.matchMedia("(max-width: 860px)").matches;
 
   function pickSource(video) {
     const mobile = video.dataset.srcMobile;
@@ -18,6 +18,7 @@
 
   function pickPoster(video) {
     if (isPhone() && video.dataset.posterMobile) video.poster = video.dataset.posterMobile;
+    else if (!video.getAttribute("poster") && video.dataset.posterDesktop) video.poster = video.dataset.posterDesktop;
   }
 
   function load(video) {

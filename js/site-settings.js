@@ -14,6 +14,11 @@
       set('storeHeroText',s.hero_text);
     }
     set('storeAboutText',s.about_text);
+    // New brand hero (dashboard: Brand hero section)
+    set('phTitleText',s.brand_hero_title);
+    set('phTitleEm',s.brand_hero_title_em);
+    set('phLead',s.brand_hero_text);
+    if(s.new_year_sale!==undefined)window.__psSaleConfig=s.new_year_sale||null;
     if(s.logo_image && s.logo_image.includes('parfum-surgeon-logo.png')){
       document.querySelectorAll('.logo-link img, .footer-logo, #storeLogo').forEach(logo=>{
         if(logo.getAttribute('src')!==s.logo_image)logo.src=s.logo_image;

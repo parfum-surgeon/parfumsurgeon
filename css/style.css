@@ -4,7 +4,7 @@
    black / white / warm stone, sparing antique gold, square geometry,
    light wide-tracked type, full-bleed film and photography.
    ===================================================================== */
-@import url('https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&display=swap');
+/* Fonts are linked from each page's <head> (preconnect + stylesheet) so they load in parallel. */
 
 /* ---------------------------------------------------------------------
    1. Tokens
@@ -1049,7 +1049,7 @@ p { color: var(--ink-2); }
   display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2.6vw, 40px);
 }
 .ps-note { display: flex; flex-direction: column; gap: 10px; }
-.ps-note-media { margin: 0 0 8px; aspect-ratio: 4 / 5; overflow: hidden; background: #111; }
+.ps-note-media { margin: 0 0 8px; aspect-ratio: 4 / 5; overflow: hidden; background: #f3ede3; }
 .ps-note-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.4s var(--ease); }
 .ps-note:hover .ps-note-media img { transform: scale(1.04); }
 .ps-note-tier { font-size: 0.62rem; letter-spacing: var(--track-label); text-transform: uppercase; color: var(--gold); }
@@ -1320,3 +1320,314 @@ button, a, input, select, textarea, summary { touch-action: manipulation; }
 .ps-reel-cta { font-size: .78rem; letter-spacing: .14em; text-transform: uppercase; color: var(--mute); }
 .ps-reel-card:hover .ps-reel-cta { color: var(--ink); }
 @media (max-width: 640px) { .ps-reel-track { grid-auto-columns: 72vw; } }
+
+
+/* =====================================================================
+   V4 — IVORY HOUSE
+   Light ivory, champagne and gold. Cormorant Garamond for display type,
+   Jost for everything you read or tap. Overrides the earlier black theme.
+   ===================================================================== */
+:root {
+  --paper: #fbf8f2;
+  --stone: #f3ede3;
+  --sand: #ebe2d3;
+  --champagne: #e6d6b8;
+  --ink: #1f1b16;
+  --ink-2: #4a4239;
+  --mute: #6e655a;
+  --line: #e6ddcf;
+  --line-strong: #d4c7b3;
+  --line-dark: rgba(31, 27, 22, 0.14);
+  --gold: #8f6d34;          /* 4.9:1 on ivory: safe for small gold text */
+  --gold-soft: #b8955a;
+  --gold-bright: #c9a465;
+  --sale: #8c2f2b;
+  --font-display: 'Cormorant Garamond', 'Times New Roman', serif;
+}
+body { background: var(--paper); color: var(--ink); }
+::selection { background: var(--champagne); color: var(--ink); }
+
+/* Display type: serif, still uppercase and tracked like a couture house */
+h1, h2, .ps-reel-head h2, .ps-film-band h2, .experience-heading h2 {
+  font-family: var(--font-display); font-weight: 500; letter-spacing: 0.06em; line-height: 1.08;
+}
+h1 { font-size: clamp(2.3rem, 5vw, 4.4rem); }
+h2 { font-size: clamp(1.75rem, 3vw, 2.7rem); }
+h3, h4, .eyebrow, .tf-eyebrow, .btn, nav, .tf-link-cta { font-family: var(--font-sans); }
+
+/* Buttons: ink on ivory, gold hover */
+.btn, .ad-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.btn:hover, .ad-btn-primary:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.btn-gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+.btn-gold:hover { background: var(--ink); border-color: var(--ink); }
+.section-dark .btn, .section-dark .btn-gold, .deals-section .btn, .newsletter-band .btn, .brand-experience .btn,
+.ad-hero .ad-btn-primary, .ps-film-band .btn { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.section-dark .btn:hover, .deals-section .btn:hover, .newsletter-band .btn:hover, .brand-experience .btn:hover,
+.ad-hero .ad-btn-primary:hover, .ps-film-band .btn:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.section-dark .btn-outline, .ad-hero .ad-btn-secondary { color: var(--ink) !important; border-color: var(--ink) !important; }
+.section-dark .btn-outline:hover, .ad-hero .ad-btn-secondary:hover { background: var(--ink) !important; color: var(--paper) !important; }
+
+/* Announcement bar */
+.top-promo-bar, .ad-topbar { background: var(--ink); color: #f3e7cf; border-bottom: 0; }
+.top-promo-bar a { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
+
+/* Header: ivory, frosted when scrolled */
+.site-header { background: rgba(251, 248, 242, 0.96); color: var(--ink); border-bottom: 1px solid var(--line); }
+.header-search-form { border-bottom-color: var(--line-strong); }
+.header-search-form input { color: var(--ink); }
+.header-search-form input::placeholder { color: var(--mute); }
+.header-search-form input::-webkit-search-cancel-button { filter: none; }
+.header-search-form button, .header-icon-link, .cart-btn, .nav-toggle { color: var(--ink); }
+.cart-count, .wishlist-count { background: var(--gold); color: #fff; }
+.main-nav a { color: var(--ink-2); }
+.main-nav a::after { background: var(--gold); }
+.main-nav a:hover, .main-nav a.active { color: var(--ink); }
+.page-home .top-promo-bar { position: relative; background: var(--ink); border-color: transparent; }
+.page-home .site-header { position: sticky; top: 0; background: rgba(251, 248, 242, 0.9); border-color: var(--line);
+  -webkit-backdrop-filter: saturate(140%) blur(14px); backdrop-filter: saturate(140%) blur(14px); }
+.page-home .site-header.is-scrolled { top: 0; background: rgba(251, 248, 242, 0.96); border-color: var(--line); }
+.page-home .site-header:not(.is-scrolled) .header-search-form { border-color: var(--line-strong); }
+.whatsapp-float { background: #1f7a4d; color: #fff; border-color: transparent; box-shadow: 0 8px 24px rgba(31, 27, 22, .18); }
+.toast { background: var(--ink); color: var(--paper); }
+
+/* Sections that used to be black */
+.section-dark { background: var(--stone); color: var(--ink); }
+.section-dark p, .section-dark .section-header p { color: var(--mute); }
+.deals-section { background: var(--stone); color: var(--ink); }
+.deal-showcase-bottle { color: var(--ink); }
+.deal-showcase-bottle span, .deal-price-row, .deal-mini-card > p, .deals-hero-copy > p { color: var(--mute); }
+.deal-price-row strong { color: var(--ink); }
+.deal-tag, .pillar-index, .experience-heading h2 span { color: var(--gold); }
+.deals-cards, .deal-mini-card { border-color: var(--line-strong); }
+.newsletter-band { background: var(--champagne); border-top: 0; }
+.newsletter-band p { color: var(--ink-2); }
+.newsletter-form input { color: var(--ink); border-color: rgba(31, 27, 22, .35); background: transparent; }
+.newsletter-form input::placeholder { color: var(--ink-2); }
+.newsletter-form input:focus { border-color: var(--ink); }
+.newsletter-msg { color: var(--ink-2); }
+.brand-experience { background: var(--paper); }
+.experience-pillars, .experience-pillar, .experience-foot { border-color: var(--line-strong); }
+.experience-foot { color: var(--mute); }
+.site-footer { background: var(--sand); color: var(--ink-2); }
+.footer-brand p, .site-footer li { color: var(--ink-2); }
+.site-footer h4 { color: var(--ink); }
+.site-footer a:hover { color: var(--gold); }
+.footer-social a { border-color: var(--line-strong); color: var(--ink); }
+.footer-social a:hover { background: var(--ink); color: var(--paper); }
+.footer-bottom { border-color: var(--line-strong); color: var(--mute); }
+.ps-reel { background: var(--stone); }
+.ps-reel-media { background: var(--sand); }
+.ps-maison { background: var(--stone) !important; color: var(--ink) !important; }
+.ps-maison p { color: var(--ink-2) !important; }
+.ps-maison h2 { color: var(--ink) !important; }
+.ps-wear { background: var(--stone); color: var(--ink); }
+.ps-wear-copy h2, .ps-facts dd { color: var(--ink); }
+.ps-wear-copy .tf-eyebrow, .ps-facts dt { color: var(--gold); }
+.ps-wear-lead { color: var(--ink-2); }
+.ps-facts { border-color: var(--line-strong); }
+.image-lightbox { background: rgba(251, 248, 242, .97) !important; }
+.image-lightbox-close, .lightbox-close { color: var(--ink); }
+.image-lightbox-hint { color: var(--mute); }
+.lightbox-arrow { background: rgba(31, 27, 22, .08); color: var(--ink); }
+.modal-overlay { background: rgba(31, 27, 22, .42); }
+.card-badge { background: var(--paper); color: var(--ink); border: 1px solid var(--line-strong); }
+.card-badge-sale { background: var(--sale) !important; color: #fff !important; border-color: var(--sale) !important; }
+.compare-price { color: var(--mute); text-decoration: line-through; }
+
+/* Product & ad landing pages */
+.ad-header { background: rgba(251, 248, 242, .96); color: var(--ink); border-bottom: 1px solid var(--line);
+  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+.ad-header-links a { color: var(--ink-2); }
+.ad-header-links a:hover { color: var(--gold); }
+.ad-header .ad-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+.ad-header .ad-btn-primary:hover { background: var(--gold); border-color: var(--gold); color: #fff; }
+.ad-hero { background: var(--stone); color: var(--ink); }
+.ad-hero p, .ad-hero .ad-price-note { color: var(--ink-2); }
+.ad-hero h1 { color: var(--ink); }
+.ad-hero .tf-eyebrow { color: var(--gold); }
+.ad-hero .ad-price-bar { border-color: var(--line-strong); }
+.ad-hero-framed .tf-media-frame::after { background: linear-gradient(to top, rgba(251, 248, 242, .92) 0%, rgba(251, 248, 242, .35) 40%, rgba(251, 248, 242, 0) 70%) !important; }
+.rb-thumb-film { background: rgba(31, 27, 22, .78); }
+.ps-was { color: var(--mute); font-size: .78em; font-weight: 400; margin-left: 6px; }
+.ps-sale-chip { display: inline-block; vertical-align: middle; margin-left: 8px; padding: 4px 8px; background: var(--sale); color: #fff;
+  font-size: .56rem; letter-spacing: .18em; text-transform: uppercase; font-weight: 500; }
+
+/* Layout fixes found in the audit */
+.pdp-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); }
+.rb-pdp-layout, .pdp-grid, .checkout-grid, .finder-card, .deals-hero-card, .newsletter-inner { min-width: 0; }
+.pdp-grid > *, .rb-pdp-layout > *, .checkout-grid > * { min-width: 0; }
+
+@media (max-width: 860px) {
+  .main-nav { background: var(--paper); }
+  .main-nav a { border-bottom-color: var(--line); color: var(--ink); }
+  body.nav-open.page-home .site-header, body.nav-open.page-home .top-promo-bar { background: var(--paper); }
+  body.nav-open.page-home .top-promo-bar { background: var(--ink); }
+  .ad-sticky-mobile { background: rgba(251, 248, 242, .97); color: var(--ink); border-top: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px); }
+  .ad-sticky-mobile strong { color: var(--ink) !important; }
+  .ad-sticky-mobile div > div { color: var(--gold) !important; }
+  .ad-sticky-mobile .ad-btn-primary { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .experience-pillar { border-bottom-color: var(--line-strong); }
+  .pdp-grid, .rb-pdp-layout, .checkout-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---------- New brand hero ---------- */
+.ph-hero { position: relative; background: var(--stone); overflow: hidden; }
+.ph-media { position: relative; height: min(86vh, 860px); min-height: 520px; }
+.ph-media video, .ph-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ph-media::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(251, 248, 242, .92) 0%, rgba(251, 248, 242, .62) 30%, rgba(251, 248, 242, 0) 58%); }
+.ph-copy { position: absolute; z-index: 2; left: 0; right: 0; top: 50%; transform: translateY(-50%);
+  max-width: 1600px; margin: 0 auto; padding: 0 var(--pad-x); }
+.ph-copy-inner { max-width: 560px; }
+.ph-kicker { display: flex; align-items: center; gap: 14px; font-size: .66rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
+.ph-kicker::before { content: ""; width: 38px; height: 1px; background: var(--gold); }
+.ph-hero h1 { font-size: clamp(2.6rem, 5.6vw, 5.2rem); letter-spacing: .04em; color: var(--ink); margin-bottom: 22px; text-transform: none; font-weight: 500; }
+.ph-hero h1 em { font-style: italic; font-weight: 400; color: var(--gold); }
+.ph-lead { font-size: 1.02rem; line-height: 1.75; color: var(--ink-2); max-width: 470px; margin-bottom: 32px; }
+.ph-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+.ph-ctas .btn { min-width: 200px; }
+.ph-ctas .btn-ghost { background: transparent; color: var(--ink); border-color: var(--ink); }
+.ph-ctas .btn-ghost:hover { background: var(--ink); color: var(--paper); }
+.ph-facts { display: flex; flex-wrap: wrap; gap: 10px 28px; margin-top: 34px; padding-top: 22px; border-top: 1px solid var(--line-strong); max-width: 520px; }
+.ph-facts span { font-size: .62rem; letter-spacing: .22em; text-transform: uppercase; color: var(--ink-2); }
+.ph-facts strong { display: block; font-family: var(--font-display); font-size: 1.5rem; letter-spacing: .02em; color: var(--ink); font-weight: 500; text-transform: none; }
+.ph-toggle { position: absolute; z-index: 3; right: var(--pad-x); bottom: 22px; font-size: .6rem; letter-spacing: .24em; text-transform: uppercase; color: var(--ink-2);
+  background: rgba(251, 248, 242, .8); padding: 8px 12px; border: 1px solid var(--line-strong); }
+/* Tablets and small laptops: the wide film has no room for the copy beside it, so stack them */
+@media (min-width: 861px) and (max-width: 1280px) {
+  .ph-media { height: auto; min-height: 0; aspect-ratio: 16 / 9; max-height: 72vh; width: 100%; }
+  .ph-media::after { background: linear-gradient(to top, rgba(243, 237, 227, 1) 0%, rgba(243, 237, 227, 0) 22%); }
+  .ph-copy { position: relative; top: auto; transform: none; padding: 8px var(--pad-x) 56px; margin-top: -24px; }
+  .ph-copy-inner { max-width: 760px; }
+  .ph-hero h1 { font-size: clamp(2.6rem, 5vw, 3.8rem); }
+  .ph-toggle { bottom: auto; top: 14px; }
+}
+@media (max-width: 860px) {
+  .ph-media { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
+  .ph-media::after { background: linear-gradient(to top, rgba(243, 237, 227, 1) 0%, rgba(243, 237, 227, 0) 30%); }
+  .ph-copy { position: relative; top: auto; transform: none; padding: 4px var(--pad-x) 48px; margin-top: -40px; }
+  .ph-hero h1 { font-size: clamp(2.3rem, 10vw, 3.2rem); }
+  .ph-ctas .btn { flex: 1 1 100%; }
+  .ph-toggle { bottom: auto; top: 14px; }
+}
+
+/* ---------- New Year Sale ---------- */
+.ny-sale { position: relative; padding: clamp(64px, 8vw, 112px) 0; background:
+  radial-gradient(1200px 400px at 80% -10%, rgba(201, 164, 101, .28), transparent 60%),
+  linear-gradient(180deg, #f6efe2 0%, var(--paper) 100%); overflow: hidden; }
+.ny-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.ny-head h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin: 6px 0 12px; }
+.ny-head h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
+.ny-head p { color: var(--ink-2); max-width: 520px; }
+.ny-countdown { display: flex; gap: 10px; justify-content: flex-end; }
+.ny-unit { min-width: 74px; padding: 14px 10px 10px; text-align: center; background: var(--paper); border: 1px solid var(--line-strong); }
+.ny-unit b { display: block; font-family: var(--font-display); font-size: 2rem; font-weight: 500; line-height: 1; color: var(--ink); }
+.ny-unit span { font-size: .56rem; letter-spacing: .22em; text-transform: uppercase; color: var(--mute); }
+.ny-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(12px, 1.6vw, 24px); }
+.ny-card { position: relative; display: flex; flex-direction: column; background: var(--paper); border: 1px solid var(--line); transition: transform .5s var(--ease), box-shadow .5s var(--ease); }
+.ny-card:hover { transform: translateY(-4px); box-shadow: 0 22px 44px -26px rgba(31, 27, 22, .35); }
+.ny-card-media { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--stone); }
+.ny-card-media img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
+.ny-card:hover .ny-card-media img { transform: scale(1.04); }
+.ny-badge { position: absolute; left: 12px; top: 12px; z-index: 2; background: var(--sale); color: #fff; font-size: .58rem; letter-spacing: .2em; text-transform: uppercase; padding: 6px 10px; }
+.ny-card-body { padding: 18px 18px 20px; display: grid; gap: 6px; }
+.ny-card-body .ny-tag { font-size: .6rem; letter-spacing: .22em; text-transform: uppercase; color: var(--gold); }
+.ny-card-body h3 { font-family: var(--font-display); font-size: 1.35rem; letter-spacing: .06em; font-weight: 500; }
+.ny-price { display: flex; align-items: baseline; gap: 10px; flex-wrap: wrap; }
+.ny-price strong { font-size: 1.05rem; color: var(--sale); font-weight: 500; }
+.ny-price s { color: var(--mute); font-size: .84rem; }
+.ny-price em { font-style: normal; font-size: .64rem; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
+.ny-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 10px; }
+.ny-actions .btn { min-height: 44px; padding: 0 10px; font-size: .6rem; }
+.ny-note { margin-top: 22px; font-size: .74rem; color: var(--mute); text-align: center; }
+@media (max-width: 1024px) { .ny-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 760px) {
+  .ny-head { grid-template-columns: 1fr; }
+  .ny-countdown { justify-content: flex-start; }
+  .ny-unit { min-width: 0; flex: 1; }
+  .ny-actions { grid-template-columns: 1fr; }
+  .ny-card-body { padding: 14px 12px 16px; }
+  .ny-card-body h3 { font-size: 1.1rem; }
+}
+
+/* Anchor jumps land below the sticky header */
+section[id], [id="shop"], [id="newyear"] { scroll-margin-top: 130px; }
+@media (max-width: 860px) { section[id], [id="shop"], [id="newyear"] { scroll-margin-top: 76px; } }
+/* Tablet / small laptop: keep the menu on one tidy line */
+@media (min-width: 861px) and (max-width: 1240px) {
+  .main-nav { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; scrollbar-width: none; gap: 0 22px; padding-bottom: 12px;
+    -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%);
+            mask-image: linear-gradient(90deg, transparent 0, #000 16px, #000 calc(100% - 28px), transparent 100%); }
+  .main-nav::-webkit-scrollbar { display: none; }
+  .main-nav a { flex: 0 0 auto; letter-spacing: 0.18em; }
+}
+@media (min-width: 1241px) and (max-width: 1440px) { .main-nav { gap: 4px 22px; } .main-nav a { letter-spacing: 0.18em; } }
+@media (max-width: 760px) {
+  .top-promo-bar, .ad-topbar { height: auto; min-height: var(--promo-h); padding: 6px 12px; font-size: 0.56rem; letter-spacing: 0.14em; line-height: 1.4; }
+}
+.pdp-gallery { grid-template-columns: minmax(0, 1fr); }
+.pdp-thumbs { overflow-x: auto; scrollbar-width: none; }
+
+/* =====================================================================
+   READABILITY FLOOR — small uppercase labels never drop below ~11px,
+   buttons ~11.5px, form labels and notes ~12px, on every device.
+   ===================================================================== */
+.top-promo-text, .ad-topbar { font-size: .72rem !important; letter-spacing: .14em; }
+.btn, .ad-btn-primary, .card-actions .btn, .deal-mini-card .btn { font-size: .72rem !important; }
+.tag, .card-badge, .card-badge-sale, .card-gallery-counter, .ps-atlas-kind, .ny-badge, .ny-tag,
+.deal-tag, .finder-badge, .finder-label, .pillar-index, .stock-pill, .ph-toggle, .ps-sale-chip,
+.rb-stage-counter, .image-lightbox-hint, .ad-bag-badge, .ps-note-tier,
+.deal-showcase-bottle span, .experience-foot span, .footer-social a, .seo-crumbs, .seo-crumbs a, .seo-crumbs span,
+.rb-rating-line span { font-size: .7rem !important; }
+.rb-thumb-film { font-size: .62rem !important; }
+.ph-facts span, .ny-unit span { font-size: .68rem !important; }
+.ny-price em, .ad-price-note, .footer-bottom, .footer-year, dt { font-size: .78rem !important; }
+.form-group label { font-size: .76rem !important; }
+.mood-chip { font-size: .74rem !important; }
+@media (max-width: 860px) {
+  .top-promo-text, .ad-topbar { font-size: .68rem !important; letter-spacing: .1em; }
+}
+
+/* Journal article header: ivory, matching the rest of the house */
+.ps-article-hero { background: var(--stone); color: var(--ink); }
+.ps-article-head h1 { color: var(--ink); }
+.ps-article-head .tf-eyebrow { color: var(--gold); }
+.ps-article-head .seo-crumbs, .ps-article-head .seo-crumbs a { color: var(--ink-2); }
+.ps-article-meta { color: var(--ink-2); }
+
+/* =====================================================================
+   DARK LOGO BAR — the gold crest sits on near-black, like the box.
+   Everything below the header stays ivory.
+   ===================================================================== */
+.site-header, .page-home .site-header, .page-home .site-header.is-scrolled,
+body.nav-open.page-home .site-header, .ad-header {
+  background: rgba(18, 15, 12, 0.97) !important; color: #f3ead9; border-bottom: 1px solid rgba(201, 162, 90, 0.28) !important;
+}
+.site-header .header-search-form { border-bottom-color: rgba(243, 234, 217, 0.28) !important; }
+.site-header .header-search-form input { color: #f3ead9; }
+.site-header .header-search-form input::placeholder { color: rgba(243, 234, 217, 0.55); }
+.site-header .header-search-form button, .site-header .header-icon-link, .site-header .cart-btn, .site-header .nav-toggle,
+.ad-header .header-icon-link, .ad-header .cart-btn, .ad-header .nav-toggle, .ad-header a { color: #f3ead9; }
+.site-header .header-icon-link svg, .site-header .cart-btn svg, .ad-header svg { stroke: currentColor; }
+.site-header .nav-toggle span, .site-header .nav-toggle::before, .site-header .nav-toggle::after { background: #f3ead9; }
+.cart-count, .wishlist-count { background: #c9a25a; color: #15120e; }
+@media (min-width: 861px) {
+  .site-header .main-nav a { color: rgba(243, 234, 217, 0.78); }
+  .site-header .main-nav a:hover, .site-header .main-nav a.active { color: #e2c48a; }
+  .site-header .main-nav a::after { background: #c9a25a; }
+}
+.ad-header-links a { color: rgba(243, 234, 217, 0.78); }
+.ad-header-links a:hover { color: #e2c48a; }
+.ad-header .ad-btn-primary { background: #c9a25a; color: #15120e; border-color: #c9a25a; }
+.ad-header .ad-btn-primary:hover { background: #e2c48a; border-color: #e2c48a; color: #15120e; }
+@media (max-width: 860px) {
+  /* a blurred header would become the containing block of the fixed menu panel and squash it */
+  .site-header, .page-home .site-header, .page-home .site-header.is-scrolled { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; transform: none !important; filter: none !important; }
+  .main-nav { background: #15120e !important; }
+  .main-nav a { color: #f3ead9 !important; border-bottom-color: rgba(243, 234, 217, 0.12) !important; }
+  .main-nav a.active { color: #e2c48a !important; }
+}
+
+/* Discovery Set film + gallery (tester page) */
+.ad-discovery-gallery video,.ad-discovery-gallery img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#f3ede3;border:1px solid rgba(143,109,52,.18)}

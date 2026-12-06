@@ -1,3 +1,7 @@
+/* Product cards load the 600px copy of a studio photo; modal and lightbox use the full photo. */
+function cardSrc(u) { return String(u || "").replace(/(assets\/products\/the-[a-z]+\/0[1-4]-[a-z]+)\.jpg/, "$1-sm.jpg"); }
+function fullSrc(u) { return String(u || "").replace(/-sm\.jpg/, ".jpg"); }
+
 /* =====================================================================
    PRODUCTS.JS — product grid, filtering, search, and detail modal
    ===================================================================== */
@@ -70,18 +74,15 @@ function updateCatalogStructuredData(products) {
 
 function shouldPreferRepoImage(row, fallback) {
   if (!fallback || !fallback.image) return false;
-  if (!row || !row.image) return true;
-  const updatedMs = row.updated_at ? Date.parse(row.updated_at) : 0;
-  // Ignore pre-shoot (2026-12-05) Supabase image URLs so the new studio photos show immediately;
-  // any newer image saved via Store Control Center (updated_at > 2026-12-05T18:00Z) still wins.
-  return !updatedMs || updatedMs < Date.parse("2026-12-05T18:00:00Z");
+  if (window.psPreferRepoImage) return psPreferRepoImage(row && row.image, fallback.image);
+  return !row || !row.image;
 }
 
 function normalizeStoreProduct(p, fallback = {}) {
   const genderRaw = String(p.gender || fallback.gender || "unisex").toLowerCase();
   const gender = ["men", "male", "m"].includes(genderRaw) ? "men"
     : ["women", "female", "f"].includes(genderRaw) ? "women" : "unisex";
-  return {
+  const out = {
     ...fallback,
     ...p,
     id: String(p.id || fallback.id || ""),
@@ -96,7 +97,21 @@ function normalizeStoreProduct(p, fallback = {}) {
     personality: p.personality || fallback.personality || "",
     occasions: p.occasions || fallback.occasions || ""
   };
+  // Regular price is whatever Supabase / store-config says; the sale price is derived from it.
+  out.price = Number(p.regular_price ?? p.price ?? fallback.price ?? 3499);
+  if (out.on_sale) delete out.compare_price;
+  delete out.regular_price; delete out.on_sale; delete out.sale_percent;
+  return window.PSSale ? PSSale.apply(out) : out;
 }
+
+document.addEventListener("sale:updated", () => {
+  if (!Array.isArray(STORE_CONFIG.products) || !window.PSSale) return;
+  STORE_CONFIG.products = STORE_CONFIG.products.map(p => PSSale.apply(p));
+  renderProductGrid(); renderSignatureGrid(); renderDealsSection();
+  if (typeof renderSaleSection === "function") renderSaleSection();
+  updateCatalogStructuredData(STORE_CONFIG.products);
+  if (typeof Cart !== "undefined" && typeof Cart.renderDrawer === "function") Cart.renderDrawer();
+});
 
 // Parfums lead the catalogue; 5ml discovery sets follow.
 function sortCatalog(list) {
@@ -135,12 +150,14 @@ async function loadStoreProducts() {
     renderProductGrid();
     renderSignatureGrid();
     renderDealsSection();
+    renderSaleSection();
     updateCatalogStructuredData(STORE_CONFIG.products);
   } else if (!hasBackend) {
     STORE_CONFIG.products = sortCatalog(localProducts);
     renderProductGrid();
     renderSignatureGrid();
     renderDealsSection();
+    renderSaleSection();
     updateCatalogStructuredData(STORE_CONFIG.products);
     return;
   } else {
@@ -172,6 +189,7 @@ async function loadStoreProducts() {
       renderProductGrid();
       renderSignatureGrid();
       renderDealsSection();
+      renderSaleSection();
       updateCatalogStructuredData(STORE_CONFIG.products);
       Cart.updateHeaderCount();
       if (typeof Cart.renderDrawer === "function") Cart.renderDrawer();
@@ -183,6 +201,7 @@ async function loadStoreProducts() {
       renderProductGrid();
       renderSignatureGrid();
       renderDealsSection();
+      renderSaleSection();
       updateCatalogStructuredData(STORE_CONFIG.products);
     }
   }
@@ -225,7 +244,7 @@ function renderDealsSection() {
     const featured = list.slice(0, 3);
     showcase.innerHTML = featured.map(p => `
       <button type="button" class="deal-showcase-bottle" data-showcase-id="${p.id}" aria-label="View ${p.name} details">
-        <img src="${resolveAssetPath(getPrimaryProductImage(p.image, p.id))}" alt="${p.name}" loading="lazy">
+        <img src="${cardSrc(resolveAssetPath(getPrimaryProductImage(p.image, p.id)))}" alt="${p.name}" loading="lazy">
         <span>${p.name}</span>
       </button>
     `).join("");
@@ -238,7 +257,7 @@ function renderDealsSection() {
     const bundles = getDealBundles(list);
     grid.innerHTML = bundles.map(b => {
       const total = b.items.reduce((sum, p) => sum + Number(p.price || 0), 0);
-      const thumbs = b.items.map(p => `<img src="${resolveAssetPath(getPrimaryProductImage(p.image, p.id))}" alt="${p.name}" title="${p.name}">`).join("");
+      const thumbs = b.items.map(p => `<img src="${cardSrc(resolveAssetPath(getPrimaryProductImage(p.image, p.id)))}" alt="${p.name}" title="${p.name}">`).join("");
       const names = b.items.map(p => p.name).join(" + ");
       return `
         <article class="deal-mini-card">
@@ -264,6 +283,58 @@ function renderDealsSection() {
   }
 }
 
+/* ---------- New Year Sale section (homepage) ---------- */
+let nyTimer = null;
+function renderSaleSection() {
+  const sec = document.getElementById("newyear");
+  const grid = document.getElementById("nyGrid");
+  const cta = document.getElementById("phSaleCta");
+  if (!sec || !grid || !window.PSSale) return;
+  const cfg = PSSale.config();
+  const items = (STORE_CONFIG.products || []).filter(p => p.on_sale && p.active !== false);
+  const on = PSSale.active(cfg) && items.length > 0;
+  sec.hidden = !on;
+  if (cta) cta.hidden = !on;
+  if (!on) { if (nyTimer) clearInterval(nyTimer); return; }
+  const set = (id, v) => { const el = document.getElementById(id); if (el && v) el.textContent = v; };
+  set("nyTitleText", cfg.title || "The New Year Sale");
+  set("nyPct", `${cfg.percent}% off`);
+  if (cfg.text) set("nyText", cfg.text);
+  if (cfg.endsAt) {
+    const d = new Date(cfg.endsAt);
+    set("nyNote", `Sale prices apply automatically at checkout until ${d.toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" })}, while stocks last.`);
+  }
+  const label = g => g === "women" ? "For Her" : g === "men" ? "For Him" : "Unisex";
+  grid.innerHTML = items.map(p => `
+    <article class="ny-card" data-id="${p.id}">
+      <a class="ny-card-media" href="pages/${encodeURIComponent(p.id)}" aria-label="${p.name}">
+        <span class="ny-badge">&minus;${p.sale_percent}%</span>
+        <img src="${cardSrc(resolveAssetPath(getPrimaryProductImage(p.image, p.id)))}" alt="${p.name} 50ml parfum, New Year Sale" loading="lazy">
+      </a>
+      <div class="ny-card-body">
+        <span class="ny-tag">${label(p.gender)} &middot; ${p.size || "50ml"}</span>
+        <h3><a href="pages/${encodeURIComponent(p.id)}">${p.name}</a></h3>
+        <div class="ny-price"><strong>${Cart.formatPrice(p.price)}</strong><s>${Cart.formatPrice(p.regular_price)}</s><em>Save ${Cart.formatPrice(p.regular_price - p.price)}</em></div>
+        <div class="ny-actions">
+          <button type="button" class="btn btn-outline-dark" data-ny-add="${p.id}">Add to Bag</button>
+          <button type="button" class="btn" data-ny-buy="${p.id}">Buy Now</button>
+        </div>
+      </div>
+    </article>`).join("");
+  grid.querySelectorAll("[data-ny-add]").forEach(b => b.addEventListener("click", () => Cart.add(b.dataset.nyAdd, 1)));
+  grid.querySelectorAll("[data-ny-buy]").forEach(b => b.addEventListener("click", () => Cart.buyNow(b.dataset.nyBuy, 1)));
+  const cd = document.getElementById("nyCountdown");
+  const tick = () => {
+    const parts = PSSale.countdownParts(cfg);
+    if (!parts) { if (cd) cd.hidden = true; return; }
+    if (cd) cd.hidden = false;
+    Object.entries(parts).forEach(([k, v]) => { const el = cd && cd.querySelector(`[data-cd="${k}"]`); if (el) el.textContent = String(v).padStart(2, "0"); });
+  };
+  tick();
+  if (nyTimer) clearInterval(nyTimer);
+  nyTimer = setInterval(tick, 1000);
+}
+
 function renderSignatureGrid() {
   const grid = document.getElementById("signatureGrid");
   if (!grid) return;
@@ -279,7 +350,7 @@ function renderSignatureGrid() {
       <article class="signature-card" data-signature-id="${p.id}">
         <button class="signature-image-button" type="button" aria-label="View ${p.name}">
           <span class="signature-number">${String(index + 1).padStart(2, "0")}</span>
-          <img src="${image}" alt="${p.name} perfume bottle" loading="lazy" onerror="this.onerror=null;this.src='assets/logo/parfum-surgeon-logo.png';">
+          <img src="${cardSrc(image)}" alt="${p.name} perfume bottle" loading="lazy" onerror="this.onerror=null;this.src='assets/logo/parfum-surgeon-logo.png';">
         </button>
         <div class="signature-card-body">
           <span class="signature-category">${gender} <i></i> ${p.size || "50ml"}</span>
@@ -333,6 +404,8 @@ function productCardHTML(p, index = 0) {
     ? '<span class="card-badge card-badge-out">Out of Stock</span>'
     : stockInfo.lowStock
       ? `<span class="card-badge card-badge-low">${stockInfo.label}</span>`
+      : p.on_sale
+        ? `<span class="card-badge card-badge-sale">New Year &minus;${p.sale_percent}%</span>`
       : savePct >= 5
         ? `<span class="card-badge">&minus;${savePct}%</span>`
         : (index < 2 ? '<span class="card-badge">Bestseller</span>' : "");
@@ -344,7 +417,7 @@ function productCardHTML(p, index = 0) {
     <article class="product-card ${stockInfo.outOfStock ? "is-out-of-stock" : ""}" data-id="${p.id}" data-img-idx="0">
       <div class="img-wrap" data-action="open-modal">
         ${badge}
-        <img src="${resolveAssetPath(primaryImg)}" alt="${p.name} - Parfum Surgeon ${genderLabel} perfume" loading="lazy" onerror="this.onerror=null;this.src='assets/logo/parfum-surgeon-logo.png';">
+        <img src="${cardSrc(resolveAssetPath(primaryImg))}" alt="${p.name} - Parfum Surgeon ${genderLabel} perfume" loading="lazy" onerror="this.onerror=null;this.src='assets/logo/parfum-surgeon-logo.png';">
         ${galleryControls}
       </div>
       <div class="card-body">
@@ -412,7 +485,7 @@ function renderProductGrid() {
       const next = (Number(card.dataset.imgIdx || 0) + delta + imgs.length) % imgs.length;
       card.dataset.imgIdx = String(next);
       const imgEl = card.querySelector(".img-wrap img");
-      if (imgEl) imgEl.src = resolveAssetPath(imgs[next]);
+      if (imgEl) imgEl.src = cardSrc(resolveAssetPath(imgs[next]));
       const ctr = card.querySelector("[data-card-counter]");
       if (ctr) ctr.textContent = `${next + 1} / ${imgs.length}`;
     };
@@ -446,13 +519,13 @@ function setModalGalleryIndex(idx) {
   const src = resolveAssetPath(modalImages[modalImageIndex]);
   const modalImg = document.getElementById("modalImage");
   if (modalImg) {
-    modalImg.src = src;
+    modalImg.src = fullSrc(src);
     modalImg.alt = `${activeModalProduct?.name || "Parfum Surgeon"} (${modalImageIndex + 1}/${modalImages.length})`;
   }
   const lightbox = document.getElementById("imageLightbox");
   const lightboxImg = document.getElementById("imageLightboxPhoto");
   if (lightbox?.classList.contains("open") && lightboxImg) {
-    lightboxImg.src = src;
+    lightboxImg.src = fullSrc(src);
   }
   const dotsEl = document.getElementById("modalGalleryDots");
   if (dotsEl) {
@@ -571,7 +644,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const openImageLightbox = () => {
     const source = document.getElementById("modalImage");
     if (!imageLightbox || !imageLightboxPhoto || !source?.src) return;
-    imageLightboxPhoto.src = source.src;
+    imageLightboxPhoto.src = fullSrc(source.src);
     imageLightboxPhoto.alt = source.alt || "Parfum Surgeon perfume";
     imageLightbox.classList.add("open");
     imageLightbox.setAttribute("aria-hidden", "false");
