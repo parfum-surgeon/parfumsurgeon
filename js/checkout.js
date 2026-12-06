@@ -24,6 +24,17 @@ function populateLocationDropdowns() {
     const cities = STORE_CONFIG.locations[provinceSelect.value] || [];
     citySelect.innerHTML = `<option value="">Select City</option>` +
       cities.map(c => `<option value="${c}">${c}</option>`).join("");
+    const customGroup = document.getElementById("customCityGroup");
+    if (customGroup) customGroup.style.display = "none";
+  });
+
+  citySelect.addEventListener("change", () => {
+    const customGroup = document.getElementById("customCityGroup");
+    const customInput = document.getElementById("customCity");
+    if (!customGroup) return;
+    const isOther = citySelect.value === "Other";
+    customGroup.style.display = isOther ? "block" : "none";
+    if (!isOther && customInput) customInput.value = "";
   });
 }
 
@@ -43,15 +54,27 @@ function renderOrderSummary() {
     return false;
   }
 
-  listEl.innerHTML = items.map(i => `
-    <div class="order-summary-item">
-      <span>${i.name} (${i.size}) &times; ${i.qty}</span>
-      <span>${Cart.formatPrice(i.lineTotal)}</span>
-    </div>
-  `).join("");
+  let regularSubtotal = 0;
+  listEl.innerHTML = items.map(i => {
+    const prod = (STORE_CONFIG.products || []).find(p => String(p.id) === String(i.id));
+    const imgSrc = i.image || (prod && (Array.isArray(prod.image) ? prod.image[0] : prod.image)) || "assets/logo/parfum-surgeon-logo.png";
+    const regPrice = Number(prod?.regular_price || prod?.compare_at_price || i.price);
+    regularSubtotal += Math.max(regPrice, i.price) * i.qty;
+    return `
+      <div class="order-summary-item">
+        <img src="${imgSrc}" alt="${i.name}" loading="lazy" onerror="this.onerror=null;this.src='assets/logo/parfum-surgeon-logo.png';">
+        <div class="order-summary-meta">
+          <strong>${i.name}</strong>
+          <span>${i.size || "50ml"} &middot; Qty ${i.qty}</span>
+        </div>
+        <span class="order-summary-price">${Cart.formatPrice(i.lineTotal)}</span>
+      </div>`;
+  }).join("");
 
+  const savings = Math.max(0, regularSubtotal - subtotal);
   totalsEl.innerHTML = `
     <div class="summary-row"><span>Subtotal</span><span>${Cart.formatPrice(subtotal)}</span></div>
+    ${savings > 0 ? `<div class="summary-row summary-savings"><span>Sale Savings</span><span>&minus;${Cart.formatPrice(savings)}</span></div>` : ""}
     <div class="summary-row"><span>Delivery</span><span>${delivery === 0 ? "Free" : Cart.formatPrice(delivery)}</span></div>
     <div class="summary-row total"><span>Grand Total</span><span>${Cart.formatPrice(grandTotal)}</span></div>
   `;
@@ -63,10 +86,12 @@ function renderPaymentOptions() {
   if (!container) return;
   const p = STORE_CONFIG.payments;
   const transferDetails = method => '<div class="bank-details-box payment-transfer-details">' +
-    '<div><strong>Wallet / account number:</strong> <span class="payment-number">' + method.accountNumber + '</span></div>' +
+    '<div class="payment-copy-row"><span><strong>Account / Wallet:</strong> <span class="payment-number">' + method.accountNumber + '</span></span>' +
+    '<button type="button" class="copy-num-btn" data-copy-num="' + method.accountNumber + '">Copy</button></div>' +
+    (method.accountTitle ? '<div style="margin-top:4px;font-size:0.78rem;color:var(--mute);">Account Title: ' + method.accountTitle + '</div>' : '') +
     '<div style="margin-top:8px;">' + (method.note || "Payment subject to verification.") + '</div>' +
-    '<div class="form-group" style="margin-top:14px;"><label>Transaction ID / Reference (optional)</label><input type="text" data-payment-reference placeholder="Enter transaction ID"></div></div>';
-  const option = (value, method, extra) => method.enabled ? '<label class="payment-option"><input type="radio" name="paymentMethod" value="' + value + '" ' + (value === "cod" ? "checked" : "") + '><strong>' + method.label + '</strong>' + (extra || "") + '</label>' : "";
+    '<div class="form-group" style="margin-top:14px;margin-bottom:0;"><label>Transaction ID / Reference (optional)</label><input type="text" data-payment-reference placeholder="Enter transaction ID"></div></div>';
+  const option = (value, method, extra) => method.enabled ? '<label class="payment-option"><div class="payment-option-head"><input type="radio" name="paymentMethod" value="' + value + '" ' + (value === "cod" ? "checked" : "") + '><strong>' + method.label + '</strong></div>' + (extra || "") + '</label>' : "";
   let html = option("cod", p.cod, '<div class="payment-help">' + p.cod.description + '</div>');
   html += option("bank", p.bankTransfer, transferDetails(p.bankTransfer));
   html += option("easypaisa", p.easypaisa, transferDetails(p.easypaisa));
@@ -79,6 +104,19 @@ function renderPaymentOptions() {
     if (details) details.classList.toggle("show", !!radio?.checked);
   });
   container.querySelectorAll('input[name="paymentMethod"]').forEach(radio => radio.addEventListener("change", sync));
+  container.querySelectorAll("[data-copy-num]").forEach(btn => {
+    btn.addEventListener("click", (ev) => {
+      ev.preventDefault();
+      ev.stopPropagation();
+      const num = btn.getAttribute("data-copy-num");
+      if (navigator.clipboard && num) {
+        navigator.clipboard.writeText(num).then(() => {
+          btn.textContent = "Copied";
+          setTimeout(() => { btn.textContent = "Copy"; }, 1800);
+        }).catch(() => {});
+      }
+    });
+  });
   sync();
 }
 function validateForm(form) {
@@ -87,6 +125,10 @@ function validateForm(form) {
   form.querySelectorAll(".form-group.error").forEach(group => group.classList.remove("error"));
   const markInvalid = field => { const group = field?.closest(".form-group"); if (group) group.classList.add("error"); if (!firstInvalid && field) firstInvalid = field; };
   required.forEach(name => { const field = form.elements[name]; if (!field || !String(field.value || "").trim()) markInvalid(field); });
+  if (form.elements["city"]?.value === "Other") {
+    const customCity = form.elements["customCity"];
+    if (!customCity || !String(customCity.value || "").trim()) markInvalid(customCity);
+  }
   const mobile = form.elements["mobileNumber"];
   const phone = mobile.value.replace(/[\s-]/g, "");
   if (mobile.value.trim() && !/^(03\d{9}|923\d{9}|\+923\d{9})$/.test(phone)) markInvalid(mobile);
@@ -200,7 +242,7 @@ async function handleCheckoutSubmit(e) {
     mobile_number: sanitize(form.elements["mobileNumber"].value),
     email: sanitize(form.elements["email"].value) || null,
     province: sanitize(form.elements["province"].value),
-    city: sanitize(form.elements["city"].value),
+    city: sanitize(form.elements["city"].value === "Other" ? (form.elements["customCity"]?.value || "Other") : form.elements["city"].value),
     address: sanitize(form.elements["address"].value),
     postal_code: sanitize(form.elements["postalCode"]?.value) || null,
     order_notes: sanitize(form.elements["orderNotes"]?.value) || null,
@@ -242,23 +284,30 @@ async function handleCheckoutSubmit(e) {
 }
 
 function renderConfirmation(order) {
+  const needsVerification = ["bank", "easypaisa", "jazzcash"].includes(order.payment_method);
+  const waNum = STORE_CONFIG.brand.whatsappNumber;
+  const waLink = waNum ? `https://wa.me/${waNum}?text=${encodeURIComponent(`Hi Parfum Surgeon, I just placed order ${order.order_id} (${Cart.formatPrice(order.grand_total)}).`)}` : "";
   document.getElementById("checkoutContent").innerHTML = `
     <div class="confirmation-box policy-card">
       <div class="icon">&#10003;</div>
       <h2>Order Placed Successfully</h2>
       <div class="order-ref">Reference: ${order.order_id}</div>
       <p style="color:#555;max-width:480px;margin:0 auto 24px;">
-        Thank you, ${order.customer_name}! We've received your order and will contact you shortly to confirm delivery.
-        ${order.payment_method === "bank" ? "Your order is pending payment verification." : ""}
+        Thank you, ${order.customer_name}! We've received your order and will contact you shortly on <strong>${order.mobile_number}</strong> to confirm delivery.
+        ${needsVerification ? " Your order is currently awaiting payment verification." : ""}
       </p>
-      <div style="text-align:left;max-width:420px;margin:0 auto;">
-        ${order.items.map(i => `<div class="order-summary-item"><span>${i.name} &times; ${i.qty}</span><span>${Cart.formatPrice(i.lineTotal)}</span></div>`).join("")}
-        <div class="summary-row total" style="margin-top:10px;"><span>Grand Total</span><span>${Cart.formatPrice(order.grand_total)}</span></div>
+      <div style="text-align:left;max-width:440px;margin:0 auto;">
+        ${order.items.map(i => `<div class="summary-row" style="border-bottom:1px solid var(--line);padding:10px 0;"><span>${i.name} &times; ${i.qty}</span><span>${Cart.formatPrice(i.lineTotal)}</span></div>`).join("")}
+        <div class="summary-row" style="padding:10px 0;"><span>Delivery</span><span>${order.delivery_fee === 0 ? "Free" : Cart.formatPrice(order.delivery_fee)}</span></div>
+        <div class="summary-row total" style="margin-top:6px;"><span>Grand Total</span><span>${Cart.formatPrice(order.grand_total)}</span></div>
       </div>
-      <p style="margin-top:26px;font-size:0.9rem;color:#777;">
-        Need help with your order? Email us at <a href="mailto:${STORE_CONFIG.brand.supportEmail}" style="color:var(--color-gold);">${STORE_CONFIG.brand.supportEmail}</a>
+      <div style="display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:26px;">
+        <a href="/" class="btn btn-dark">Back to Home</a>
+        ${waLink ? `<a href="${waLink}" target="_blank" rel="noopener" class="btn btn-gold">Confirm on WhatsApp</a>` : ""}
+      </div>
+      <p style="margin-top:20px;font-size:0.86rem;color:#777;">
+        Questions? Email <a href="mailto:${STORE_CONFIG.brand.supportEmail}" style="color:var(--gold);">${STORE_CONFIG.brand.supportEmail}</a>
       </p>
-      <a href="/" class="btn btn-dark mt-4">Back to Home</a>
     </div>
   `;
 }
