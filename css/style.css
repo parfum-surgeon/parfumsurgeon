@@ -391,7 +391,8 @@ p { color: var(--ink-2); }
 /* ---------------------------------------------------------------------
    10. Shop controls + product grid
    --------------------------------------------------------------------- */
-.shop-section-clean { background: var(--paper); }
+.shop-section-clean { background: var(--paper); padding-top: clamp(36px, 4.5vw, 56px) !important; }
+.shop-section-clean .section-header { margin-bottom: clamp(22px, 2.8vw, 34px) !important; }
 .shop-controls {
   display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap;
   border-bottom: 1px solid var(--line); margin-bottom: 18px;
@@ -754,7 +755,23 @@ p { color: var(--ink-2); }
 .bank-details-box { background: var(--stone); padding: 16px; font-size: 0.84rem; }
 .payment-number { font-weight: 500; letter-spacing: 0.06em; }
 .order-summary-item { display: grid; grid-template-columns: 56px 1fr auto; gap: 14px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 0.84rem; }
-.order-summary-item img { width: 56px; aspect-ratio: 3 / 4; object-fit: cover; }
+.order-summary-item img { width: 56px; aspect-ratio: 3 / 4; object-fit: cover; background: var(--paper); border: 1px solid var(--line); }
+.order-summary-meta { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
+.order-summary-meta strong { font-size: 0.78rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink); font-weight: 500; }
+.order-summary-meta span { font-size: 0.74rem; color: var(--mute); }
+.order-summary-price { font-weight: 500; color: var(--ink); white-space: nowrap; }
+.summary-savings { color: #8c2a2a; }
+.checkout-section { padding-top: clamp(32px, 4vw, 56px) !important; }
+.checkout-header { margin-bottom: clamp(24px, 3vw, 40px) !important; }
+.checkout-back-link { font-size: 0.66rem; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(255,255,255,0.82); white-space: nowrap; }
+.checkout-back-link:hover { color: #dfc07c; }
+.payment-option-head { display: flex; align-items: center; gap: 10px; }
+.payment-copy-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+.copy-num-btn { padding: 5px 12px; font-size: 0.64rem; letter-spacing: 0.18em; text-transform: uppercase; border: 1px solid var(--ink); background: transparent; color: var(--ink); cursor: pointer; transition: background 0.2s, color 0.2s; }
+.copy-num-btn:hover { background: var(--ink); color: var(--paper); }
+.checkout-trust-notes { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 0.76rem; color: var(--mute); }
+.checkout-trust-notes strong { color: var(--ink); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; font-size: 0.68rem; }
+@media (max-width: 860px) { .checkout-back-link { display: none; } }
 .confirmation-box { max-width: 640px; margin: 0 auto; text-align: center; padding: 48px 0; }
 .confirmation-box .icon { font-size: 2rem; margin-bottom: 14px; color: var(--success); }
 .order-ref { display: inline-block; margin: 14px 0; padding: 10px 18px; border: 1px solid var(--ink); letter-spacing: 0.16em; }
@@ -1514,10 +1531,10 @@ h3, h4, .eyebrow, .tf-eyebrow, .btn, nav, .tf-link-cta { font-family: var(--font
 }
 
 /* ---------- New Year Sale ---------- */
-.ny-sale { position: relative; padding: clamp(64px, 8vw, 112px) 0; background:
-  radial-gradient(1200px 400px at 80% -10%, rgba(201, 164, 101, .28), transparent 60%),
-  linear-gradient(180deg, #f6efe2 0%, var(--paper) 100%); overflow: hidden; }
-.ny-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 32px; align-items: end; margin-bottom: clamp(32px, 4vw, 56px); }
+.ny-sale { position: relative; padding: clamp(44px, 5vw, 68px) 0 clamp(28px, 3.5vw, 44px); background:
+  radial-gradient(1200px 400px at 80% -10%, rgba(200, 174, 116, .22), transparent 60%),
+  linear-gradient(180deg, #f5efe3 0%, var(--paper) 100%); overflow: hidden; }
+.ny-head { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 28px; align-items: end; margin-bottom: clamp(24px, 3vw, 38px); }
 .ny-head h2 { font-size: clamp(2rem, 4vw, 3.4rem); margin: 6px 0 12px; }
 .ny-head h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
 .ny-head p { color: var(--ink-2); max-width: 520px; }
@@ -1641,12 +1658,12 @@ body.nav-open.page-home .site-header, .ad-header {
 #shop .section-header{margin-bottom:clamp(24px,3vw,36px)}
 
 /* Checkout, set up properly */
-.checkout-header .header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:76px}
-.checkout-header .logo-link img{height:52px;width:auto}
-.checkout-header .co-back{justify-self:start;color:#f3ead9;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
-.checkout-header .co-back:hover{color:#e2c48a}
-.checkout-header .co-secure{justify-self:end;display:inline-flex;gap:8px;align-items:center;color:#e2c48a;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
-.checkout-header + main .section{padding-top:clamp(36px,5vw,64px)}
+.co-header .header-inner{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;min-height:76px}
+.co-header .logo-link img{height:52px;width:auto}
+.co-header .co-back{justify-self:start;color:#f3ead9;font-size:.74rem;letter-spacing:.16em;text-transform:uppercase;text-decoration:none}
+.co-header .co-back:hover{color:#e2c48a}
+.co-header .co-secure{justify-self:end;display:inline-flex;gap:8px;align-items:center;color:#e2c48a;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase}
+.co-header + main .section{padding-top:clamp(36px,5vw,64px)}
 .checkout-grid{max-width:1180px;margin:0 auto}
 .form-card{background:#fff;border:1px solid var(--line);padding:clamp(22px,3vw,40px)}
 .summary-card{top:110px;border:1px solid var(--line)}
@@ -1662,15 +1679,15 @@ body.nav-open.page-home .site-header, .ad-header {
 .co-assure strong{display:block;font-weight:500;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink)}
 .co-assure a{color:#8f6d34}
 @media (max-width:860px){
-  .checkout-header .header-inner{grid-template-columns:auto 1fr auto;min-height:64px;padding:0 16px}
-  .checkout-header .logo-link{justify-self:center}
-  .checkout-header .logo-link img{height:42px}
-  .checkout-header .co-back{font-size:0;}
-  .checkout-header .co-back::first-letter{font-size:1.2rem}
-  .checkout-header .co-secure{font-size:0;gap:0}
+  .co-header .header-inner{grid-template-columns:auto 1fr auto;min-height:64px;padding:0 16px}
+  .co-header .logo-link{justify-self:center}
+  .co-header .logo-link img{height:42px}
+  .co-header .co-back{font-size:0;}
+  .co-header .co-back::first-letter{font-size:1.2rem}
+  .co-header .co-secure{font-size:0;gap:0}
   .checkout-grid .summary-card{order:-1}
 }
-.checkout-header{background:#15120e!important}
+.co-header{background:#15120e!important}
 .payment-options{display:grid;gap:10px;margin-bottom:22px}
 .payment-option{display:grid!important;grid-template-columns:18px 1fr;column-gap:12px;align-items:center;padding:16px 18px!important;border:1px solid var(--line)!important;background:#fff;cursor:pointer;transition:border-color .2s}
 .payment-option input[type=radio]{margin:0;width:16px;height:16px;accent-color:#8f6d34}
@@ -1724,3 +1741,17 @@ body.nav-open.page-home .site-header, .ad-header {
 .deals-hero-card > * { min-width: 0; }
 .deals-hero-media { min-width: 0; overflow: hidden; }
 .deals-hero-img { max-width: 100%; height: auto; }
+
+/* Button system: gold = buy/order, ink = secondary, outline = add to bag. Gold stays gold on every surface. */
+.btn-gold, .section-dark .btn-gold, .deals-section .btn-gold, .newsletter-band .btn-gold,
+.brand-experience .btn-gold, .ps-film-band .btn-gold { background: var(--gold); border-color: var(--gold); color: #fff; }
+.btn-gold:hover, .section-dark .btn-gold:hover, .deals-section .btn-gold:hover, .newsletter-band .btn-gold:hover,
+.brand-experience .btn-gold:hover, .ps-film-band .btn-gold:hover { background: var(--ink); border-color: var(--ink); color: var(--paper); }
+.star-picker-btn.is-filled { color: var(--gold); }
+.finder-pill.active { color: var(--paper); }
+/* Mood & Occasion: cards are always visible, so swiping the row never shows blank cards fading in */
+.collections-row .collection-card.ps-reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+@media (max-width: 760px) {
+  .collections-row { scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+  .collection-card { scroll-snap-align: start; }
+}

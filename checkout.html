@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -15,15 +15,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="css/style.css?v=67">
+  <link rel="stylesheet" href="css/style.css?v=70">
 </head>
-<body>
+<body class="page-checkout">
 
-<header class="site-header checkout-header">
+<header class="site-header co-header">
   <div class="header-inner">
     <a href="/?filter=all#shop" class="co-back">&larr; Continue shopping</a>
     <a href="/" class="logo-link" aria-label="Parfum Surgeon Home">
-      <img src="assets/logo/parfum-surgeon-logo.png" alt="Parfum Surgeon logo">
+      <img id="storeLogo" src="assets/logo/parfum-surgeon-logo.png" alt="Parfum Surgeon logo">
     </a>
     <span class="co-secure"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="1"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg> Secure checkout</span>
     <button class="cart-btn" aria-label="Open cart" hidden><span class="cart-count">0</span></button>
@@ -31,11 +31,12 @@
 </header>
 
 <main>
-  <section class="section">
+  <section class="section checkout-section">
     <div class="container">
-      <div class="section-header">
-        <span class="eyebrow">Almost There</span>
-        <h2>Checkout</h2>
+      <div class="section-header checkout-header">
+        <span class="eyebrow">Secure Order &middot; Parfum Surgeon</span>
+        <h2>Complete Your Order</h2>
+        <p>Fast nationwide dispatch from Lahore with Cash on Delivery, EasyPaisa, or JazzCash.</p>
       </div>
 
       <div id="backendNotice" style="display:none;background:#fdecea;border:1px solid #f5c2bd;color:#842029;padding:18px 20px;border-radius:8px;max-width:800px;margin:0 auto 24px;">
@@ -74,9 +75,16 @@
                 </div>
                 <div class="form-group">
                   <label for="city">City *</label>
-                  <select id="city" name="city" required></select>
+                  <select id="city" name="city" required>
+                    <option value="">Select Province First</option>
+                  </select>
                   <div class="field-error">Please select your city.</div>
                 </div>
+              </div>
+              <div class="form-group" id="customCityGroup" style="display:none;">
+                <label for="customCity">Enter Your City / Town *</label>
+                <input type="text" id="customCity" name="customCity" placeholder="e.g. Gujrat, Sargodha, Jhelum">
+                <div class="field-error">Please enter your city name.</div>
               </div>
               <div class="form-group">
                 <label for="address">Complete Delivery Address *</label>
@@ -135,7 +143,7 @@
 <script src="config/store-config.js?v=10"></script>
   <script src="js/sale.js?v=1"></script>
 <script src="js/site-settings.js?v=5"></script>
-<script src="js/cart.js?v=10"></script>
+<script src="js/cart.js?v=11"></script>
 <script src="js/main.js?v=8"></script>
 <!-- EmailJS (only used if backend.emailjsPublicKey is set in store-config.js) -->
 <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
@@ -144,6 +152,6 @@
     emailjs.init({ publicKey: STORE_CONFIG.backend.emailjsPublicKey });
   }
 </script>
-<script src="js/checkout.js?v=4"></script>
+<script src="js/checkout.js?v=5"></script>
 </body>
 </html>

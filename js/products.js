@@ -318,7 +318,7 @@ function renderSaleSection() {
         <div class="ny-price"><strong>${Cart.formatPrice(p.price)}</strong><s>${Cart.formatPrice(p.regular_price)}</s><em>Save ${Cart.formatPrice(p.regular_price - p.price)}</em></div>
         <div class="ny-actions">
           <button type="button" class="btn btn-outline-dark" data-ny-add="${p.id}">Add to Bag</button>
-          <button type="button" class="btn" data-ny-buy="${p.id}">Buy Now</button>
+          <button type="button" class="btn btn-gold" data-ny-buy="${p.id}">Buy Now</button>
         </div>
       </div>
     </article>`).join("") + (items.length > shown.length

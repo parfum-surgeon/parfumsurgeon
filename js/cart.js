@@ -225,6 +225,7 @@ const Cart = {
     document.body.style.overflow = "";
   }
 };
+window.Cart = Cart;   // product page + scent finder look for window.Cart
 
 // Resolve asset paths correctly whether page is at root or in /pages/
 function resolveAssetPath(path) {

@@ -3,13 +3,13 @@ import re, pathlib
 root = pathlib.Path(__file__).resolve().parent.parent
 deals = 'ad-antidote-hd|ad-serum-hd|ad-discovery-hd|campaign-women-hd|campaign-discovery-hd|discovery-trio-deal|hero-tomford-hd|signature-duo-deal|signature-duo-tall|hero-studio-bg|hero-banner'
 rules = [
-    (r'(assets/products/the-[a-z]+/0[1-4]-[a-z]+(?:-sm)?\.jpg)(?:\?v=\d+)?', r'\1?v=5'),
-    (r'(assets/films/the-[a-z]+-film\.(?:mp4|jpg))(?:\?v=\d+)?', r'\1?v=5'),
-    (r'(assets/films/brand-hero(?:-mobile)?\.(?:mp4|jpg))(?:\?v=\d+)?', r'\1?v=4'),
-    (r'(assets/films/discovery-set-film\.(?:mp4|jpg))(?:\?v=\d+)?', r'\1?v=2'),
-    (r'(assets/products/discovery-set/0[34]-[a-z]+\.jpg)(?:\?v=\d+)?', r'\1?v=2'),
-    (r'((?<![\w-])tester-pack-[35]\.jpg)(?:\?v=\d+)?', r'\1?v=3'),
-    (r'(assets/deals/(?:' + deals + r')\.jpg)(?:\?v=\d+)?', r'\1?v=5'),
+    (r'(assets/products/the-[a-z]+/0[1-4]-[a-z]+(?:-sm)?\.jpg)(?:\?v=\d+)?', r'\1?v=8'),
+    (r'(assets/films/the-[a-z]+-film\.(?:mp4|jpg))(?:\?v=\d+)?', r'\1?v=8'),
+    (r'(assets/films/brand-hero(?:-mobile)?\.(?:mp4|jpg))(?:\?v=\d+)?', r'\1?v=8'),
+    (r'(assets/films/discovery-set-film\.(?:mp4|jpg))(?:\?v=\d+)?', r'\1?v=8'),
+    (r'(assets/products/discovery-set/0[34]-[a-z]+\.jpg)(?:\?v=\d+)?', r'\1?v=8'),
+    (r'((?<![\w-])tester-pack-[35]\.jpg)(?:\?v=\d+)?', r'\1?v=8'),
+    (r'(assets/deals/(?:' + deals + r')\.jpg)(?:\?v=\d+)?', r'\1?v=8'),
 ]
 n = 0
 for f in list(root.rglob('*.html')) + list(root.rglob('*.js')) + list(root.rglob('*.xml')) + list(root.rglob('*.css')):
