@@ -1500,8 +1500,8 @@ h3, h4, .eyebrow, .tf-eyebrow, .btn, nav, .tf-link-cta { font-family: var(--font
 .ph-copy-inner { max-width: 560px; }
 .ph-kicker { display: flex; align-items: center; gap: 14px; font-size: .66rem; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin-bottom: 22px; }
 .ph-kicker::before { content: ""; width: 38px; height: 1px; background: var(--gold); }
-.ph-hero h1 { font-size: clamp(2.6rem, 5.6vw, 5.2rem); letter-spacing: .04em; color: var(--ink); margin-bottom: 22px; text-transform: none; font-weight: 500; }
-.ph-hero h1 em { font-style: italic; font-weight: 400; color: var(--gold); }
+.ph-hero h1, .ph-hero .ph-title { font-size: clamp(2.6rem, 5.6vw, 5.2rem); letter-spacing: .04em; color: var(--ink); margin-bottom: 22px; text-transform: none; font-weight: 500; }
+.ph-hero h1 em, .ph-hero .ph-title em { font-style: italic; font-weight: 400; color: var(--gold); }
 .ph-lead { font-size: 1.02rem; line-height: 1.75; color: var(--ink-2); max-width: 470px; margin-bottom: 32px; }
 .ph-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
 .ph-ctas .btn { min-width: 200px; }
@@ -1518,14 +1518,14 @@ h3, h4, .eyebrow, .tf-eyebrow, .btn, nav, .tf-link-cta { font-family: var(--font
   .ph-media::after { background: linear-gradient(to top, rgba(243, 237, 227, 1) 0%, rgba(243, 237, 227, 0) 22%); }
   .ph-copy { position: relative; top: auto; transform: none; padding: 8px var(--pad-x) 56px; margin-top: -24px; }
   .ph-copy-inner { max-width: 760px; }
-  .ph-hero h1 { font-size: clamp(2.6rem, 5vw, 3.8rem); }
+  .ph-hero h1, .ph-hero .ph-title { font-size: clamp(2.6rem, 5vw, 3.8rem); }
   .ph-toggle { bottom: auto; top: 14px; }
 }
 @media (max-width: 860px) {
   .ph-media { height: auto; min-height: 0; aspect-ratio: 4 / 5; }
   .ph-media::after { background: linear-gradient(to top, rgba(243, 237, 227, 1) 0%, rgba(243, 237, 227, 0) 30%); }
   .ph-copy { position: relative; top: auto; transform: none; padding: 4px var(--pad-x) 48px; margin-top: -40px; }
-  .ph-hero h1 { font-size: clamp(2.3rem, 10vw, 3.2rem); }
+  .ph-hero h1, .ph-hero .ph-title { font-size: clamp(2.3rem, 10vw, 3.2rem); }
   .ph-ctas .btn { flex: 1 1 100%; }
   .ph-toggle { bottom: auto; top: 14px; }
 }
@@ -1716,7 +1716,7 @@ body.nav-open.page-home .site-header, .ad-header {
   .ph-media video, .ph-media img { object-position: 74% 50%; }
   .ph-media::after { background: linear-gradient(90deg, rgba(243, 237, 227, 1) 0%, rgba(243, 237, 227, 0) 12%); }
   .ph-copy-inner { max-width: min(540px, 34vw); }
-  .ph-hero h1 { font-size: clamp(2.8rem, 4.3vw, 4.6rem); }
+  .ph-hero h1, .ph-hero .ph-title { font-size: clamp(2.8rem, 4.3vw, 4.6rem); }
 }
 
 .ny-more { grid-column: 1 / -1; justify-self: center; margin-top: 8px; }
@@ -1755,3 +1755,15 @@ body.nav-open.page-home .site-header, .ad-header {
   .collections-row { scroll-snap-type: x mandatory; scroll-behavior: smooth; -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
   .collection-card { scroll-snap-align: start; }
 }
+
+/* SEO pass: keyword H1 lives in the hero kicker; the display line is a styled paragraph */
+.ph-hero h1.ph-kicker { font-family: var(--font-sans); font-size: .66rem; font-weight: 400; line-height: 1.4; letter-spacing: .3em; text-transform: uppercase; color: var(--gold); margin: 0 0 22px; }
+.ph-hero .ph-title { font-family: var(--font-display); line-height: 1.08; }
+.section-header h1 { margin-bottom: 14px; font-size: clamp(1.75rem, 3vw, 2.7rem); }
+.ps-price-table { width: 100%; border-collapse: collapse; margin: 26px 0 10px; font-size: .95rem; }
+.ps-price-table th, .ps-price-table td { padding: 13px 10px; border-bottom: 1px solid rgba(0,0,0,.09); text-align: left; vertical-align: top; }
+.ps-price-table th { font-size: .7rem; letter-spacing: .18em; text-transform: uppercase; color: var(--gold); font-weight: 500; }
+.ps-price-table td s { color: #999; margin-left: 6px; font-size: .85em; }
+.ps-price-table a { color: inherit; font-weight: 500; letter-spacing: .06em; }
+@media (max-width: 640px) { .ps-price-table .hide-sm { display: none; } .ps-price-table th, .ps-price-table td { padding: 11px 6px; font-size: .88rem; } }
+.ps-faq-list h3 { margin: 28px 0 8px; text-transform: none; letter-spacing: .02em; font-size: 1.05rem; }
