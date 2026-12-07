@@ -1,7 +1,7 @@
 """Bump ?v= cache-busting numbers on shared assets across every HTML page and the page generator."""
 import re, glob
-V = {'js/films.js': 2, 'js/reel.js': 2, 'css/style.css': 70, 'config/store-config.js': 10, 'js/sale.js': 1, 'js/site-settings.js': 5, 'js/cart.js': 11,
-     'js/main.js': 8, 'js/products.js': 19, 'js/checkout.js': 5, 'js/product-page.js': 3, 'js/ad-landing.js': 2}
+V = {'js/films.js': 2, 'js/reel.js': 2, 'css/style.css': 70, 'config/store-config.js': 11, 'js/sale.js': 1, 'js/site-settings.js': 5, 'js/cart.js': 12,
+     'js/main.js': 8, 'js/products.js': 19, 'js/checkout.js': 6, 'js/product-page.js': 3, 'js/ad-landing.js': 2}
 files = glob.glob('**/*.html', recursive=True) + ['tools/shell.py']
 for f in files:
     s0 = s = open(f, encoding='utf-8').read()

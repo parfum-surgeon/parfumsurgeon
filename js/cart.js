@@ -139,6 +139,7 @@ const Cart = {
         size: product.size || "50ml",
         image: (function(raw){if(!raw)return "";if(typeof raw==="string"&&raw.trim().startsWith("[")){try{const arr=JSON.parse(raw);if(Array.isArray(arr)&&arr.length)return arr[0];}catch(e){}}return Array.isArray(raw)?raw[0]:String(raw).split(",")[0].trim();})(product.image),
         price: unitPrice,
+        regular: Number(window.PSSale ? PSSale.regularPrice(product) : (product.price || 0)),
         qty,
         lineTotal: unitPrice * qty
       };
@@ -189,7 +190,7 @@ const Cart = {
         <img src="${resolveAssetPath(item.image)}" alt="${item.name}" loading="lazy">
         <div class="cart-item-info">
           <h4>${item.name}</h4>
-          <div class="meta">${item.size} &middot; ${Cart.formatPrice(item.price)} each</div>
+          <div class="meta">${item.size} &middot; ${Cart.formatPrice(item.price)}${item.regular > item.price ? ` <s class="ps-was">${Cart.formatPrice(item.regular)}</s>` : ""} each</div>
           <div class="cart-item-controls">
             <div class="qty-control">
               <button type="button" data-action="dec" aria-label="Decrease quantity">&minus;</button>

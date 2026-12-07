@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Best Men's Perfumes in Pakistan (50ml) | Long Lasting — Parfum Surgeon</title>
-  <meta name="description" content="Shop the best long-lasting men's perfumes in Pakistan at Parfum Surgeon. Explore The Antidote, The Catalyst, The Compound, The Dosage, The Elixir, The Formula, The Prescription & The Remedy with Cash on Delivery.">
+  <meta name="description" content="Shop the best long-lasting men's perfumes in Pakistan at Parfum Surgeon. Explore The Antidote, The Catalyst, The Compound, The Dosage, The Formula, The Panacea, The Prescription & The Remedy with Cash on Delivery.">
   <meta name="keywords" content="men perfume pakistan, best men perfume pakistan, long lasting perfume for men pakistan, woody oud perfume men lahore karachi islamabad">
   <link rel="canonical" href="https://parfumsurgeon.store/pages/mens-perfumes-pakistan">
   <link rel="icon" href="/favicon.ico?v=2" sizes="any">
@@ -64,10 +64,10 @@
   <footer class="site-footer">
     <div class="container"><div class="footer-bottom">&copy; <span class="footer-year"></span> Parfum Surgeon. All Rights Reserved.</div></div>
   </footer>
-  <script src="../config/store-config.js?v=10"></script>
+  <script src="../config/store-config.js?v=11"></script>
   <script src="../js/sale.js?v=1"></script>
   <script src="../js/wishlist.js?v=1"></script>
-  <script src="../js/cart.js?v=11"></script>
+  <script src="../js/cart.js?v=12"></script>
   <script src="../js/main.js?v=8"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -82,7 +82,7 @@
             <div class="product-body">
               <h3><a href="../product?id=${encodeURIComponent(p.id)}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
               <p style="font-size:0.86rem;color:#52525b;">${p.shortDescription || ""}</p>
-              <div class="product-price" style="margin-bottom:14px;">PKR ${Number(p.price || 0).toLocaleString("en-PK")}</div>
+              <div class="product-price" style="margin-bottom:14px;">${(() => { const q = window.PSSale ? PSSale.apply(p) : p; return "PKR " + Number(q.price || 0).toLocaleString("en-PK") + (q.on_sale ? ` <s class="ps-was">PKR ${Number(q.regular_price).toLocaleString("en-PK")}</s>` : ""); })()}</div>
               <div style="display:flex;gap:8px;">
                 <a href="../product?id=${encodeURIComponent(p.id)}" class="btn btn-outline" style="color:#0b0b0c;border-color:#0b0b0c;flex:1;text-align:center;">Notes</a>
                 <button type="button" class="btn btn-gold cat-buy" data-id="${p.id}" style="flex:1;">Buy Now</button>

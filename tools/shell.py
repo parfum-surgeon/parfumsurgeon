@@ -127,11 +127,11 @@ def footer(r, scripts=()):
     </div>
   </footer>
 
-  <script src="{r}config/store-config.js?v=10"></script>
+  <script src="{r}config/store-config.js?v=11"></script>
   <script src="{r}js/sale.js?v=1"></script>
   <script src="{r}js/site-settings.js?v=5"></script>
   <script src="{r}js/wishlist.js?v=1"></script>
-  <script src="{r}js/cart.js?v=11"></script>
+  <script src="{r}js/cart.js?v=12"></script>
   <script src="{r}js/main.js?v=8"></script>
   <script src="{r}js/reveal.js?v=1"></script>
 {extra}

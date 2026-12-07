@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -58,10 +58,10 @@
       <div class="footer-bottom">&copy; <span class="footer-year"></span> Parfum Surgeon. All Rights Reserved.</div>
     </div>
   </footer>
-  <script src="../config/store-config.js?v=10"></script>
+  <script src="../config/store-config.js?v=11"></script>
   <script src="../js/sale.js?v=1"></script>
   <script src="../js/wishlist.js?v=1"></script>
-  <script src="../js/cart.js?v=11"></script>
+  <script src="../js/cart.js?v=12"></script>
   <script src="../js/main.js?v=8"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
@@ -87,7 +87,7 @@
               </a>
               <div class="product-body" style="padding:12px 0 0;">
                 <h3>${p.name}</h3>
-                <div class="product-price" style="font-weight:700;margin-bottom:12px;">PKR ${Number(p.price || 0).toLocaleString("en-PK")}</div>
+                <div class="product-price" style="font-weight:700;margin-bottom:12px;">${(() => { const q = window.PSSale ? PSSale.apply(p) : p; return "PKR " + Number(q.price || 0).toLocaleString("en-PK") + (q.on_sale ? ` <s class="ps-was">PKR ${Number(q.regular_price).toLocaleString("en-PK")}</s>` : ""); })()}</div>
                 <div style="display:flex;gap:8px;">
                   <button type="button" class="btn btn-gold wish-add" data-id="${p.id}" style="flex:1;padding:9px;font-size:0.75rem;">Add to Cart</button>
                   <button type="button" class="btn btn-outline wish-rem" data-id="${p.id}" style="color:#0b0b0c;border-color:#d4d4d8;padding:9px 12px;font-size:0.75rem;">Remove</button>
