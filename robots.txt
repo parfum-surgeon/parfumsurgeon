@@ -1,68 +1,52 @@
+# Parfum Surgeon — Robots & AI Search Crawler Policy
 User-agent: *
 Allow: /
-Disallow: /checkout
 Disallow: /admin
+Disallow: /checkout
+Disallow: /product
 Disallow: /pages/journal/article
 
-# Search & AI / Generative Engine Crawlers (SEO + AEO + GEO)
+# Explicit Search & AI Search Crawlers (SEO + AEO + GEO)
 User-agent: Googlebot
 Allow: /
-Disallow: /checkout
 Disallow: /admin
-Disallow: /pages/journal/article
-
-User-agent: Google-Extended
-Allow: /
 Disallow: /checkout
-Disallow: /admin
+Disallow: /product
 Disallow: /pages/journal/article
 
 User-agent: Bingbot
 Allow: /
-Disallow: /checkout
 Disallow: /admin
-Disallow: /pages/journal/article
-
-User-agent: GPTBot
-Allow: /
 Disallow: /checkout
-Disallow: /admin
+Disallow: /product
 Disallow: /pages/journal/article
 
 User-agent: OAI-SearchBot
 Allow: /
-Disallow: /checkout
 Disallow: /admin
+Disallow: /checkout
+Disallow: /product
 Disallow: /pages/journal/article
 
-User-agent: ChatGPT-User
+User-agent: GPTBot
 Allow: /
-Disallow: /checkout
 Disallow: /admin
+Disallow: /checkout
+Disallow: /product
 Disallow: /pages/journal/article
 
 User-agent: PerplexityBot
 Allow: /
-Disallow: /checkout
 Disallow: /admin
+Disallow: /checkout
+Disallow: /product
 Disallow: /pages/journal/article
 
 User-agent: ClaudeBot
 Allow: /
-Disallow: /checkout
 Disallow: /admin
-Disallow: /pages/journal/article
-
-User-agent: anthropic-ai
-Allow: /
 Disallow: /checkout
-Disallow: /admin
-Disallow: /pages/journal/article
-
-User-agent: Applebot-Extended
-Allow: /
-Disallow: /checkout
-Disallow: /admin
+Disallow: /product
 Disallow: /pages/journal/article
 
 Sitemap: https://parfumsurgeon.store/sitemap.xml

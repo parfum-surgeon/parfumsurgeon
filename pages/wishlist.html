@@ -82,7 +82,7 @@
           const img = raw.startsWith("http") ? raw : `../${raw}`;
           return `
             <article class="product-card" style="padding:16px;">
-              <a href="../product?id=${encodeURIComponent(p.id)}" class="product-image" style="display:block;">
+              <a href="${p.id.startsWith("tester-pack-") ? "ad-tester-packs" : encodeURIComponent(p.id)}" class="product-image" style="display:block;">
                 <img src="${img}" alt="${p.name}" loading="lazy">
               </a>
               <div class="product-body" style="padding:12px 0 0;">
