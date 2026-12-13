@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
@@ -8,45 +8,16 @@
   <meta name="keywords" content="long lasting perfume pakistan, best parfum pakistan, 50ml perfume online pakistan, perfume under 3500 pakistan">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://parfumsurgeon.store/pages/long-lasting-perfumes-pakistan">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="manifest" href="/site.webmanifest">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="/site.webmanifest?v=3">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap">
-  <link rel="stylesheet" href="../css/style.css?v=58">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "CollectionPage",
-  "name": "Long-Lasting Perfumes in Pakistan | Parfum Surgeon",
-  "url": "https://parfumsurgeon.store/pages/long-lasting-perfumes-pakistan",
-  "description": "Explore long-lasting 50ml luxury parfums formulated for Pakistan's climate by Parfum Surgeon. Cash on Delivery nationwide."
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "BreadcrumbList",
-  "itemListElement": [
-    {
-      "@type": "ListItem",
-      "position": 1,
-      "name": "Home",
-      "item": "https://parfumsurgeon.store/"
-    },
-    {
-      "@type": "ListItem",
-      "position": 2,
-      "name": "Long-Lasting Perfumes in Pakistan",
-      "item": "https://parfumsurgeon.store/pages/long-lasting-perfumes-pakistan"
-    }
-  ]
-}
-</script>
+  <link rel="stylesheet" href="../css/style.css?v=71">
 </head>
 <body>
   <div class="top-promo-bar"><span class="top-promo-text">Nationwide Cash on Delivery across Pakistan</span></div>
@@ -85,11 +56,11 @@
   <footer class="site-footer">
     <div class="container"><div class="footer-bottom">&copy; <span class="footer-year"></span> Parfum Surgeon. All Rights Reserved.</div></div>
   </footer>
-  <script src="../config/store-config.js?v=9"></script>
+  <script src="../config/store-config.js?v=11"></script>
   <script src="../js/sale.js?v=1"></script>
   <script src="../js/wishlist.js?v=1"></script>
-  <script src="../js/cart.js?v=10"></script>
-  <script src="../js/main.js?v=8"></script>
+  <script src="../js/cart.js?v=12"></script>
+  <script src="../js/main.js?v=9"></script>
   <script>
     document.addEventListener("DOMContentLoaded", () => {
       const grid = document.getElementById("catProductGrid");
@@ -103,7 +74,7 @@
             <div class="product-body">
               <h3><a href="${p.id.startsWith("tester-pack-") ? "ad-tester-packs" : encodeURIComponent(p.id)}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
               <p style="font-size:0.86rem;color:#52525b;">${p.shortDescription || ""}</p>
-              <div class="product-price" style="margin-bottom:14px;">PKR ${Number(p.price || 0).toLocaleString("en-PK")}</div>
+              <div class="product-price" style="margin-bottom:14px;">${(() => { const q = window.PSSale ? PSSale.apply(p) : p; return "PKR " + Number(q.price || 0).toLocaleString("en-PK") + (q.on_sale ? ` <s class="ps-was">PKR ${Number(q.regular_price).toLocaleString("en-PK")}</s>` : ""); })()}</div>
               <div style="display:flex;gap:8px;">
                 <a href="${p.id.startsWith("tester-pack-") ? "ad-tester-packs" : encodeURIComponent(p.id)}" class="btn btn-outline" style="color:#0b0b0c;border-color:#0b0b0c;flex:1;text-align:center;">Notes</a>
                 <button type="button" class="btn btn-gold cat-buy" data-id="${p.id}" style="flex:1;">Buy Now</button>

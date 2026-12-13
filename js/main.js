@@ -108,7 +108,7 @@ function initTopPromoTicker() {
   const messages = [];
   if (window.PSSale && PSSale.active()) {
     const c = PSSale.config();
-    messages.push(`${c.title || "The New Year Sale"}: ${c.percent}% off selected parfums`);
+    messages.push(`${c.title || "The New Year Sale"}: ${c.percent}% off every signature parfum`);
   }
   messages.push(
     "Nationwide Cash on Delivery across Pakistan",

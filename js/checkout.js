@@ -58,7 +58,7 @@ function renderOrderSummary() {
   listEl.innerHTML = items.map(i => {
     const prod = (STORE_CONFIG.products || []).find(p => String(p.id) === String(i.id));
     const imgSrc = i.image || (prod && (Array.isArray(prod.image) ? prod.image[0] : prod.image)) || "assets/logo/parfum-surgeon-logo.png";
-    const regPrice = Number(prod?.regular_price || prod?.compare_at_price || i.price);
+    const regPrice = Number(i.regular || prod?.regular_price || prod?.compare_at_price || i.price);
     regularSubtotal += Math.max(regPrice, i.price) * i.qty;
     return `
       <div class="order-summary-item">
@@ -67,14 +67,14 @@ function renderOrderSummary() {
           <strong>${i.name}</strong>
           <span>${i.size || "50ml"} &middot; Qty ${i.qty}</span>
         </div>
-        <span class="order-summary-price">${Cart.formatPrice(i.lineTotal)}</span>
+        <span class="order-summary-price">${Cart.formatPrice(i.lineTotal)}${(i.regular || 0) > i.price ? ` <s class="ps-was">${Cart.formatPrice(i.regular * i.qty)}</s>` : ""}</span>
       </div>`;
   }).join("");
 
   const savings = Math.max(0, regularSubtotal - subtotal);
   totalsEl.innerHTML = `
-    <div class="summary-row"><span>Subtotal</span><span>${Cart.formatPrice(subtotal)}</span></div>
-    ${savings > 0 ? `<div class="summary-row summary-savings"><span>Sale Savings</span><span>&minus;${Cart.formatPrice(savings)}</span></div>` : ""}
+    <div class="summary-row"><span>Subtotal</span><span>${Cart.formatPrice(subtotal + savings)}</span></div>
+    ${savings > 0 ? `<div class="summary-row summary-savings"><span>New Year Sale</span><span>&minus;${Cart.formatPrice(savings)}</span></div>` : ""}
     <div class="summary-row"><span>Delivery</span><span>${delivery === 0 ? "Free" : Cart.formatPrice(delivery)}</span></div>
     <div class="summary-row total"><span>Grand Total</span><span>${Cart.formatPrice(grandTotal)}</span></div>
   `;
