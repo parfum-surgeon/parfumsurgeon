@@ -270,7 +270,13 @@
   </url>
   <url>
     <loc>https://parfumsurgeon.store/pages/womens-perfumes-pakistan</loc>
-    <lastmod>2026-12-14</lastmod>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/unisex-perfumes-pakistan</loc>
+    <lastmod>2026-12-29</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
@@ -423,5 +429,163 @@
     <lastmod>2026-12-08</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
+  </url>
+
+  <!-- 15 New Bespoke Impressions -->
+  <url>
+    <loc>https://parfumsurgeon.store/pages/markhor</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/markhor/01-hero.png</image:loc>
+      <image:title>MARKHOR 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/shaheen</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/shaheen/01-hero.png</image:loc>
+      <image:title>SHAHEEN 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/buraq</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/buraq/01-hero.png</image:loc>
+      <image:title>BURAQ 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/vanilla-28</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/vanilla-28/01-hero.png</image:loc>
+      <image:title>VANILLA 28 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/leader</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/leader/01-hero.png</image:loc>
+      <image:title>LEADER 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/midnight-after-hours</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/midnight-after-hours/01-hero.png</image:loc>
+      <image:title>MID NIGHT AFTER HOURS 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/office-for-men</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/office-for-men/01-hero.png</image:loc>
+      <image:title>OFFICE FOR MEN 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/hawas</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/hawas/01-hero.png</image:loc>
+      <image:title>HAWAS 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/elan</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/elan/01-hero.png</image:loc>
+      <image:title>ELAN 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/9pm</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/9pm/01-hero.png</image:loc>
+      <image:title>9PM 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/sigar</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/sigar/01-hero.png</image:loc>
+      <image:title>SIGAR 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/wanted</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/wanted/01-hero.png</image:loc>
+      <image:title>WANTED 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/pink-flora</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/pink-flora/01-hero.png</image:loc>
+      <image:title>PINK FLORA 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/miss-desire</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/miss-desire/01-hero.png</image:loc>
+      <image:title>MISS DESIRE 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/beckham-07</loc>
+    <lastmod>2026-12-29</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.95</priority>
+    <image:image>
+      <image:loc>https://parfumsurgeon.store/assets/products/beckham-07/01-hero.png</image:loc>
+      <image:title>BECKHAM 07 50ml Eau de Parfum by Parfum Surgeon Pakistan</image:title>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://parfumsurgeon.store/pages/florisse</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
   </url>
 </urlset>

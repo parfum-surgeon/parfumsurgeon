@@ -236,3 +236,82 @@ document.addEventListener("DOMContentLoaded", () => {
   initLuxuryAnimations();
   Cart.updateHeaderCount();
 });
+
+
+/* =====================================================================
+   HEAVY LUXURY HOMEPAGE INTERACTIONS (CATEGORY JUMP, REELS QUICK-ADD, TIERED BUNDLES)
+   ===================================================================== */
+document.addEventListener("DOMContentLoaded", () => {
+  // 1. Category Mosaic jump & filter activation
+  document.querySelectorAll("[data-jump-filter]").forEach(link => {
+    link.addEventListener("click", () => {
+      const f = link.dataset.jumpFilter;
+      const btn = document.querySelector(`.filter-btn[data-filter="${f}"]`);
+      if (btn) btn.click();
+    });
+  });
+
+  // 2. Watch & Shop 9:16 Reels instant +Bag button
+  document.querySelectorAll("[data-quick-add]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const id = btn.dataset.quickAdd;
+      if (typeof Cart !== "undefined") {
+        Cart.add(id, 1);
+        Cart.openDrawer();
+      }
+    });
+  });
+
+  // 3. Interactive Tiered Bundle Tabs
+  const tiers = {
+    duo: {
+      img: "assets/deals/signature-duo-deal.jpg",
+      tag: "SIGNATURE DUO · 2 BOTTLES",
+      title: "His & Hers Luxury Pair",
+      desc: "THE ANTIDOTE (50ml For Him) + THE SERUM (50ml For Her) — gift-boxed with flat PKR 250 nationwide delivery.",
+      price: "PKR 6,998",
+      ids: ["the-antidote", "the-serum"]
+    },
+    office: {
+      img: "assets/deals/hero-tomford-hd.jpg",
+      tag: "MOST POPULAR · 2 BOTTLES",
+      title: "Office to Evening Duo",
+      desc: "THE ANTIDOTE (50ml) + THE PRESCRIPTION (50ml) — versatile day-to-night presence across every season.",
+      price: "PKR 6,998",
+      ids: ["the-antidote", "the-prescription"]
+    },
+    trio: {
+      img: "assets/deals/discovery-trio-deal.jpg",
+      tag: "ROYAL GIFT BOX · 3 BOTTLES",
+      title: "Discovery Trio Collection",
+      desc: "THE ANTIDOTE + THE PRESCRIPTION + THE COMPOUND (3 × 50ml) — our flagship three-bottle wardrobe.",
+      price: "PKR 10,497",
+      ids: ["the-antidote", "the-prescription", "the-compound"]
+    }
+  };
+  const orderBtn = document.getElementById("psTierOrderBtn");
+  document.querySelectorAll("[data-tier]").forEach(pill => {
+    pill.addEventListener("click", () => {
+      const t = tiers[pill.dataset.tier];
+      if (!t) return;
+      document.querySelectorAll("[data-tier]").forEach(b => b.classList.toggle("active", b === pill));
+      const set = (id, v) => { const el = document.getElementById(id); if (el) el.textContent = v; };
+      const img = document.getElementById("psTierImg");
+      if (img) img.src = t.img;
+      set("psTierTag", t.tag);
+      set("psTierTitle", t.title);
+      set("psTierDesc", t.desc);
+      set("psTierPrice", t.price);
+      if (orderBtn) orderBtn.dataset.tierIds = t.ids.join(",");
+    });
+  });
+  if (orderBtn) {
+    orderBtn.addEventListener("click", () => {
+      const ids = String(orderBtn.dataset.tierIds || "").split(",").filter(Boolean);
+      if (!ids.length || typeof Cart === "undefined") return;
+      try { sessionStorage.removeItem("parfumSurgeonBuyNow"); } catch (e) {}
+      ids.forEach(id => Cart.add(id, 1));
+      window.location.href = "checkout";
+    });
+  }
+});

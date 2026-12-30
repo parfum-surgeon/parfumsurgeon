@@ -1,6 +1,14 @@
-/* Product cards load the 600px copy of a studio photo; modal and lightbox use the full photo. */
-function cardSrc(u) { return String(u || "").replace(/(assets\/products\/the-[a-z]+\/0[1-4]-[a-z]+)\.jpg/, "$1-sm.jpg"); }
-function fullSrc(u) { return String(u || "").replace(/-sm\.jpg/, ".jpg"); }
+/* Product cards load the optimized 3:4 studio copy; modal and lightbox also use harmonized 3:4 cards for bespoke editions. */
+function cardSrc(u) {
+  return String(u || "")
+    .replace(/(assets\/products\/the-[a-z]+\/0[1-4]-[a-z]+)\.jpg/, "$1-sm.jpg")
+    .replace(/(assets\/products\/[a-z0-9-]+\/)01-hero\.png/, "$101-card.jpg");
+}
+function fullSrc(u) {
+  return String(u || "")
+    .replace(/-sm\.jpg/, ".jpg")
+    .replace(/(assets\/products\/[a-z0-9-]+\/)01-hero\.png/, "$101-card.jpg");
+}
 
 /* =====================================================================
    PRODUCTS.JS — product grid, filtering, search, and detail modal
@@ -119,7 +127,7 @@ function sortCatalog(list) {
   return (list || []).slice().sort((a, b) => Number(isSet(a)) - Number(isSet(b)));
 }
 
-const PRODUCTS_CACHE_KEY = "ps_cached_products_v2";
+const PRODUCTS_CACHE_KEY = "ps_cached_products_v11";
 
 function readCachedProducts() {
   try {
@@ -178,7 +186,7 @@ async function loadStoreProducts() {
     const nextProducts = rows.map(row => normalizeStoreProduct(row, localById.get(String(row.id)) || {}));
     const dbIds = new Set(nextProducts.map(p => p.id));
     localProducts.forEach(lp => {
-      if (lp.id.startsWith("tester-pack-") && !dbIds.has(lp.id)) {
+      if ((lp.id.startsWith("tester-pack-") || lp.isNewArrival) && !dbIds.has(lp.id)) {
         nextProducts.push(lp);
       }
     });
@@ -209,29 +217,38 @@ async function loadStoreProducts() {
 
 
 function getDealBundles(list) {
-  const men = list.filter(p => p.gender === "men");
-  const women = list.filter(p => p.gender === "women");
-  const pick = (arr, idx, fb) => arr[idx] || list[fb] || list[0];
+  const byId = id => list.find(p => p.id === id);
+  const resolve = ids => ids.map(byId).filter(Boolean);
   return [
     {
-      id: "duo",
-      tag: "SIGNATURE DUO · 2 BOTTLES",
-      title: "His & Hers Pair",
-      items: [pick(men, 0, 0), pick(women, 0, 1)].filter(Boolean)
+      id: "duo-royal",
+      tag: "HIS & HERS DUO · 2 × 50ML",
+      title: "Royal Couple Pairing",
+      items: resolve(["markhor", "vanilla-28"]),
+      banner: "assets/dark-luxury/13-his-and-hers-signature-duo-dark.jpg"
     },
     {
-      id: "office",
-      tag: "MOST POPULAR · 2 BOTTLES",
-      title: "Office to Evening",
-      items: [pick(men, 0, 0), pick(men, 1, 2)].filter(Boolean)
+      id: "duo-executive",
+      tag: "OFFICE TO EVENING · 2 × 50ML",
+      title: "Executive Day & Night",
+      items: resolve(["office-for-men", "9pm"]),
+      banner: "assets/dark-luxury/14-office-to-evening-duo-dark.jpg"
     },
     {
-      id: "trio",
-      tag: "GIFT BOX · 3 BOTTLES",
-      title: "Discovery Trio",
-      items: list.slice(0, 3)
+      id: "trio-flagship",
+      tag: "FLAGSHIP TRIO · 3 × 50ML",
+      title: "Bespoke Icons Trio",
+      items: resolve(["elan", "wanted", "beckham-07"]),
+      banner: "assets/dark-luxury/15-discovery-trio-gift-set-dark.jpg"
+    },
+    {
+      id: "trio-women",
+      tag: "WOMEN'S FLORAL TRIO · 3 × 50ML",
+      title: "Luminous Her Collection",
+      items: resolve(["florisse", "pink-flora", "miss-desire"]),
+      banner: "assets/deals-and-testers/05-discovery-trio-gift-set.jpg"
     }
-  ].filter(b => b.items.length > 0);
+  ].filter(b => b.items.length >= 2);
 }
 
 function renderDealsSection() {
@@ -257,7 +274,9 @@ function renderDealsSection() {
     const bundles = getDealBundles(list);
     grid.innerHTML = bundles.map(b => {
       const total = b.items.reduce((sum, p) => sum + Number(p.price || 0), 0);
-      const thumbs = b.items.map(p => `<img src="${cardSrc(resolveAssetPath(getPrimaryProductImage(p.image, p.id)))}" alt="${p.name}" title="${p.name}">`).join("");
+      const regular = b.items.reduce((sum, p) => sum + Number(p.regular_price || p.compare_price || p.price || 0), 0);
+      const savings = Math.max(0, regular - total);
+      const thumbs = b.items.map(p => `<a href="pages/${encodeURIComponent(p.id)}" title="View ${p.name}"><img src="${cardSrc(resolveAssetPath(getPrimaryProductImage(p.image, p.id)))}" alt="${p.name}" loading="lazy"></a>`).join("");
       const names = b.items.map(p => p.name).join(" + ");
       return `
         <article class="deal-mini-card">
@@ -265,11 +284,27 @@ function renderDealsSection() {
           <h3>${b.title}</h3>
           <div class="deal-bottles-preview">${thumbs}</div>
           <p>${names}</p>
-          <div class="deal-price-row">Total: <strong>${Cart.formatPrice(total)}</strong></div>
-          <button type="button" class="btn btn-gold" data-deal-id="${b.id}">Order ${b.items.length} Bottles</button>
+          <div class="deal-price-row">
+            <strong>${Cart.formatPrice(total)}</strong>
+            ${savings > 0 ? `<s style="opacity:.6;margin-left:8px;font-size:.86em;">${Cart.formatPrice(regular)}</s> <span style="color:#c6a46c;font-size:.78em;margin-left:6px;letter-spacing:.08em;text-transform:uppercase;">Save ${Cart.formatPrice(savings)}</span>` : ""}
+          </div>
+          <div style="display:flex;gap:8px;margin-top:10px;">
+            <button type="button" class="btn btn-outline-dark" style="flex:1;padding:10px 12px;" data-deal-bag="${b.id}">Add to Bag</button>
+            <button type="button" class="btn btn-gold" style="flex:1;padding:10px 12px;" data-deal-id="${b.id}">Order &mdash; COD</button>
+          </div>
         </article>
       `;
     }).join("");
+
+    grid.querySelectorAll("[data-deal-bag]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const bundle = bundles.find(b => b.id === btn.dataset.dealBag);
+        if (!bundle) return;
+        bundle.items.forEach(p => Cart.add(p.id, 1));
+        Cart.openDrawer();
+        if (typeof showToast === "function") showToast(`${bundle.title} added to bag`);
+      });
+    });
 
     grid.querySelectorAll("[data-deal-id]").forEach(btn => {
       btn.addEventListener("click", () => {
@@ -390,7 +425,7 @@ function getComparePrice(p) {
   if (explicit > price) return explicit;
   if (p.id === "tester-pack-3" && price < 899) return 899;
   if (p.id === "tester-pack-5" && price < 1199) return 1199;
-  if (!String(p.id || "").startsWith("tester-pack-") && price > 0 && price < 3499) return 3499;
+  if (!String(p.id || "").startsWith("tester-pack-") && !p.isNewArrival && price > 0 && price < 3499) return 3499;
   return 0;
 }
 
@@ -407,14 +442,19 @@ function productCardHTML(p, index = 0) {
     : stockInfo.lowStock
       ? `<span class="card-badge card-badge-low">${stockInfo.label}</span>`
       : p.on_sale
-        ? `<span class="card-badge card-badge-sale">Sale &minus;${p.sale_percent}%</span>`
-      : (index < 2 ? '<span class="card-badge">Bestseller</span>' : "");
+        ? `<span class="card-badge card-badge-sale">&minus;${p.sale_percent}%</span>`
+      : savePct > 0
+        ? `<span class="card-badge card-badge-sale">&minus;${savePct}%</span>`
+      : p.isNewArrival
+        ? '<span class="card-badge card-badge-new">New</span>'
+      : "";
+  const frameMode = "frame-standard";
   const galleryControls = hasMulti ? `
         <button type="button" class="card-gallery-arrow prev" data-card-prev aria-label="Previous photo">&#10094;</button>
         <button type="button" class="card-gallery-arrow next" data-card-next aria-label="Next photo">&#10095;</button>
         <span class="card-gallery-counter" data-card-counter>1 / ${imgs.length}</span>` : "";
   return `
-    <article class="product-card ${stockInfo.outOfStock ? "is-out-of-stock" : ""}" data-id="${p.id}" data-img-idx="0">
+    <article class="product-card ${p.isNewArrival ? "is-bespoke" : ""} ${frameMode} ${stockInfo.outOfStock ? "is-out-of-stock" : ""}" data-id="${p.id}" data-img-idx="0">
       <div class="img-wrap" data-action="open-modal">
         ${badge}
         <img src="${cardSrc(resolveAssetPath(primaryImg))}" alt="${p.name} - Parfum Surgeon ${genderLabel} perfume" loading="lazy" onerror="this.onerror=null;this.src='assets/logo/parfum-surgeon-logo.png';">
@@ -444,16 +484,21 @@ function productCardHTML(p, index = 0) {
 function renderProductGrid() {
   const grid = document.getElementById("productGrid");
   if (!grid) return;
-  let products = STORE_CONFIG.products || [];
-  if (currentFilter !== "all") {
-    products = products.filter(p => p.gender === currentFilter || p.gender === "unisex");
+  let products = (STORE_CONFIG.products || []).filter(p => p.active !== false);
+  const isTester = p => String(p.id || "").startsWith("tester-pack-");
+
+  if (currentFilter === "new") {
+    products = products.filter(p => p.isNewArrival);
+  } else if (currentFilter === "men" || currentFilter === "women" || currentFilter === "unisex") {
+    // Strictly separate Men, Women, and Unisex — never mix collections
+    products = products.filter(p => !isTester(p) && p.gender === currentFilter);
   }
   if (currentMood !== "all") {
     const moodMap = {
       woody: ["wood", "cedar", "sandal", "oud", "spic", "pepper", "vetiver", "leather"],
       fresh: ["fresh", "citrus", "bergamot", "lemon", "aquatic", "marine", "crisp", "mint"],
       amber: ["amber", "oriental", "musk", "vanilla", "warm", "incense", "tonka"],
-      floral: ["floral", "rose", "jasmine", "sweet", "bloom", "fruity", "peach", "berry"]
+      floral: ["floral", "rose", "jasmine", "sweet", "bloom", "fruity", "peach", "berry", "peony", "lily", "magnolia"]
     };
     const terms = moodMap[currentMood] || [];
     if (terms.length) {
@@ -472,10 +517,57 @@ function renderProductGrid() {
     );
   }
   if (products.length === 0) {
+    grid.classList.remove("is-grouped");
     grid.innerHTML = `<div class="no-results">No perfumes match your search. Try a different term or filter.</div>`;
     return;
   }
-  grid.innerHTML = products.map((p, i) => productCardHTML(p, i)).join("");
+
+  const showGrouped = currentFilter === "all" && currentMood === "all" && !currentSearch.trim();
+  if (showGrouped) {
+    // Interleave bespoke + signature scents cleanly inside each gender collection so all 26 mix naturally
+    const mixList = (arr) => {
+      const a = arr.filter(p => p.isNewArrival);
+      const b = arr.filter(p => !p.isNewArrival);
+      const out = [];
+      const n = Math.max(a.length, b.length);
+      for (let i = 0; i < n; i++) {
+        if (a[i]) out.push(a[i]);
+        if (b[i]) out.push(b[i]);
+      }
+      return out;
+    };
+    const menAll = mixList(products.filter(p => !isTester(p) && p.gender === "men"));
+    const womenAll = mixList(products.filter(p => !isTester(p) && p.gender === "women"));
+    const unisexAll = mixList(products.filter(p => !isTester(p) && p.gender === "unisex"));
+    const groups = [
+      { id: "men-collection", eyebrow: "01 · FOR HIM", title: "Men’s Collection", link: "pages/mens-perfumes-pakistan", items: menAll },
+      { id: "women-collection", eyebrow: "02 · FOR HER", title: "Women’s Collection", link: "pages/womens-perfumes-pakistan", items: womenAll },
+      { id: "unisex-collection", eyebrow: "03 · SHARED SIGNATURES", title: "Unisex Collection", link: "pages/unisex-perfumes-pakistan", items: unisexAll },
+      { id: "discovery-sets", eyebrow: "04 · SAMPLE AT HOME", title: "5ml Discovery Sets", link: "pages/ad-tester-packs", items: products.filter(p => isTester(p)) }
+    ].filter(g => g.items.length > 0);
+
+    grid.classList.add("is-grouped");
+    grid.innerHTML = groups.map(g => `
+      <div class="collection-group" id="${g.id}">
+        <div class="collection-group-head">
+          <div>
+            <span class="collection-group-eyebrow">${g.eyebrow}</span>
+            <h3 class="collection-group-title">${g.title}</h3>
+          </div>
+          <div class="collection-group-meta">
+            <span class="collection-group-count">${g.items.length} ${g.items.length === 1 ? "scent" : "scents"}</span>
+            <a class="collection-group-link" href="${g.link}">View Collection &rarr;</a>
+          </div>
+        </div>
+        <div class="collection-group-grid">
+          ${g.items.map((p, i) => productCardHTML(p, i)).join("")}
+        </div>
+      </div>
+    `).join("");
+  } else {
+    grid.classList.remove("is-grouped");
+    grid.innerHTML = products.map((p, i) => productCardHTML(p, i)).join("");
+  }
   grid.querySelectorAll(".product-card").forEach(card => {
     const id = card.dataset.id;
     const prod = (STORE_CONFIG.products || []).find(x => x.id === id);

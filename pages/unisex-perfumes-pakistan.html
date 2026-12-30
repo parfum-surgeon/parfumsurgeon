@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Unisex Perfumes in Pakistan | Shared Luxury Scents — Parfum Surgeon</title>
+  <meta name="description" content="Explore long-lasting 50ml unisex perfumes in Pakistan by Parfum Surgeon. Fresh aquatic, aromatic woody & velvety nocturnal blends with nationwide Cash on Delivery.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://parfumsurgeon.store/pages/unisex-perfumes-pakistan">
+  <meta property="og:site_name" content="Parfum Surgeon">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Unisex Perfumes in Pakistan | Parfum Surgeon">
+  <meta property="og:description" content="Shared signature 50ml fragrances crafted for both men and women with nationwide COD across Pakistan.">
+  <meta property="og:image" content="https://parfumsurgeon.store/assets/products/elan/01-hero.png">
+  <link rel="icon" href="/favicon.ico?v=3" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48x48.png?v=3">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png?v=3">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png?v=3">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=3">
+  <link rel="manifest" href="/site.webmanifest?v=3">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Jost:wght@300;400;500;600&display=swap">
+  <link rel="stylesheet" href="../css/style.css?v=77">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "CollectionPage",
+    "name": "Unisex Perfumes in Pakistan | Parfum Surgeon",
+    "url": "https://parfumsurgeon.store/pages/unisex-perfumes-pakistan",
+    "description": "Shared 50ml luxury unisex fragrances by Parfum Surgeon Pakistan."
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {"@type": "ListItem", "position": 1, "name": "Home", "item": "https://parfumsurgeon.store/"},
+      {"@type": "ListItem", "position": 2, "name": "Unisex Perfumes in Pakistan", "item": "https://parfumsurgeon.store/pages/unisex-perfumes-pakistan"}
+    ]
+  }
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-logo" aria-label="Parfum Surgeon Home"><span class="brand-wordmark" style="font-family:Jost,sans-serif;font-weight:300;letter-spacing:0.34em;text-transform:uppercase;font-size:0.92rem;color:#f4eee4;white-space:nowrap;">PARFUM SURGEON</span></a>
+      <nav class="main-nav">
+        <a href="/">Home</a>
+        <a href="mens-perfumes-pakistan">Men</a>
+        <a href="womens-perfumes-pakistan">Women</a>
+        <a href="unisex-perfumes-pakistan" aria-current="page">Unisex</a>
+        <a href="ad-tester-packs">Discovery Sets</a>
+      </nav>
+      <a href="../checkout" class="btn btn-gold" style="padding:10px 18px;font-size:0.78rem;">Bag <span class="cart-count"></span></a>
+    </div>
+  </header>
+
+  <main style="padding: 130px 0 90px;">
+    <div class="container">
+      <div class="section-header" style="margin-bottom: 42px;">
+        <span class="eyebrow">SHARED SIGNATURES · FOR EVERYONE</span>
+        <h1>Unisex Perfumes in Pakistan</h1>
+        <p style="max-width:680px;margin:14px auto 0;color:#52525b;">Balanced 50ml fragrances composed to wear effortlessly on anyone — from crisp aquatic air to velvety nocturnal amber.</p>
+      </div>
+      <div class="product-grid" id="catProductGrid"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container"><div class="footer-bottom">&copy; <span class="footer-year"></span> Parfum Surgeon. All Rights Reserved.</div></div>
+  </footer>
+  <script src="../config/store-config.js?v=17"></script>
+  <script src="../js/sale.js?v=2"></script>
+  <script src="../js/wishlist.js?v=1"></script>
+  <script src="../js/cart.js?v=12"></script>
+  <script src="../js/main.js?v=9"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const grid = document.getElementById("catProductGrid");
+      const list = ((window.STORE_CONFIG && window.STORE_CONFIG.products) || []).filter(p => p.gender === "unisex" && !String(p.id || "").startsWith("tester-pack-"));
+      grid.innerHTML = list.map(p => {
+        const raw = Array.isArray(p.image) ? p.image[0] : String(p.image || "").split(",")[0].trim();
+        const img = raw.startsWith("http") ? raw : `../${raw}`;
+        const fcls = ["office-for-men", "vanilla-28"].includes(p.id) ? "frame-dark-contain" : ["beckham-07", "elan", "wanted"].includes(p.id) ? "frame-light-contain" : ["markhor", "shaheen"].includes(p.id) ? "frame-top-crown" : "frame-standard";
+        return `
+          <article class="product-card ${fcls}">
+            <a href="${encodeURIComponent(p.id)}" class="product-image img-wrap" style="display:block;"><img src="${img}" alt="${p.name} unisex perfume Pakistan" loading="lazy"></a>
+            <div class="product-body">
+              <h3><a href="${encodeURIComponent(p.id)}" style="color:inherit;text-decoration:none;">${p.name}</a></h3>
+              <p style="font-size:0.86rem;color:#52525b;">${p.shortDescription || ""}</p>
+              <div class="product-price" style="margin-bottom:14px;">${(() => { const q = window.PSSale ? PSSale.apply(p) : p; return "PKR " + Number(q.price || 0).toLocaleString("en-PK") + (q.on_sale ? ` <s class="ps-was">PKR ${Number(q.regular_price).toLocaleString("en-PK")}</s>` : ""); })()}</div>
+              <div style="display:flex;gap:8px;">
+                <a href="${encodeURIComponent(p.id)}" class="btn btn-outline" style="color:#0b0b0c;border-color:#0b0b0c;flex:1;text-align:center;">Notes</a>
+                <button type="button" class="btn btn-gold cat-buy" data-id="${p.id}" style="flex:1;">Buy Now</button>
+              </div>
+            </div>
+          </article>`;
+      }).join("");
+      grid.querySelectorAll(".cat-buy").forEach(b => b.addEventListener("click", () => Cart.buyNow(b.dataset.id, 1)));
+    });
+  </script>
+</body>
+</html>

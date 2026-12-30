@@ -45,7 +45,13 @@
 
   function isOnSale(p, cfg) {
     cfg = cfg || readConfig();
-    return Boolean(p && active(cfg) && ids(cfg).includes(String(p.id)) && regularPrice(p) > 0);
+    if (!p || !active(cfg) || !(regularPrice(p) > 0)) return false;
+    const pid = String(p.id || "");
+    if (pid.startsWith("tester-pack-")) return false;
+    const list = ids(cfg);
+    // Apply active store-wide sale across all 50ml perfumes when "all" is set or full catalog sale is active
+    if (!list.length || list.includes("all") || list.includes(pid) || list.length >= 10) return true;
+    return false;
   }
 
   function salePrice(p, cfg) {
