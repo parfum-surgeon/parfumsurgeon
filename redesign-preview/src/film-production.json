@@ -1,0 +1,247 @@
+{
+  "common_prompt": "Reference-locked realistic generated video, 6\u20138 seconds, silent, 24 fps, vertical 4:5 framing. Preserve exact approved 50 ml bottle design, cap, printed sticker/label, logo, lettering, liquid color and shape. No warping, substitutions, text overlays, artificial smoke, sparkle, new logos or transformations. Natural motion only. Verify against the original reference frame by frame; reject if the product identity changes.",
+  "hero": {
+    "status": "awaiting_generation",
+    "reference": "dist/assets/gifting-hero.webp",
+    "mobile_reference": "dist/assets/gifting-hero-mobile.webp",
+    "scene": "ELAN leads the original 50 ml trio with The Antidote and The Serum gift packaging, placed on a sunlit limestone console. Gentle lateral camera track, moving sheer curtain and realistic leaf shadows. Preserve exact bottles, labels and 2026 packaging. Desktop: leave the left 45% as uncluttered negative space for live website copy. Mobile: compose the trio centrally and preserve all caps and boxes in frame. 8s, silent loop, natural motion, no added typography.",
+    "output": "dist/assets/films/hero.mp4",
+    "mobile_output": "dist/assets/films/hero-mobile.mp4"
+  },
+  "products": [
+    {
+      "slug": "the-antidote",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-antidote-original.webp",
+      "scene_reference": "dist/assets/the-antidote-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-antidote-packaging.webp",
+      "scene": "On a walnut console beside a linen curtain. A man\u2019s hand rests near the bottle without obscuring its front; soft curtain motion and natural sunlight.",
+      "output": "dist/assets/films/the-antidote.mp4"
+    },
+    {
+      "slug": "the-prescription",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-prescription-original.webp",
+      "scene_reference": "dist/assets/the-prescription-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-prescription-packaging.webp",
+      "scene": "A morning desk next to closed notebook and keys. A hand slides the notebook away, leaving the bottle stationary and its name readable.",
+      "output": "dist/assets/films/the-prescription.mp4"
+    },
+    {
+      "slug": "the-compound",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-compound-original.webp",
+      "scene_reference": "dist/assets/the-compound-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-compound-packaging.webp",
+      "scene": "On a warm red-brown shelf beside the genuine navy-gold carton. A hand gently slides the carton backwards, revealing the original bottle and unchanged black cap.",
+      "output": "dist/assets/films/the-compound.mp4"
+    },
+    {
+      "slug": "the-dosage",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-dosage-original.webp",
+      "scene_reference": "dist/assets/the-dosage-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-dosage-packaging.webp",
+      "scene": "On a pale limestone bathroom counter, daylight travels across glass; a towel moves slightly out of focus.",
+      "output": "dist/assets/films/the-dosage.mp4"
+    },
+    {
+      "slug": "the-catalyst",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-catalyst-original.webp",
+      "scene_reference": "dist/assets/the-catalyst-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-catalyst-packaging.webp",
+      "scene": "A sunlit entry console with the matching carton; a hand places car keys beside the stationary bottle.",
+      "output": "dist/assets/films/the-catalyst.mp4"
+    },
+    {
+      "slug": "the-elixir",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-elixir-original.webp",
+      "scene_reference": "dist/assets/the-elixir-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-elixir-packaging.webp",
+      "scene": "Near a partly open window on a dark stone sill; leaves outside move naturally, bottle stays completely stable.",
+      "output": "dist/assets/films/the-elixir.mp4"
+    },
+    {
+      "slug": "the-remedy",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-remedy-original.webp",
+      "scene_reference": "dist/assets/the-remedy-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-remedy-packaging.webp",
+      "scene": "On a wooden bedside table with warm indirect daylight, a page turns in the background; front label and carton remain readable.",
+      "output": "dist/assets/films/the-remedy.mp4"
+    },
+    {
+      "slug": "the-formula",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-formula-original.webp",
+      "scene_reference": "dist/assets/the-formula-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-formula-packaging.webp",
+      "scene": "On a wooden dressing table with the gold-capped bottle beside its correct box; sunlight moves through sheer linen.",
+      "output": "dist/assets/films/the-formula.mp4"
+    },
+    {
+      "slug": "the-panacea",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-panacea-original.webp",
+      "scene_reference": "dist/assets/the-panacea-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-panacea-packaging.webp",
+      "scene": "A clean travertine shelf with soft shadows from plants outside, camera tracks gently while the bottle stays upright.",
+      "output": "dist/assets/films/the-panacea.mp4"
+    },
+    {
+      "slug": "the-serum",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/the-serum-original.webp",
+      "scene_reference": "dist/assets/the-serum-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/the-serum-packaging.webp",
+      "scene": "By an understated bag on a dressing table; hand gently moves the bag strap, keeping gold cap and black label unobstructed.",
+      "output": "dist/assets/films/the-serum.mp4"
+    },
+    {
+      "slug": "markhor",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/markhor-original.webp",
+      "scene_reference": "dist/assets/markhor-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/markhor-packaging.webp",
+      "scene": "A weathered stone ledge with distant mountain greenery; a gentle breeze in grasses, polished silver eagle cap, silver collar and gold markhor label fixed.",
+      "output": "dist/assets/films/markhor.mp4"
+    },
+    {
+      "slug": "shaheen",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/shaheen-original.webp",
+      "scene_reference": "dist/assets/shaheen-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/shaheen-packaging.webp",
+      "scene": "An outdoor shaded balcony overlooking distant hills; linen sleeve passes behind the bottle, eagle cap intact.",
+      "output": "dist/assets/films/shaheen.mp4"
+    },
+    {
+      "slug": "buraq",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/buraq-original.webp",
+      "scene_reference": "dist/assets/buraq-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/buraq-packaging.webp",
+      "scene": "A dark wood table near an arched window; subtle passing shadow and gentle camera drift, orb cap and faceted glass preserved.",
+      "output": "dist/assets/films/buraq.mp4"
+    },
+    {
+      "slug": "vanilla-28",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/vanilla-28-original.webp",
+      "scene_reference": "dist/assets/vanilla-28-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/vanilla-28-packaging.webp",
+      "scene": "A quiet breakfast table with natural light and vanilla pods as styling only; sheer curtain sways, red bottle and crystal cap fixed.",
+      "output": "dist/assets/films/vanilla-28.mp4"
+    },
+    {
+      "slug": "leader",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/leader-original.webp",
+      "scene_reference": "dist/assets/leader-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/leader-packaging.webp",
+      "scene": "On a tailored dressing-room console beside a folded jacket; hand straightens cuff in background, cup-shaped gold cap consistent.",
+      "output": "dist/assets/films/leader.mp4"
+    },
+    {
+      "slug": "midnight-after-hours",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/midnight-after-hours-original.webp",
+      "scene_reference": "dist/assets/midnight-after-hours-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/midnight-after-hours-packaging.webp",
+      "scene": "On a dark walnut shelf in warm evening window light; out-of-focus city lights change subtly behind the stationary bottle.",
+      "output": "dist/assets/films/midnight-after-hours.mp4"
+    },
+    {
+      "slug": "office-for-men",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/office-for-men-original.webp",
+      "scene_reference": "dist/assets/office-for-men-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/office-for-men-packaging.webp",
+      "scene": "On a modern office desk next to a closed laptop; hand removes a notebook, keeping the cylindrical black cap and white label unchanged.",
+      "output": "dist/assets/films/office-for-men.mp4"
+    },
+    {
+      "slug": "hawas",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/hawas-original.webp",
+      "scene_reference": "dist/assets/hawas-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/hawas-packaging.webp",
+      "scene": "On a bright stone kitchen counter beside a glass and citrus peel; realistic condensation on the separate glass, bottle and ribbed cap unchanged.",
+      "output": "dist/assets/films/hawas.mp4"
+    },
+    {
+      "slug": "elan",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/elan-original.webp",
+      "scene_reference": "dist/assets/elan-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/elan-packaging.webp",
+      "scene": "On a sunlit dresser, hand gently approaches then withdraws; camera slides laterally, original clear faceted cap and navy glass always legible.",
+      "output": "dist/assets/films/elan.mp4"
+    },
+    {
+      "slug": "9pm",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/9pm-original.webp",
+      "scene_reference": "dist/assets/9pm-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/9pm-packaging.webp",
+      "scene": "On a bedside table under warm evening lamp, soft motion of a curtain; black sculpted sphere cap and silver 9 pm label fixed.",
+      "output": "dist/assets/films/9pm.mp4"
+    },
+    {
+      "slug": "sigar",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/sigar-original.webp",
+      "scene_reference": "dist/assets/sigar-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/sigar-packaging.webp",
+      "scene": "On a wooden shelf with dry leaves and warm afternoon light, gentle shift of camera perspective, gold cap and amber glass preserved.",
+      "output": "dist/assets/films/sigar.mp4"
+    },
+    {
+      "slug": "wanted",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/wanted-original.webp",
+      "scene_reference": "dist/assets/wanted-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/wanted-packaging.webp",
+      "scene": "On a dark textured console beside a jacket, hand puts down keys; rectangular black cap and original gold name unchanged.",
+      "output": "dist/assets/films/wanted.mp4"
+    },
+    {
+      "slug": "pink-flora",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/pink-flora-original.webp",
+      "scene_reference": "dist/assets/pink-flora-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/pink-flora-packaging.webp",
+      "scene": "On a pale vanity with one real flower, sunlight and soft movement of fabric in background; pink cap and clear faceted glass unchanged.",
+      "output": "dist/assets/films/pink-flora.mp4"
+    },
+    {
+      "slug": "florisse",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/florisse-original.webp",
+      "scene_reference": "dist/assets/florisse-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/florisse-packaging.webp",
+      "scene": "On a window-lit dressing shelf with a small flower stem moving naturally; purple glass, textured black cap and label unchanged.",
+      "output": "dist/assets/films/florisse.mp4"
+    },
+    {
+      "slug": "miss-desire",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/miss-desire-original.webp",
+      "scene_reference": "dist/assets/miss-desire-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/miss-desire-packaging.webp",
+      "scene": "On a pastel vanity, hand draws a satin scarf gently behind the bottle; rounded pink cap and red lettering unchanged.",
+      "output": "dist/assets/films/miss-desire.mp4"
+    },
+    {
+      "slug": "beckham-07",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/gallery/beckham-07-original.webp",
+      "scene_reference": "dist/assets/beckham-07-lifestyle.webp",
+      "packaging_reference": "dist/assets/gallery/beckham-07-packaging.webp",
+      "scene": "On a light oak shelf with soft plant shadows, passing sunlight catches deep-blue glass; wooden cap and gold lettering fixed.",
+      "output": "dist/assets/films/beckham-07.mp4"
+    }
+  ]
+}

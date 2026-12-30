@@ -1,0 +1,208 @@
+{
+  "delivery-info": [
+    {
+      "tag": "h1",
+      "text": "Delivery Information"
+    },
+    {
+      "tag": "h2",
+      "text": "Coverage"
+    },
+    {
+      "tag": "p",
+      "text": "Parfum Surgeon delivers nationwide across Pakistan — every province and major city."
+    },
+    {
+      "tag": "h2",
+      "text": "Delivery Charges"
+    },
+    {
+      "tag": "p",
+      "text": "A flat delivery charge of PKR 250 is added to every order at checkout."
+    },
+    {
+      "tag": "h2",
+      "text": "Delivery Time"
+    },
+    {
+      "tag": "p",
+      "text": "Every order is dispatched from Lahore. Delivery time depends on your city; for an estimate on your order, message us on WhatsApp or email parfumsurgeon@gmail.com."
+    },
+    {
+      "tag": "h2",
+      "text": "Order Tracking"
+    },
+    {
+      "tag": "p",
+      "text": "After placing an order, you'll receive a confirmation with your order reference. Our team will be in touch regarding dispatch and delivery status."
+    }
+  ],
+  "return-policy": [
+    {
+      "tag": "h1",
+      "text": "Return & Exchange Policy"
+    },
+    {
+      "tag": "p",
+      "text": "Shop with confidence. Every unopened Parfum Surgeon bottle can be returned or exchanged within 30 days of delivery. Not sure which scent to choose? Start with a 5ml Discovery Set and wear it before you commit to a 50ml bottle."
+    },
+    {
+      "tag": "h2",
+      "text": "How to Request a Return"
+    },
+    {
+      "tag": "p",
+      "text": "1. Email us at parfumsurgeon@gmail.com within 30 days of receiving your order, with your order reference and whether you would like a return or an exchange."
+    },
+    {
+      "tag": "p",
+      "text": "2. Our team will respond with the next steps for your specific order."
+    },
+    {
+      "tag": "p",
+      "text": "3. Once your return is approved and processed, any applicable refund or exchange will be arranged."
+    },
+    {
+      "tag": "p",
+      "text": "Detailed conditions (such as packaging requirements, who covers return shipping, and refund timing) will be confirmed with you directly when you submit a return request."
+    }
+  ],
+  "privacy-policy": [
+    {
+      "tag": "h1",
+      "text": "Privacy Policy"
+    },
+    {
+      "tag": "p",
+      "text": "This Privacy Policy explains what information Parfum Surgeon collects when you shop with us, and how it is used."
+    },
+    {
+      "tag": "h2",
+      "text": "Information We Collect"
+    },
+    {
+      "tag": "p",
+      "text": "When you place an order, we collect your name, mobile number, delivery address, and optionally your email address and order notes — only what's needed to deliver your order and contact you about it."
+    },
+    {
+      "tag": "h2",
+      "text": "How We Use Your Information"
+    },
+    {
+      "tag": "p",
+      "text": "Your information is used solely to process and deliver your order, contact you about order status, and respond to support requests. We do not sell your personal information to third parties."
+    },
+    {
+      "tag": "h2",
+      "text": "Where Your Data Is Stored"
+    },
+    {
+      "tag": "p",
+      "text": "Order details are stored securely with our backend service provider (Supabase) rather than in your browser. Your cart contents (which products you've added) are stored only in your own browser's local storage and are never transmitted until you submit an order."
+    },
+    {
+      "tag": "h2",
+      "text": "Payment Information"
+    },
+    {
+      "tag": "p",
+      "text": "For Cash on Delivery, no payment details are collected online. For EasyPaisa or JazzCash, we ask for a payment reference and, optionally, a receipt image to confirm your payment — we do not collect or store your banking credentials."
+    },
+    {
+      "tag": "h2",
+      "text": "Contact"
+    },
+    {
+      "tag": "p",
+      "text": "Questions about this policy can be sent to parfumsurgeon@gmail.com."
+    }
+  ],
+  "terms": [
+    {
+      "tag": "h1",
+      "text": "Terms and Conditions"
+    },
+    {
+      "tag": "h2",
+      "text": "Products"
+    },
+    {
+      "tag": "p",
+      "text": "All Parfum Surgeon perfumes are sold in 50ml bottles at the price shown on each product page; during a sale, the original price is shown struck through beside the sale price. Product names used on this site (e.g. \"The Elixir\", \"The Compound\") are original Parfum Surgeon names and are not affiliated with, endorsed by, or manufactured by any other fragrance house."
+    },
+    {
+      "tag": "h2",
+      "text": "Orders"
+    },
+    {
+      "tag": "p",
+      "text": "An order is considered placed once you receive an order confirmation with a reference number on this site. Orders are fulfilled subject to stock availability."
+    },
+    {
+      "tag": "h2",
+      "text": "Pricing"
+    },
+    {
+      "tag": "p",
+      "text": "Prices are listed in Pakistani Rupees (PKR) and include the product price only. A flat delivery charge of PKR 250 is added at checkout."
+    },
+    {
+      "tag": "h2",
+      "text": "Payment"
+    },
+    {
+      "tag": "p",
+      "text": "We accept Cash on Delivery (COD), EasyPaisa, and JazzCash. Digital wallet orders remain pending until payment is verified by our team."
+    },
+    {
+      "tag": "h2",
+      "text": "Returns"
+    },
+    {
+      "tag": "p",
+      "text": "See our Return & Exchange Policy for details on our 30-day return window."
+    },
+    {
+      "tag": "h2",
+      "text": "Contact"
+    },
+    {
+      "tag": "p",
+      "text": "Questions about these terms can be sent to parfumsurgeon@gmail.com."
+    }
+  ],
+  "contact": [
+    {
+      "tag": "h1",
+      "text": "Contact Us"
+    },
+    {
+      "tag": "p",
+      "text": "The quickest way to reach us is WhatsApp. We help with choosing a scent, placing an order and tracking a delivery."
+    },
+    {
+      "tag": "p",
+      "text": "Chat on WhatsApp"
+    },
+    {
+      "tag": "p",
+      "text": "Email: parfumsurgeon@gmail.com"
+    },
+    {
+      "tag": "p",
+      "text": "Maison: Lahore, Pakistan"
+    },
+    {
+      "tag": "p",
+      "text": "Delivery: Nationwide, with Cash on Delivery"
+    },
+    {
+      "tag": "p",
+      "text": "Follow us: Instagram · Facebook"
+    },
+    {
+      "tag": "p",
+      "text": "For a question about an order, please include your order reference."
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+{
+  "hero": {
+    "poster": "/assets/new-year-hero.webp",
+    "mobilePoster": "/assets/gifting-hero-mobile.webp",
+    "video": null,
+    "mobileVideo": null,
+    "alt": "ELAN with The Antidote and The Serum gift packaging in a sunlit room.",
+    "poster4k": "/assets/new-year-hero-4k.webp"
+  },
+  "products": {
+    "the-antidote": {
+      "video": null,
+      "poster": "/assets/the-antidote-lifestyle.webp",
+      "alt": "THE ANTIDOTE fragrance film"
+    },
+    "the-prescription": {
+      "video": null,
+      "poster": "/assets/the-prescription-lifestyle.webp",
+      "alt": "THE PRESCRIPTION fragrance film"
+    },
+    "the-compound": {
+      "video": null,
+      "poster": "/assets/the-compound-lifestyle.webp",
+      "alt": "THE COMPOUND fragrance film"
+    },
+    "the-dosage": {
+      "video": null,
+      "poster": "/assets/the-dosage-lifestyle.webp",
+      "alt": "THE DOSAGE fragrance film"
+    },
+    "the-catalyst": {
+      "video": null,
+      "poster": "/assets/the-catalyst-lifestyle.webp",
+      "alt": "THE CATALYST fragrance film"
+    },
+    "the-elixir": {
+      "video": null,
+      "poster": "/assets/the-elixir-lifestyle.webp",
+      "alt": "THE ELIXIR fragrance film"
+    },
+    "the-remedy": {
+      "video": null,
+      "poster": "/assets/the-remedy-lifestyle.webp",
+      "alt": "THE REMEDY fragrance film"
+    },
+    "the-formula": {
+      "video": null,
+      "poster": "/assets/the-formula-lifestyle.webp",
+      "alt": "THE FORMULA fragrance film"
+    },
+    "the-panacea": {
+      "video": null,
+      "poster": "/assets/the-panacea-lifestyle.webp",
+      "alt": "THE PANACEA fragrance film"
+    },
+    "the-serum": {
+      "video": null,
+      "poster": "/assets/the-serum-lifestyle.webp",
+      "alt": "THE SERUM fragrance film"
+    },
+    "markhor": {
+      "video": null,
+      "poster": "/assets/markhor-lifestyle.webp",
+      "alt": "MARKHOR fragrance film"
+    },
+    "shaheen": {
+      "video": null,
+      "poster": "/assets/shaheen-lifestyle.webp",
+      "alt": "SHAHEEN fragrance film"
+    },
+    "buraq": {
+      "video": null,
+      "poster": "/assets/buraq-lifestyle.webp",
+      "alt": "BURAQ fragrance film"
+    },
+    "vanilla-28": {
+      "video": null,
+      "poster": "/assets/vanilla-28-lifestyle.webp",
+      "alt": "VANILLA 28 fragrance film"
+    },
+    "leader": {
+      "video": null,
+      "poster": "/assets/leader-lifestyle.webp",
+      "alt": "LEADER fragrance film"
+    },
+    "midnight-after-hours": {
+      "video": null,
+      "poster": "/assets/midnight-after-hours-lifestyle.webp",
+      "alt": "MID NIGHT AFTER HOURS fragrance film"
+    },
+    "office-for-men": {
+      "video": null,
+      "poster": "/assets/office-for-men-lifestyle.webp",
+      "alt": "OFFICE FOR MEN fragrance film"
+    },
+    "hawas": {
+      "video": null,
+      "poster": "/assets/hawas-lifestyle.webp",
+      "alt": "HAWAS fragrance film"
+    },
+    "elan": {
+      "video": null,
+      "poster": "/assets/elan-lifestyle.webp",
+      "alt": "ELAN fragrance film"
+    },
+    "9pm": {
+      "video": null,
+      "poster": "/assets/9pm-lifestyle.webp",
+      "alt": "9PM fragrance film"
+    },
+    "sigar": {
+      "video": null,
+      "poster": "/assets/sigar-lifestyle.webp",
+      "alt": "SIGAR fragrance film"
+    },
+    "wanted": {
+      "video": null,
+      "poster": "/assets/wanted-lifestyle.webp",
+      "alt": "WANTED fragrance film"
+    },
+    "pink-flora": {
+      "video": null,
+      "poster": "/assets/pink-flora-lifestyle.webp",
+      "alt": "PINK FLORA fragrance film"
+    },
+    "florisse": {
+      "video": null,
+      "poster": "/assets/florisse-lifestyle.webp",
+      "alt": "FLORISSE fragrance film"
+    },
+    "miss-desire": {
+      "video": null,
+      "poster": "/assets/miss-desire-lifestyle.webp",
+      "alt": "MISS DESIRE fragrance film"
+    },
+    "beckham-07": {
+      "video": null,
+      "poster": "/assets/beckham-07-lifestyle.webp",
+      "alt": "BECKHAM 07 fragrance film"
+    }
+  }
+}

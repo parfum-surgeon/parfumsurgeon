@@ -1,0 +1,82 @@
+[
+  {
+    "id": "fresh-office-duo",
+    "name": "Fresh Office Duo",
+    "sub": "Fresh & polished · 2 × 50ml",
+    "items": [
+      "hawas",
+      "office-for-men"
+    ],
+    "image": "/assets/pair-fresh-office.webp",
+    "description": "Two fresh signatures for the working week. Choose the aquatic citrus amber character of Hawas or the woody fresh citrus profile of Office for Men."
+  },
+  {
+    "id": "modern-gentleman",
+    "name": "The Modern Gentleman",
+    "sub": "Men’s wardrobe · 3 × 50ml",
+    "items": [
+      "elan",
+      "wanted",
+      "beckham-07"
+    ],
+    "image": "/assets/pair-modern-gentleman.webp",
+    "description": "A versatile three-fragrance wardrobe featuring our men’s flagship ELAN, spicy woody Wanted and fresh aromatic woody Beckham 07."
+  },
+  {
+    "id": "bloom-trio",
+    "name": "The Bloom Trio",
+    "sub": "Floral wardrobe · 3 × 50ml",
+    "items": [
+      "florisse",
+      "pink-flora",
+      "miss-desire"
+    ],
+    "image": "/assets/pair-bloom-trio.webp",
+    "description": "Three floral signatures for a thoughtful gift: Florisse, luminous Pink Flora and powdery musk Miss Desire."
+  },
+  {
+    "id": "after-hours-duo",
+    "name": "After Hours Duo",
+    "sub": "Day to evening · 2 × 50ml",
+    "items": [
+      "elan",
+      "midnight-after-hours"
+    ],
+    "image": "/assets/pair-after-hours.webp",
+    "description": "Move from the fresh woody aromatic character of ELAN to the dark oriental woody warmth of Mid Night After Hours."
+  },
+  {
+    "id": "his-and-hers",
+    "name": "His & Hers",
+    "sub": "Signature duo · 2 × 50ml",
+    "items": [
+      "the-antidote",
+      "the-serum"
+    ],
+    "image": "/assets/his-hers-duo-reference.webp",
+    "description": "Two distinct signatures, selected as a thoughtful pairing. The Antidote brings aromatic depth, while The Serum offers a luminous floral character."
+  },
+  {
+    "id": "office-to-evening",
+    "name": "Office to Evening",
+    "sub": "Signature duo · 2 × 50ml",
+    "items": [
+      "the-antidote",
+      "the-prescription"
+    ],
+    "image": "/assets/office-evening-duo-reference.webp",
+    "description": "Two original signatures to move from daytime to evening. Explore the contrasting notes of The Antidote and The Prescription."
+  },
+  {
+    "id": "discovery-trio",
+    "name": "Discovery Trio",
+    "sub": "Gift collection · 3 × 50ml",
+    "items": [
+      "the-antidote",
+      "the-prescription",
+      "the-compound"
+    ],
+    "image": "/assets/full-size-discovery-trio-reference.webp",
+    "description": "Three original full-size fragrances in a curated collection. Discover the character of The Antidote, The Prescription and The Compound."
+  }
+]

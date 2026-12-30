@@ -1,0 +1,7 @@
+# Production candidate only. Do NOT deploy to the private preview.
+User-agent: *
+Allow: /
+Disallow: /admin
+Disallow: /checkout
+Disallow: /bag
+Sitemap: https://parfumsurgeon.store/sitemap.xml

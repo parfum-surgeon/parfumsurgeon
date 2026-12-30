@@ -1,0 +1,87 @@
+const fs=require('fs'),path=require('path');
+const PREVIEW='https://parfum-surgeon-design-preview-2027.gohar-ali-7553.chatgpt.site',PUBLIC='https://parfumsurgeon.store';
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const compact=s=>String(s||'').replace(/\s+/g,' ').trim();
+const truncate=(s,max=158)=>s.length<=max?s:s.slice(0,max-1).replace(/\s+\S*$/,'')+'…';
+const category=p=>p.id.startsWith('tester-')?'Discovery':p.gender==='men'?'Men':p.gender==='women'?'Women':'Unisex';
+const catalogId=id=>['tester-pack-men-5','tester-pack-women-5'].includes(id)?'tester-pack-5':id;
+const image=p=>'/assets/'+catalogId(p.id)+'-catalog.webp';
+const labels={all:'All fragrances',men:'Men’s fragrances',women:'Women’s fragrances',unisex:'Unisex fragrances',discovery:'Discovery sets'};
+const pageInfo={
+ 'index.html':['Perfumes in Pakistan | Parfum Surgeon','Explore Parfum Surgeon’s 50ml fragrances and discovery sets. Find ELAN, men’s, women’s and unisex scents, with delivery across Pakistan.','/assets/gifting-hero.webp'],
+ 'deals.html':['Perfume deals and fragrance pairings | Parfum Surgeon','Explore signature 50ml duos, trios and current catalogue offers in Pakistan. Compare existing individual fragrance prices.','/assets/office-evening-duo-reference.webp'],
+ 'gifts.html':['Perfume gifts in Pakistan | Parfum Surgeon','Explore signature fragrances, full-size fragrance pairings and 5ml discovery gifts for every preference.','/assets/gifting-hero.webp'],
+ 'testers.html':['5ml perfume testers and discovery sets | Parfum Surgeon','Try 5ml atomisers before choosing a 50ml fragrance. Select custom packs or curated discovery sets in Pakistan.','/assets/tester-pack-5-lifestyle.webp'],
+ 'sets/his-and-hers.html':['His & Hers fragrance duo | Parfum Surgeon','Discover The Antidote and The Serum, two original 50ml Parfum Surgeon fragrances in a thoughtful signature pairing.','/assets/his-hers-duo-reference.webp'],
+ 'sets/office-to-evening.html':['Office to Evening fragrance duo | Parfum Surgeon','Explore The Antidote and The Prescription, a signature pairing of two 50ml fragrances from Parfum Surgeon.','/assets/office-evening-duo-reference.webp'],
+ 'sets/discovery-trio.html':['Discovery Trio 3 × 50ml | Parfum Surgeon','Explore The Antidote, The Prescription and The Compound as a full-size signature fragrance trio.','/assets/full-size-discovery-trio-reference.webp'],
+ 'about.html':['About our Lahore fragrance house | Parfum Surgeon','Meet Parfum Surgeon, a Lahore fragrance house with a collection of signature perfumes and pocket-size discovery atomisers.'],
+ 'fragrance-guide.html':['How to choose a perfume | Parfum Surgeon','Compare fresh, woody, floral and amber scents. Understand top, heart and base notes and try fragrances in 5ml discovery sets.'],
+ 'delivery-info.html':['Delivery across Pakistan | Parfum Surgeon','Parfum Surgeon dispatches from Lahore with a flat PKR 250 delivery charge nationwide. Read coverage and order tracking details.'],
+ 'return-policy.html':['Returns and exchanges | Parfum Surgeon','Learn how unopened Parfum Surgeon perfume bottles can be returned or exchanged within 30 days and how to request assistance.'],
+ 'contact.html':['Contact Parfum Surgeon | Customer care','Contact Parfum Surgeon in Lahore for perfume selection, delivery and order support.'],
+ 'privacy-policy.html':['Privacy policy | Parfum Surgeon','Learn how Parfum Surgeon handles personal information.'],
+ 'terms.html':['Terms and conditions | Parfum Surgeon','Read the terms and conditions of Parfum Surgeon.'],
+ 'track-order.html':['Track your order | Parfum Surgeon','Track a sample order in this private storefront preview.'],
+ 'bag.html':['Shopping bag | Parfum Surgeon','Review the products in your private demo shopping bag.'],
+ 'checkout.html':['Checkout preview | Parfum Surgeon','Private checkout demonstration. No payments or orders are processed.'],
+ '404.html':['Page not found | Parfum Surgeon','Find the fragrance collection or return to the homepage.'],
+ 'journal.html':['Fragrance journal | Parfum Surgeon','Practical perfume guides: choosing a signature scent, understanding fragrance notes, wearing fragrance and perfume prices in Pakistan.'],
+ 'journal/perfume-prices.html':['Perfume prices in Pakistan | Parfum Surgeon','Compare the current catalog prices of Parfum Surgeon’s 50ml perfumes and 5ml discovery sets in Pakistani rupees.'],
+ 'journal/how-to-choose-a-signature-scent.html':['How to choose your signature scent | Parfum Surgeon','Choose a fragrance by family, daily occasions and how the notes develop on your skin. Explore 5ml samples before buying 50ml.'],
+ 'journal/perfume-notes-explained.html':['Perfume notes explained | Parfum Surgeon','Understand top, heart and base notes, how they develop and how to compare fresh, woody, amber and floral fragrances.'],
+ 'journal/how-to-make-perfume-last-longer.html':['Make the most of your perfume | Parfum Surgeon','Learn fragrance application and storage tips to help preserve your perfume and enjoy its scent as it develops.']
+};
+for(const set of require('./sets.json'))if(!pageInfo['sets/'+set.id+'.html'])pageInfo['sets/'+set.id+'.html']=[set.name+' | Parfum Surgeon',set.description,set.image];
+const nonIndexable=new Set(['bag.html','checkout.html','404.html','track-order.html']);
+const publicPaths=[];
+function seo(html,file,products){
+ if(!file.endsWith('.html'))return html;
+ const route=file==='index.html'?'/':'/'+file, url=PREVIEW+route;
+ const p=products.find(p=>file==='products/'+p.id+'.html');
+ const k=file.match(/^collections\/(\w+)\.html$/)?.[1];
+ let title,description,img='/assets/elan-hero.webp',name;
+ if(p){
+   const kind=p.id.startsWith('tester-')?'Discovery set':p.gender==='men'?'Men’s perfume':p.gender==='women'?'Women’s perfume':'Unisex perfume';
+   title=p.id.startsWith('tester-')?p.name+' | Parfum Surgeon Pakistan':p.name+' '+p.size+' '+kind+' | Parfum Surgeon';
+   description=p.name+' · '+p.size+' · Rs. '+p.displayPrice.toLocaleString('en-PK')+'. '+compact(p.short);
+   name=p.name;img=image(p);
+ }else if(k){
+   name=labels[k];title=name+' in Pakistan | Parfum Surgeon';
+   description=k==='discovery'?'Explore 3, 5, 6 and 7-piece discovery sets with 5ml atomisers; choose a scent before committing to a full 50ml bottle.': 'Shop '+name.toLowerCase()+' from Parfum Surgeon. Compare scent notes, fragrance families and 50ml perfume prices, with delivery across Pakistan.';
+   img=k==='women'?'/assets/pink-flora-lifestyle.webp':k==='unisex'?'/assets/midnight-after-hours-lifestyle.webp':k==='discovery'?'/assets/tester-pack-3-lifestyle.webp':'/assets/elan-hero.webp';
+ }else{const a=pageInfo[file]||[file.replace(/[-/]/g,' ').replace('.html','')+' | Parfum Surgeon','Explore Parfum Surgeon fragrances.'];title=a[0];description=a[1];img=a[2]||img;name=title.split(' | ')[0]}
+ description=truncate(compact(description));
+ const entityOrg={'@type':'Organization','@id':PREVIEW+'/#organization',name:'Parfum Surgeon',foundingDate:'2026',url:PREVIEW+'/',logo:PREVIEW+'/assets/brand-logo.png',email:'parfumsurgeon@gmail.com',address:{'@type':'PostalAddress',addressLocality:'Lahore',addressCountry:'PK'}};
+ const web={'@type':'WebSite','@id':PREVIEW+'/#website',url:PREVIEW+'/',name:'Parfum Surgeon',inLanguage:'en-PK',publisher:{'@id':entityOrg['@id']}};
+ const webPage={'@type':k?'CollectionPage':'WebPage','@id':url+'#webpage',url,name,description,isPartOf:{'@id':web['@id']},inLanguage:'en-PK',primaryImageOfPage:{'@type':'ImageObject',url:PREVIEW+img}};
+ const graph=[entityOrg,web,webPage];
+ if(file!=='index.html'&&!nonIndexable.has(file)){
+   const crumbs=[{name:'Home',item:PREVIEW+'/'}];
+   if(p){let cat=p.id.startsWith('tester-')?'discovery':p.gender;crumbs.push({name:labels[cat],item:PREVIEW+'/collections/'+cat+'.html'})}
+   if(file.startsWith('sets/'))crumbs.push({name:'Fragrance pairings',item:PREVIEW+'/deals.html'});
+   if(file.startsWith('journal/'))crumbs.push({name:'Fragrance journal',item:PREVIEW+'/journal.html'});
+   crumbs.push({name,item:url});
+   graph.push({'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))});webPage.breadcrumb={'@id':url+'#breadcrumb'};
+ }
+ if(p){
+   const obj={'@type':'Product','@id':url+'#product',name:p.name,sku:p.id,description:compact(p.description),image:[PREVIEW+image(p),PREVIEW+'/assets/'+p.id+'-lifestyle.webp',...['original',fs.existsSync(path.join(__dirname,'..','dist','assets','gallery',p.id+'-packaging.webp'))?'packaging':'daylight','detail'].map(t=>'/assets/gallery/'+p.id+'-'+t+'.webp').filter(u=>fs.existsSync(path.join(__dirname,'..','dist',u.slice(1)))).map(u=>PREVIEW+u)],brand:{'@type':'Brand',name:'Parfum Surgeon'},category:category(p)+' fragrance',size:p.size,additionalProperty:[{'@type':'PropertyValue',name:'Fragrance family',value:p.family},...(p.notes||[]).map((v,i)=>({'@type':'PropertyValue',name:['Top notes','Heart notes','Base notes'][i],value:v}))],offers:{'@type':'Offer',url,price:p.displayPrice,priceCurrency:'PKR',seller:{'@id':entityOrg['@id']}}};graph.push(obj);webPage.mainEntity={'@id':obj['@id']};
+ }else if(k){const items=products.filter(p=>k==='all'||(k==='discovery'?p.id.startsWith('tester-'):!p.id.startsWith('tester-')&&p.gender===k));graph.push({'@type':'ItemList','@id':url+'#products',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:i+1,url:PREVIEW+'/products/'+p.id+'.html',name:p.name}))});webPage.mainEntity={'@id':url+'#products'}}
+ if(!nonIndexable.has(file))publicPaths.push(route);
+ const head='<meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="'+esc(description)+'"><title>'+esc(title)+'</title><link rel="canonical" href="'+esc(url)+'"><meta property="og:type" content="'+(p?'product':'website')+'"><meta property="og:site_name" content="Parfum Surgeon"><meta property="og:locale" content="en_PK"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:image" content="'+esc(PREVIEW+img)+'"><meta property="og:image:alt" content="'+esc(name)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><meta name="twitter:image" content="'+esc(PREVIEW+img)+'">'+(p?'<meta property="product:price:amount" content="'+p.displayPrice+'"><meta property="product:price:currency" content="PKR">':'')+(!nonIndexable.has(file)?'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')+'</script>':'');
+ return html.replace(/<meta name="robots"[^>]*><meta name="description"[^>]*><title>[\s\S]*?<\/title>/,head);
+}
+function release(dir,products){
+ fs.mkdirSync(dir,{recursive:true});
+ const paths=[...new Set(publicPaths)].sort();
+ fs.writeFileSync(path.join(dir,'sitemap.xml'),'<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+paths.map(p=>'\n  <url><loc>'+PUBLIC+p+'</loc></url>').join('')+'\n</urlset>\n');
+ fs.writeFileSync(path.join(dir,'robots.txt'),'# Production candidate only. Do NOT deploy to the private preview.\nUser-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /checkout\nDisallow: /bag\nSitemap: '+PUBLIC+'/sitemap.xml\n');
+ const redirects=Object.fromEntries(products.map(p=>['/pages/'+p.id,'/products/'+p.id+'.html']));
+ Object.assign(redirects,{'/pages/ad-tester-packs':'/collections/discovery.html','/pages/best-perfumes-under-3500-pakistan':'/journal/perfume-prices.html','/pages/perfume-price-in-pakistan':'/journal/perfume-prices.html','/pages/mens-perfumes-pakistan':'/collections/men.html','/pages/womens-perfumes-pakistan':'/collections/women.html','/pages/long-lasting-perfumes-pakistan':'/journal/how-to-make-perfume-last-longer.html','/pages/fragrance-guide':'/fragrance-guide.html','/pages/blog':'/journal.html','/pages/about':'/about.html','/pages/delivery-info':'/delivery-info.html','/pages/contact':'/contact.html','/pages/return-policy':'/return-policy.html','/pages/privacy-policy':'/privacy-policy.html','/pages/terms':'/terms.html','/pages/journal/how-to-choose-a-signature-scent':'/journal/how-to-choose-a-signature-scent.html','/pages/journal/perfume-notes-explained':'/journal/perfume-notes-explained.html','/pages/journal/how-to-make-perfume-last-longer':'/journal/how-to-make-perfume-last-longer.html'});
+ for(const [old,target] of Object.entries(redirects))redirects[old+'.html']=target;
+ fs.writeFileSync(path.join(dir,'redirects.json'),JSON.stringify({status:301,redirects,legacyProductQuery:'Map /product.html?id=<catalog-id> to /products/<catalog-id>.html only for known IDs.',unmapped:['/pages/track-order','/pages/account','/pages/wishlist','/admin.html','/checkout.html'],note:'Retain existing functional routes and backend when integrating; do not redirect tracking/account to unrelated content. Confirm hosting supports permanent redirects. No redirects are active on the live domain.'},null,2)+'\n');
+ const llms=['# Parfum Surgeon','> Fragrance house in Lahore, Pakistan. Signature fragrances in 50ml bottles and discovery sets of 5ml atomisers. This is a production candidate based on the approved catalogue; verify current prices and availability before launch.','','## Useful pages',...paths.filter(p=>!p.startsWith('/products/')).map(p=>'- ['+(p==='/'?'Home':p.replaceAll('/',' ').replaceAll('-',' ').replace('.html','').trim())+']('+PUBLIC+p+')'),'','## Fragrances',...products.map(p=>'- ['+p.name+']('+PUBLIC+'/products/'+p.id+'.html): '+p.size+'; '+p.family+'; PKR '+p.displayPrice+(p.notes?'; top: '+p.notes[0]+'; heart: '+p.notes[1]+'; base: '+p.notes[2]:'')+'.'),'','## Customer care','- Delivery: nationwide Pakistan, PKR 250.','- Unopened bottles: 30-day returns/exchanges subject to the return policy.','- Contact: parfumsurgeon@gmail.com.','','This optional file is supplementary documentation, not a replacement for crawlable HTML or a guarantee of AI search placement.'];
+ fs.writeFileSync(path.join(dir,'llms.txt'),llms.join('\n')+'\n');
+ fs.writeFileSync(path.join(dir,'LAUNCH.md'), '# SEO release checklist (not active)\n\n- Review the private preview and verify approved product images, prices, discounts, stock and policy details.\n- Preserve the current live checkout, order tracking, backend, admin, analytics and customer account functionality. Never replace these with the preview demo.\n- When the owner approves launch, switch indexable canonical, social and structured-data origins to https://parfumsurgeon.store and remove noindex ONLY from public content. Keep checkout, bag, admin and account out of the index.\n- Implement and test 301 redirects from redirects.json; preserve functioning legacy routes. Confirm all migrated paths return 200 or one-hop 301.\n- Serve the production robots.txt and sitemap.xml, verify sitemap URLs and structured data. Submit sitemap in Google Search Console after launch, not before. Request indexing for key product pages and check errors.\n- Review search performance, canonical selection, mobile usability, CWV and merchant listings over time. No guaranteed ranking or AI search citation.\n');
+}
+module.exports={seo,release};
