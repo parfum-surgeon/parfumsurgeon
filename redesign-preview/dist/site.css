@@ -479,3 +479,27 @@ h1,h2,h3{font-weight:500}
 @media(min-width:900px) and (max-width:1499px){.product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(hover:hover) and (pointer:fine){.product-card .card-img:hover .lifestyle{display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;padding:0!important;object-fit:cover!important;opacity:1!important}}
 .checkout-form [hidden]{display:none!important}
+
+/* Interior pages: editorial proportions, compact copy and complete bottle framing. */
+.breadcrumb{padding-block:15px;margin-bottom:8px;font-size:.82rem}
+.pdp{max-width:1190px;margin-inline:auto;grid-template-columns:minmax(0,1fr) minmax(0,.87fr);gap:clamp(24px,4vw,62px)}
+.gallery{grid-template-columns:64px minmax(0,1fr);gap:10px}.gallery-thumb{aspect-ratio:1/1}
+.pdp .stage{aspect-ratio:1/1;background:#f3efe9;max-height:640px}
+.pdp .stage .gallery-item:first-child>img{object-fit:contain}
+.product-copy h1,.set-detail-copy h1{font-size:clamp(28px,3vw,44px);letter-spacing:.025em;line-height:1.16;margin:8px 0 9px}
+.product-copy .eyebrow{font-size:.78rem}.product-sub{font-size:.96rem}
+.pdp-price{font-size:1.3rem;margin:14px 0;gap:8px}
+.product-copy .description{font-size:.96rem;line-height:1.65;margin-bottom:15px}
+.size-line{margin:12px 0}.buy-row{gap:10px}.pdp-info{margin:10px 0 18px}
+.accordions details{padding-block:10px}.accordions summary{font-size:.89rem}.note-stack{gap:6px}
+.pdp-editorial{max-width:1190px;margin:36px auto 0;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.pdp-editorial>div{padding:clamp(20px,3.5vw,45px)}.pdp-editorial img{max-height:390px;aspect-ratio:5/4}
+.set-detail{max-width:1190px;margin:auto;gap:clamp(24px,4vw,60px)}.set-detail-photo img{max-height:520px;aspect-ratio:1/1;object-fit:contain}
+.set-detail-copy h2{font-size:1.3rem;margin-top:18px}.gift-intro>img{max-height:420px}
+.gift-intro>div{padding:clamp(20px,4vw,55px)}.gift-intro h1,.flagship-copy h2{font-size:clamp(28px,3.4vw,47px)}
+.policy h1,.section>h1{font-size:clamp(28px,3.4vw,42px)}.policy h2{font-size:1.3rem;margin-top:20px}
+.section{padding-block:clamp(26px,4vw,54px)}.section-head{margin-bottom:20px}
+.journal-card h2{font-size:clamp(20px,2vw,28px);line-height:1.25}.collection-caption{padding:12px}
+.footer{padding-block:34px}.footer-grid{gap:24px}.order-summary{padding:18px}
+@media(max-width:800px){.pdp,.set-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.gallery{display:flex;flex-direction:column-reverse;gap:7px}.pdp .stage{aspect-ratio:1/1;max-height:min(80vw,420px)}.gallery-thumbs{display:flex;flex-direction:row;justify-content:flex-start;overflow-x:auto;overscroll-behavior-inline:contain;gap:7px;padding-bottom:4px}.gallery-thumb{flex:0 0 54px;max-width:54px;min-height:44px}.product-copy h1,.set-detail-copy h1{font-size:clamp(25px,6.5vw,34px)}.pdp-price{font-size:1.18rem;margin:9px 0 12px}.product-copy .description{font-size:.94rem}.pdp-editorial{grid-template-columns:1fr;margin-top:24px}.pdp-editorial img{max-height:280px}.gift-intro>img{max-height:280px}.gift-intro>div{padding:24px 20px}.section{padding-block:27px}.breadcrumb{padding-block:11px;margin-bottom:6px}.set-detail-photo img{max-height:320px}.checkout-form .field-pair{grid-template-columns:1fr 1fr;gap:8px}.checkout-form input{min-width:0;padding:10px}.track-card{padding:14px}}
+@media(max-width:380px){.checkout-form .field-pair{grid-template-columns:1fr}.gallery-thumb{flex-basis:48px}.product-card h3{font-size:.85rem}.card-meta{font-size:.7rem}}

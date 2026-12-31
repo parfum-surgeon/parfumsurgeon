@@ -1,5 +1,6 @@
 (async function(){
 "use strict";const S=window.PSPreview,products=window.PS_ADMIN_CATALOG,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)],esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));let saved={},active='elan',draft=[],hero={},dirty=false,overrides={},website={},deals={};
+$('#check-backend')?.addEventListener('click',async()=>{const out=$('#backend-health');out.textContent='Checking production connection…';try{const v=await PSBackend.readPublic();out.textContent='Connected · '+v.products.length+' active items · storefront settings received. Read-only; no changes made.'}catch{out.textContent='Production read-only check unavailable from this browser. No changes made.'}});
 const status=t=>$('#admin-status').textContent=t;
 try{saved=await S.get('media')||{};hero=await S.get('hero')||{};overrides=await S.get('product-settings')||{};website=await S.get('website-settings')||{};deals=await S.get('deal-settings')||{}}catch{status('Local storage is unavailable.')}
 const original=()=>structuredClone(S.defaultGallery(active));
