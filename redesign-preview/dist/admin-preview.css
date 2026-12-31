@@ -64,3 +64,14 @@
 .sales-chart{height:140px}
 .admin-panel p,.admin-detail-meta{font-size:.9rem}
 @media(max-width:770px){.admin-panel{padding:13px}.metric{padding:12px}.metric strong{font-size:24px}.admin-nav button,.admin-nav a{font-size:11px;padding:11px 9px}.order-record{padding:11px}}
+
+/* One storefront destination; compact shared typography and editing controls. */
+.admin-identity{cursor:default}.admin-header{min-height:98px;padding-block:14px}.admin-title h1,.admin-panel h2,.admin-workspace h2{font-weight:500;letter-spacing:.03em}
+.settings-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0 24px;align-items:end}
+.settings-form label{display:grid;gap:5px;min-width:0;font-size:.85rem;font-weight:500}
+.settings-form input,.settings-form textarea{width:100%;min-width:0;padding:9px 10px;border:1px solid #cfcac1;background:white;font:inherit}
+.settings-form textarea{resize:vertical}.settings-form .btn{align-self:end;min-height:42px;font-weight:500}
+#deal-editors details{border-bottom:1px solid #ddd;padding:12px 0}#deal-editors summary{cursor:pointer}
+#sale-list .sale-row{display:grid;grid-template-columns:70px minmax(100px,1fr) repeat(2,minmax(100px,1fr)) auto;gap:10px;align-items:center}
+#sale-list .sale-row img{width:70px;height:80px;object-fit:contain}
+@media(max-width:700px){.settings-form,#sale-list .sale-row{grid-template-columns:1fr 1fr}.settings-form .btn{grid-column:1/-1}.admin-header{min-height:80px}.admin-store-link{font-size:.71rem;padding:8px}}
