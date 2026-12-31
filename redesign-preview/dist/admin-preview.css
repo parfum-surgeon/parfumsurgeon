@@ -75,3 +75,11 @@
 #sale-list .sale-row{display:grid;grid-template-columns:70px minmax(100px,1fr) repeat(2,minmax(100px,1fr)) auto;gap:10px;align-items:center}
 #sale-list .sale-row img{width:70px;height:80px;object-fit:contain}
 @media(max-width:700px){.settings-form,#sale-list .sale-row{grid-template-columns:1fr 1fr}.settings-form .btn{grid-column:1/-1}.admin-header{min-height:80px}.admin-store-link{font-size:.71rem;padding:8px}}
+.cloud-preview{border:1px solid #dedbd4;padding:16px;margin:14px 0;max-width:600px;background:#fff}
+.cloud-preview h3{font-size:1rem;margin:0 0 8px}
+.cloud-preview form{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:end}
+.cloud-preview form button{grid-column:1/-1;justify-self:start}
+.cloud-preview input{display:block;width:100%;max-width:100%;margin-top:4px;padding:8px;border:1px solid #ccc}
+.cloud-actions:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
+.cloud-preview [hidden]{display:none!important}
+@media(max-width:640px){.cloud-preview form{grid-template-columns:1fr}}

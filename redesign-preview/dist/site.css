@@ -546,3 +546,81 @@ h1,h2,h3{font-weight:500}
 }
 .wide-campaign-media [hidden]{display:none!important}
 @media(max-width:800px){.wide-campaign-media .campaign-film{object-fit:contain;object-position:center;background:#211b14}}
+
+/* Catalog card photography: preserve the complete original image, independent of notes. */
+.product-card .card-img .lifestyle {
+  object-fit:contain!important;
+  object-position:50% 50%!important;
+  padding:clamp(6px,1vw,14px)!important;
+  transform:none!important;
+  mask-image:none!important;
+}
+.product-card .card-info .notes-panel,
+.product-card:is(:hover,:focus-within,.notes-open) .card-info .notes-panel {
+  position:static!important;inset:auto!important;max-height:none;overflow:visible;
+  visibility:visible!important;opacity:1!important;transform:none!important;
+  background:#f6f3ee;box-shadow:none;border:1px solid #e7e1d8;
+  padding:12px;margin:0 0 14px;pointer-events:auto;
+}
+.product-card .card-info .notes-panel[hidden] {display:none!important}
+.product-card .card-img .primary {opacity:1!important}
+.product-card .card-img .lifestyle {opacity:0!important}
+@media(hover:hover) and (pointer:fine) {
+  .product-card .card-img:is(:hover,:focus-visible) .lifestyle {opacity:1!important}
+  .product-card .card-img:is(:hover,:focus-visible) .primary {opacity:0!important}
+  .product-card:not(:has(.card-img:is(:hover,:focus-visible))) .card-img .lifestyle {opacity:0!important}
+  .product-card:not(:has(.card-img:is(:hover,:focus-visible))) .card-img .primary {opacity:1!important}
+}
+@media(max-width:700px){.product-card .card-info .notes-panel{padding:8px;margin-bottom:10px}.product-card .card-img .lifestyle{padding:5px!important}}
+@media(hover:hover) and (pointer:fine){
+ .product-card .card-img:is(:hover,:focus-visible) img.lifestyle {
+   object-fit:contain!important;object-position:center!important;
+   padding:clamp(6px,1vw,14px)!important;
+ }
+}
+
+/* One portrait photo format, no decorative inset and no hover text. */
+.product-card .card-img{
+  aspect-ratio:3/4!important;display:block;position:relative;background:#f3efe9!important;
+  overflow:hidden;isolation:isolate;max-height:none!important;margin:0;
+}
+.product-card .card-img img.primary,.product-card .card-img img.lifestyle{
+  position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  max-width:none!important;max-height:none!important;object-fit:contain!important;object-position:center!important;
+  padding:0!important;margin:0!important;transform:none!important;mask-image:none!important;
+  transition:opacity .24s ease!important;display:block!important;
+}
+.product-card .card-img img.primary{opacity:1!important}
+.product-card .card-img img.lifestyle{opacity:0!important}
+@media(hover:hover) and (pointer:fine){
+ .product-card .card-img:is(:hover,:focus-visible) img.primary{opacity:0!important}
+ .product-card .card-img:is(:hover,:focus-visible) img.lifestyle{opacity:1!important;padding:0!important;object-fit:contain!important}
+}
+.product-card .notes-panel,.product-card .notes-toggle{display:none!important}
+.card-info{padding-top:14px}
+.catalog-section .product-grid{max-width:1120px;margin-inline:auto}
+.pdp .stage{aspect-ratio:3/4!important;width:min(100%,342px)!important;max-width:100%;max-height:none!important;height:auto!important;background:#f3efe9;padding:0!important;justify-self:center}
+.pdp .stage .gallery-item>img,.pdp .stage .gallery-item>video,.pdp .stage .gallery-item>picture img{width:100%!important;height:100%!important;object-fit:contain!important;object-position:center!important;padding:0!important;margin:0!important}
+.pdp .gallery-thumbs .gallery-thumb img{object-fit:contain!important;padding:0!important}
+.pdp .stage-tag,.pdp .gallery-controls{font-size:.65rem;bottom:5px}
+.pdp-editorial img,.set-detail-photo img,.gift-image img{object-fit:contain!important}
+@media(max-width:800px){.pdp .stage{width:min(100%,320px)!important;max-height:none!important;aspect-ratio:3/4!important}.pdp .gallery-thumbs{justify-content:center}.card-info{padding-top:10px}}
+@media(prefers-reduced-motion:reduce){.product-card .card-img img{transition:none!important}}
+@media(max-width:800px){.wide-campaign-media img{object-position:100% center!important}}
+
+/* Native-ratio product galleries: never crop an image or letterbox a fixed-height stage. */
+.pdp .stage{display:block!important;aspect-ratio:auto!important;height:auto!important;min-height:0!important;max-height:none!important;background:transparent!important;overflow:visible!important;align-self:start}
+.pdp .stage .gallery-item:not([hidden]){display:block!important;position:relative!important;inset:auto!important;width:100%!important;height:auto!important;overflow:visible!important}
+.pdp .stage .gallery-item>img,.pdp .stage .gallery-item>video,.pdp .stage .gallery-item>picture img{display:block!important;width:100%!important;height:auto!important;max-height:none!important;aspect-ratio:auto!important;object-fit:contain!important;padding:0!important;margin:0!important}
+.pdp .stage .gallery-item>picture{display:block;width:100%;height:auto}
+.pdp .stage-tag{position:static!important;display:block!important;padding:9px 0 2px!important;background:transparent!important;letter-spacing:.1em;color:var(--muted)}
+.pdp .gallery-controls{position:static!important;justify-content:flex-end;background:transparent!important;padding:0;border-bottom:1px solid var(--line);min-height:40px}
+.pdp .gallery-controls button{width:44px;height:44px}
+.pdp .gallery-item[hidden]{display:none!important}
+.pdp-editorial{align-items:center;gap:clamp(16px,3vw,40px);background:transparent!important;padding:clamp(16px,3vw,32px)}
+.pdp-editorial img{display:block;width:100%!important;height:auto!important;aspect-ratio:auto!important;max-height:none!important;object-fit:contain!important;background:transparent!important}
+.pdp-editorial>div{padding:clamp(12px,2vw,28px)}
+.pdp-editorial h2{font-size:clamp(1.7rem,3vw,2.6rem);line-height:1.14}
+.set-detail-photo{height:auto!important;aspect-ratio:auto!important;background:transparent!important}
+.set-detail-photo img{height:auto!important;max-height:none!important;width:100%!important}
+@media(max-width:800px){.pdp .stage{aspect-ratio:auto!important}.pdp-editorial{padding:0;gap:4px}.pdp-editorial img{max-width:320px!important;margin-inline:auto}.pdp-editorial>div{padding:20px 12px}}

@@ -1,11 +1,11 @@
 {
   "hero": {
-    "poster": "/assets/new-year-hero.webp",
-    "mobilePoster": "/assets/gifting-hero-mobile.webp",
+    "poster": "/assets/signature-window-campaign.webp",
+    "mobilePoster": "/assets/signature-window-campaign.webp",
     "video": "/assets/films/brand-hero.mp4",
     "mobileVideo": "/assets/films/brand-hero-mobile.mp4",
-    "alt": "Parfum Surgeon existing image-based brand film",
-    "poster4k": "/assets/new-year-hero-4k.webp",
+    "alt": "ELAN and The Antidote in warm natural window light, with original Parfum Surgeon box",
+    "poster4k": "/assets/signature-window-campaign.webp",
     "kind": "photo-motion"
   },
   "products": {
