@@ -503,3 +503,46 @@ h1,h2,h3{font-weight:500}
 .footer{padding-block:34px}.footer-grid{gap:24px}.order-summary{padding:18px}
 @media(max-width:800px){.pdp,.set-detail{display:grid;grid-template-columns:minmax(0,1fr);gap:18px}.gallery{display:flex;flex-direction:column-reverse;gap:7px}.pdp .stage{aspect-ratio:1/1;max-height:min(80vw,420px)}.gallery-thumbs{display:flex;flex-direction:row;justify-content:flex-start;overflow-x:auto;overscroll-behavior-inline:contain;gap:7px;padding-bottom:4px}.gallery-thumb{flex:0 0 54px;max-width:54px;min-height:44px}.product-copy h1,.set-detail-copy h1{font-size:clamp(25px,6.5vw,34px)}.pdp-price{font-size:1.18rem;margin:9px 0 12px}.product-copy .description{font-size:.94rem}.pdp-editorial{grid-template-columns:1fr;margin-top:24px}.pdp-editorial img{max-height:280px}.gift-intro>img{max-height:280px}.gift-intro>div{padding:24px 20px}.section{padding-block:27px}.breadcrumb{padding-block:11px;margin-bottom:6px}.set-detail-photo img{max-height:320px}.checkout-form .field-pair{grid-template-columns:1fr 1fr;gap:8px}.checkout-form input{min-width:0;padding:10px}.track-card{padding:14px}}
 @media(max-width:380px){.checkout-form .field-pair{grid-template-columns:1fr}.gallery-thumb{flex-basis:48px}.product-card h3{font-size:.85rem}.card-meta{font-size:.7rem}}
+
+/* Final gallery sizing and reliable image swap — retain aspect and bottle silhouette. */
+.product-card .card-img { isolation:isolate; }
+.product-card .card-img .primary { z-index:1; transition:opacity .24s ease!important; }
+.product-card .card-img .lifestyle,
+.product-card:is(:hover,:focus-within,.notes-open) .card-img:has(.notes-panel) .lifestyle {
+  display:block!important;position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+  object-fit:cover!important;object-position:center!important;padding:0!important;z-index:2;opacity:0!important;
+  transition:opacity .24s ease!important;pointer-events:none!important;
+}
+.product-card .notes-panel {z-index:3;}
+@media(hover:hover) and (pointer:fine){
+  .product-card:hover .card-img .lifestyle,
+  .product-card:focus-within .card-img .lifestyle {opacity:1!important;}
+  .product-card:hover .card-img .primary,
+  .product-card:focus-within .card-img .primary {opacity:0!important;}
+  .product-card:hover .card-img .notes-panel {visibility:visible!important;opacity:1!important;transform:none!important;}
+}
+@media(prefers-reduced-motion:reduce){.product-card .card-img .primary,.product-card .card-img .lifestyle{transition:none!important}}
+.pdp {max-width:1040px;grid-template-columns:minmax(0,48fr) minmax(0,52fr);gap:clamp(24px,4vw,48px);align-items:start}
+.pdp .gallery{grid-template-columns:54px minmax(0,1fr);gap:9px}
+.pdp .stage{aspect-ratio:1/1;max-height:430px;min-height:0; padding:0; width:100%;background:#f3efe9}
+.pdp .stage .gallery-item>img,.pdp .stage .gallery-item>video{width:100%;height:100%;object-fit:contain!important;object-position:center;padding:12px 12px 30px}
+.pdp .stage-tag,.pdp .gallery-controls{z-index:4;font-size:.68rem}
+.pdp-editorial{max-width:1040px}.pdp-editorial img{max-height:340px}
+@media(max-width:800px){
+ .pdp{grid-template-columns:minmax(0,1fr);gap:14px;max-width:600px}
+ .pdp .gallery{display:flex;flex-direction:column-reverse;gap:6px;align-items:stretch}
+ .pdp .stage{max-height:min(71vw,345px);aspect-ratio:6/5;align-self:center;max-width:100%}
+ .pdp .gallery-thumb{flex-basis:48px;max-width:48px}
+ .pdp .stage .gallery-item>img,.pdp .stage .gallery-item>video{padding:8px 8px 26px}
+}
+.hero-film-disclosure{position:absolute;right:12px;top:12px;background:#181818d9;color:#fff;padding:5px 9px;font:12px var(--sans);z-index:3}
+.pdp .gallery-thumb .video-thumb-label{font-size:10px;padding:2px 1px}
+.pdp .stage video{padding-bottom:36px}
+@media(hover:hover) and (pointer:fine){
+ .product-card:hover .card-img:has(.notes-panel) .lifestyle,
+ .product-card:focus-within .card-img:has(.notes-panel) .lifestyle {opacity:1!important}
+ .product-card:hover .card-img:has(.notes-panel) .primary,
+ .product-card:focus-within .card-img:has(.notes-panel) .primary {opacity:0!important}
+}
+.wide-campaign-media [hidden]{display:none!important}
+@media(max-width:800px){.wide-campaign-media .campaign-film{object-fit:contain;object-position:center;background:#211b14}}

@@ -2,61 +2,72 @@
   "hero": {
     "poster": "/assets/new-year-hero.webp",
     "mobilePoster": "/assets/gifting-hero-mobile.webp",
-    "video": null,
-    "mobileVideo": null,
-    "alt": "ELAN with The Antidote and The Serum gift packaging in a sunlit room.",
-    "poster4k": "/assets/new-year-hero-4k.webp"
+    "video": "/assets/films/brand-hero.mp4",
+    "mobileVideo": "/assets/films/brand-hero-mobile.mp4",
+    "alt": "Parfum Surgeon existing image-based brand film",
+    "poster4k": "/assets/new-year-hero-4k.webp",
+    "kind": "photo-motion"
   },
   "products": {
     "the-antidote": {
-      "video": null,
+      "video": "/assets/films/the-antidote-film.mp4",
       "poster": "/assets/the-antidote-lifestyle.webp",
-      "alt": "THE ANTIDOTE fragrance film"
+      "alt": "The Antidote existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "the-prescription": {
-      "video": null,
+      "video": "/assets/films/the-prescription-film.mp4",
       "poster": "/assets/the-prescription-lifestyle.webp",
-      "alt": "THE PRESCRIPTION fragrance film"
+      "alt": "The Prescription existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "the-compound": {
-      "video": null,
+      "video": "/assets/films/the-compound-film.mp4",
       "poster": "/assets/the-compound-lifestyle.webp",
-      "alt": "THE COMPOUND fragrance film"
+      "alt": "The Compound existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "the-dosage": {
-      "video": null,
+      "video": "/assets/films/the-dosage-film.mp4",
       "poster": "/assets/the-dosage-lifestyle.webp",
-      "alt": "THE DOSAGE fragrance film"
+      "alt": "The Dosage existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "the-catalyst": {
-      "video": null,
+      "video": "/assets/films/the-catalyst-film.mp4",
       "poster": "/assets/the-catalyst-lifestyle.webp",
-      "alt": "THE CATALYST fragrance film"
+      "alt": "The Catalyst existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "the-elixir": {
-      "video": null,
+      "video": "/assets/films/the-elixir-film.mp4",
       "poster": "/assets/the-elixir-lifestyle.webp",
-      "alt": "THE ELIXIR fragrance film"
+      "alt": "The Elixir existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "the-remedy": {
-      "video": null,
+      "video": "/assets/films/the-remedy-film.mp4",
       "poster": "/assets/the-remedy-lifestyle.webp",
-      "alt": "THE REMEDY fragrance film"
+      "alt": "The Remedy existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "the-formula": {
-      "video": null,
+      "video": "/assets/films/the-formula-film.mp4",
       "poster": "/assets/the-formula-lifestyle.webp",
-      "alt": "THE FORMULA fragrance film"
+      "alt": "The Formula existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "the-panacea": {
-      "video": null,
+      "video": "/assets/films/the-panacea-film.mp4",
       "poster": "/assets/the-panacea-lifestyle.webp",
-      "alt": "THE PANACEA fragrance film"
+      "alt": "The Panacea existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "the-serum": {
-      "video": null,
+      "video": "/assets/films/the-serum-film.mp4",
       "poster": "/assets/the-serum-lifestyle.webp",
-      "alt": "THE SERUM fragrance film"
+      "alt": "The Serum existing image-based campaign film",
+      "kind": "photo-motion"
     },
     "markhor": {
       "video": null,
@@ -64,64 +75,76 @@
       "alt": "MARKHOR fragrance film"
     },
     "shaheen": {
-      "video": null,
+      "video": "/assets/films/launch/shaheen.mp4",
       "poster": "/assets/shaheen-lifestyle.webp",
-      "alt": "SHAHEEN fragrance film"
+      "alt": "Shaheen existing image-based product film",
+      "kind": "photo-motion"
     },
     "buraq": {
-      "video": null,
+      "video": "/assets/films/launch/buraq.mp4",
       "poster": "/assets/buraq-lifestyle.webp",
-      "alt": "BURAQ fragrance film"
+      "alt": "Buraq existing image-based product film",
+      "kind": "photo-motion"
     },
     "vanilla-28": {
-      "video": null,
+      "video": "/assets/films/launch/vanilla-28.mp4",
       "poster": "/assets/vanilla-28-lifestyle.webp",
-      "alt": "VANILLA 28 fragrance film"
+      "alt": "Vanilla 28 existing image-based product film",
+      "kind": "photo-motion"
     },
     "leader": {
-      "video": null,
+      "video": "/assets/films/launch/leader.mp4",
       "poster": "/assets/leader-lifestyle.webp",
-      "alt": "LEADER fragrance film"
+      "alt": "Leader existing image-based product film",
+      "kind": "photo-motion"
     },
     "midnight-after-hours": {
-      "video": null,
+      "video": "/assets/films/launch/midnight-after-hours.mp4",
       "poster": "/assets/midnight-after-hours-lifestyle.webp",
-      "alt": "MID NIGHT AFTER HOURS fragrance film"
+      "alt": "Midnight After Hours existing image-based product film",
+      "kind": "photo-motion"
     },
     "office-for-men": {
-      "video": null,
+      "video": "/assets/films/launch/office-for-men.mp4",
       "poster": "/assets/office-for-men-lifestyle.webp",
-      "alt": "OFFICE FOR MEN fragrance film"
+      "alt": "Office For Men existing image-based product film",
+      "kind": "photo-motion"
     },
     "hawas": {
-      "video": null,
+      "video": "/assets/films/launch/hawas.mp4",
       "poster": "/assets/hawas-lifestyle.webp",
-      "alt": "HAWAS fragrance film"
+      "alt": "Hawas existing image-based product film",
+      "kind": "photo-motion"
     },
     "elan": {
-      "video": null,
+      "video": "/assets/films/launch/elan.mp4",
       "poster": "/assets/elan-lifestyle.webp",
-      "alt": "ELAN fragrance film"
+      "alt": "Elan existing image-based product film",
+      "kind": "photo-motion"
     },
     "9pm": {
-      "video": null,
+      "video": "/assets/films/launch/9pm.mp4",
       "poster": "/assets/9pm-lifestyle.webp",
-      "alt": "9PM fragrance film"
+      "alt": "9Pm existing image-based product film",
+      "kind": "photo-motion"
     },
     "sigar": {
-      "video": null,
+      "video": "/assets/films/launch/sigar.mp4",
       "poster": "/assets/sigar-lifestyle.webp",
-      "alt": "SIGAR fragrance film"
+      "alt": "Sigar existing image-based product film",
+      "kind": "photo-motion"
     },
     "wanted": {
-      "video": null,
+      "video": "/assets/films/launch/wanted.mp4",
       "poster": "/assets/wanted-lifestyle.webp",
-      "alt": "WANTED fragrance film"
+      "alt": "Wanted existing image-based product film",
+      "kind": "photo-motion"
     },
     "pink-flora": {
-      "video": null,
+      "video": "/assets/films/launch/pink-flora.mp4",
       "poster": "/assets/pink-flora-lifestyle.webp",
-      "alt": "PINK FLORA fragrance film"
+      "alt": "Pink Flora existing image-based product film",
+      "kind": "photo-motion"
     },
     "florisse": {
       "video": null,
@@ -129,14 +152,16 @@
       "alt": "FLORISSE fragrance film"
     },
     "miss-desire": {
-      "video": null,
+      "video": "/assets/films/launch/miss-desire.mp4",
       "poster": "/assets/miss-desire-lifestyle.webp",
-      "alt": "MISS DESIRE fragrance film"
+      "alt": "Miss Desire existing image-based product film",
+      "kind": "photo-motion"
     },
     "beckham-07": {
-      "video": null,
+      "video": "/assets/films/launch/beckham-07.mp4",
       "poster": "/assets/beckham-07-lifestyle.webp",
-      "alt": "BECKHAM 07 fragrance film"
+      "alt": "Beckham 07 existing image-based product film",
+      "kind": "photo-motion"
     }
   }
 }

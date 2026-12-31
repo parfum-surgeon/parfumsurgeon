@@ -1,6 +1,6 @@
 # Natural-motion campaign films
 
-No genuine moving footage is included in this preview. The old photo-pan videos are intentionally not presented as new footage.
+No genuine moving footage is included in this preview. 24 archived image-based product films and two hero formats are included with explicit labels. Markhor’s old horn-cap clip is preserved in the original archive but is not mapped to the current silver-eagle product; Florisse awaits a matching film. None is presented as newly captured footage.
 
 ## Production direction
 Use approved bottle reference views and maintain exact caps, glass, fill, printed labels, and physical dimensions (handheld 50ml). Do not use generated music or pretend footage is camera-captured.
