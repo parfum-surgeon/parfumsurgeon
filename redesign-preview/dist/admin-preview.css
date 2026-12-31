@@ -47,3 +47,20 @@
 .admin-title p,.admin-panel p,.admin-detail-meta{font-size:.95rem;line-height:1.6}
 .admin-nav button,.admin-nav a{font-weight:600}
 @media(max-width:770px){.admin-title p,.admin-panel p{font-size:.91rem}.metric span{font-size:.72rem}.admin-nav button,.admin-nav a{font-size:.75rem}}
+
+/* Compact management screens, readable at desktop and mobile sizes. */
+.control-center{font-size:14px;line-height:1.5}
+.admin-title h1{font-size:clamp(25px,3vw,38px)}
+.overview-heading h2{font-size:clamp(24px,3vw,36px);margin:3px 0}
+.metric strong{font-size:clamp(22px,2.3vw,31px);margin-top:6px}
+.metric span{font-size:11px}
+.metric{padding:14px}
+.admin-panel{padding:18px}
+.admin-panel h2{font-size:20px}.admin-panel h3{font-size:16px}
+.admin-nav button,.admin-nav a{font-size:12px;padding:12px 13px}
+.order-record{padding:14px;margin:10px 0}
+.order-filters,.order-edit{gap:9px;margin:12px 0}
+.order-filters input,.order-filters select,.order-edit input,.order-edit select{padding:9px;font-size:14px}
+.sales-chart{height:140px}
+.admin-panel p,.admin-detail-meta{font-size:.9rem}
+@media(max-width:770px){.admin-panel{padding:13px}.metric{padding:12px}.metric strong{font-size:24px}.admin-nav button,.admin-nav a{font-size:11px;padding:11px 9px}.order-record{padding:11px}}

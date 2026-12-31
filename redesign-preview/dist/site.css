@@ -386,3 +386,36 @@ h1{letter-spacing:-.035em}h2{letter-spacing:-.025em}
 .stage-tag{padding:6px 8px}
 .gallery-thumb img{padding:0}
 @media(max-width:800px){.stage{aspect-ratio:3/4;padding:0}.gallery-thumb img{padding:0}}
+
+/* Refined Parfum Surgeon typography and functional catalog filters. */
+:root{--paper:#fff;--ink:#202124}
+body{font-size:15px;line-height:1.55}
+h1,h2,h3{font-weight:500}
+.header-inner .brand-text{font-size:clamp(1rem,1.72vw,1.55rem);letter-spacing:.14em}
+.prestige-header .header-inner{padding-top:14px;gap:9px 20px}
+.nav a{font-family:var(--sans);font-size:.83rem;letter-spacing:.105em;font-weight:500}
+.collection-title{padding:29px 20px 17px}
+.collection-title h1,.tracking-intro h1{font-size:clamp(28px,3.1vw,43px);margin:3px 0 8px}
+.collection-title p{font-size:.96rem;margin:0 auto;max-width:680px}
+.section-head h2{font-size:clamp(24px,2.8vw,37px);line-height:1.17}
+.catalog-section{padding-top:12px}
+.catalog-section .filterbar{display:block;background:white;border-bottom:1px solid #e2ded7;padding:0 0 15px}
+.catalog-section .filter-pills{display:flex;flex-wrap:wrap;gap:6px 20px;padding:0;margin:0 0 15px}
+.catalog-section .filter-pills a{padding:6px 0;border:0;border-radius:0;background:none;color:#41413d;font-size:.84rem}
+.catalog-section .filter-pills a.active{border-bottom:2px solid #9c834d;color:#24211d}
+.catalog-section .filter-fields{display:grid;grid-template-columns:minmax(150px,1.35fr) repeat(5,minmax(0,1fr));gap:10px;width:100%;align-items:end}
+.catalog-section .filter-fields label{min-width:0;display:grid;gap:4px;font-size:.72rem;letter-spacing:.09em;text-transform:uppercase;font-weight:600;color:#53504a}
+.catalog-section .filter-fields input,.catalog-section .filter-fields select{width:100%;min-width:0;max-width:100%;height:43px;padding:8px 10px;border:1px solid #bdb9b1;border-radius:0;background:#fff;color:#252422;letter-spacing:0;text-transform:none;font-size:.86rem;font-weight:400}
+.catalog-results{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:12px 0 17px}
+.catalog-results .filter-count{margin:0;font-size:.86rem}
+.clear-filters{background:none;border:0;border-bottom:1px solid #777;color:#444;padding:5px 0;font-size:.84rem}
+.product-card h3{font-family:var(--sans);font-size:1.04rem;letter-spacing:.065em;font-weight:500}
+.card-info .price{font-size:1rem;font-weight:600}
+.card-meta,.card-family{font-size:.82rem;line-height:1.45}
+.card-buy .btn{font-size:.75rem;letter-spacing:.06em}
+.tracking-page{max-width:780px;padding-top:35px;padding-bottom:45px}
+.tracking-intro{margin-bottom:20px}.track-card{padding:clamp(16px,2.5vw,26px)}
+.track-details h2,.bag-layout h2,.checkout-layout h2{font-size:1.4rem}
+.track-details p,.track-details li{font-size:.9rem}
+@media(max-width:1100px){.catalog-section .filter-fields{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:800px){.header-inner .brand-text{font-size:clamp(.77rem,3.1vw,1.12rem);letter-spacing:.09em}.catalog-section .filter-fields{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.catalog-section .filter-fields input,.catalog-section .filter-fields select{height:44px;font-size:.84rem}.catalog-section .filter-pills{gap:5px 15px}.product-card h3{font-size:.9rem;letter-spacing:.04em}.card-family,.card-meta{font-size:.77rem}.collection-title{padding:22px 18px 12px}.collection-title p{font-size:.87rem}}

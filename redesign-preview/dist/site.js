@@ -59,7 +59,17 @@ $$(".notes-toggle").forEach(b=>b.addEventListener("click",()=>{const card=b.clos
 $$("[data-quick-add]").forEach(b=>b.addEventListener("click",()=>add(b.dataset.quickAdd)));
 $$("[data-quick-buy]").forEach(b=>b.addEventListener("click",()=>{if(add(b.dataset.quickBuy))location.href="/checkout.html"}));
 $$("[data-set-add]").forEach(b=>b.addEventListener("click",()=>{const ids=b.dataset.setAdd.split(',');if(ids.length&&ids.every(id=>data[id]&&!data[id].picks)){ids.forEach(id=>add(id));toast(ids.length+" fragrances added to your bag.")}}));
-const grid=$(".product-grid"),search=$("#search"),sort=$("#sort");if(grid&&search&&sort){const original=$$(".product-card",grid);function filter(){const q=search.value.trim().toLowerCase();let items=original.slice();if(sort.value==="price-low")items.sort((a,b)=>Number(a.dataset.price)-Number(b.dataset.price));if(sort.value==="price-high")items.sort((a,b)=>Number(b.dataset.price)-Number(a.dataset.price));if(sort.value==="name")items.sort((a,b)=>a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent));let count=0;items.forEach(c=>{const matches=!q||q.split(/\s+/).every(w=>c.dataset.search.includes(w));c.hidden=!matches;count+=Number(matches);grid.append(c)});$(".filter-count").textContent=count+" product"+(count===1?"":"s");$(".empty-search").hidden=count!==0}search.addEventListener("input",filter);sort.addEventListener("change",filter)}
+const grid=$(".product-grid"),search=$("#search"),sort=$("#sort");if(grid&&search&&sort){
+ const original=$$(".product-card",grid),controls=["#category-filter","#family-filter","#gender-filter","#price-filter"].map(s=>$(s));
+ const value=i=>controls[i]?.value||"";
+ function filter(){const q=search.value.trim().toLowerCase(),range=value(3).split("-").map(Number);let items=original.slice();
+ if(sort.value==="price-low")items.sort((a,b)=>Number(a.dataset.price)-Number(b.dataset.price));
+ if(sort.value==="price-high")items.sort((a,b)=>Number(b.dataset.price)-Number(a.dataset.price));
+ if(sort.value==="name")items.sort((a,b)=>a.querySelector("h3").textContent.localeCompare(b.querySelector("h3").textContent));
+ let count=0;items.forEach(c=>{const p=Number(c.dataset.price),matches=(!q||q.split(/\s+/).every(w=>c.dataset.search.includes(w)))&&(!value(0)||c.dataset.category===value(0))&&(!value(1)||c.dataset.family===value(1))&&(!value(2)||c.dataset.gender===value(2))&&(!value(3)||(p>=range[0]&&p<range[1]));c.hidden=!matches;count+=Number(matches);grid.append(c)});
+ $(".filter-count").textContent=count+" product"+(count===1?"":"s");$(".empty-search").hidden=count!==0}
+ search.addEventListener("input",filter);[sort,...controls].filter(Boolean).forEach(x=>x.addEventListener("change",filter));$(".clear-filters")?.addEventListener("click",()=>{search.value="";sort.value="featured";controls.filter(Boolean).forEach(x=>x.value="");filter()});
+}
 const pdp=$("[data-product-id]");if(pdp){
  const id=pdp.dataset.productId;let qty=1;const output=$("[data-quantity]",pdp);
  $$("[data-qty]",pdp).forEach(b=>b.addEventListener("click",()=>{qty=Math.max(1,Math.min(99,qty+Number(b.dataset.qty)));output.textContent=qty}));
