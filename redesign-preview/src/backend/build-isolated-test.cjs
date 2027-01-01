@@ -4,7 +4,7 @@ const fs=require('node:fs');
 const path=require('node:path');
 const read=f=>fs.readFileSync(path.join(__dirname,f),'utf8');
 let migration=read('checkout-migration.sql').replace(/^BEGIN;$/m,'').replace(/^COMMIT;$/m,'').replaceAll('public.','pg_temp.').replaceAll('ps_checkout_private.','pg_temp.');
-migration=migration.split('\n').filter(line=>!/^\s*(REVOKE|GRANT|CREATE SCHEMA)/i.test(line)).join('\n');
+migration=migration.split('\n').filter(line=>!/^\s*(REVOKE|GRANT|CREATE SCHEMA|ALTER POLICY)/i.test(line)).join('\n');
 /* Public RPC wrappers are thin production-only entrypoints; the isolated test calls the
    temporary implementation directly so it does not create persistent objects. */
 migration=migration.replace(/-- BEGIN API WRAPPERS[\s\S]*?-- END API WRAPPERS/g,'');

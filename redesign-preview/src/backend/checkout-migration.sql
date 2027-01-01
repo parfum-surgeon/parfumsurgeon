@@ -1,4 +1,4 @@
--- STAGED ONLY. Apply in a cloned/test Supabase project and verify RLS before production approval.
+-- Additive checkout API; legacy checkout remains compatible until coordinated cutover.
 -- Existing tables and orders are preserved; no asset is deleted.
 BEGIN;
 -- Keep privileged implementations out of the exposed Data API schema.
@@ -99,7 +99,7 @@ BEGIN
           FROM jsonb_array_elements(OLD.items) x GROUP BY x->>'id') reserved
     WHERE p.id=reserved.id;
     NEW.inventory_reserved:=false;
-  ELSIF OLD.order_status='Cancelled' AND NEW.order_status IS DISTINCT FROM 'Cancelled' THEN
+  ELSIF OLD.order_id ~ '^PS-[A-F0-9]{20}$' AND OLD.order_status='Cancelled' AND NEW.order_status IS DISTINCT FROM 'Cancelled' THEN
     RAISE EXCEPTION 'Cancelled orders cannot be reopened; place a new order';
   END IF;
   RETURN NEW;
@@ -107,6 +107,8 @@ END; $$;
 DROP TRIGGER IF EXISTS ps_redesign_release_inventory ON public.orders;
 CREATE TRIGGER ps_redesign_release_inventory BEFORE UPDATE OF order_status ON public.orders
 FOR EACH ROW EXECUTE FUNCTION public.ps_redesign_release_inventory();
+-- Existing public inserts remain compatible, but cannot claim inventory reservation.
+ALTER POLICY "public submit orders" ON public.orders WITH CHECK (NOT inventory_reserved);
 -- BEGIN API WRAPPERS
 -- Public endpoints are invoker-only. Private implementations are narrowly scoped to guest
 -- checkout and contact-matched tracking; no general table access is granted.
