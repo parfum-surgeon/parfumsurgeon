@@ -33,11 +33,20 @@ const pageInfo={
  'journal/how-to-make-perfume-last-longer.html':['Make the most of your perfume | Parfum Surgeon','Learn fragrance application and storage tips to help preserve your perfume and enjoy its scent as it develops.']
 };
 for(const set of require('./sets.json'))if(!pageInfo['sets/'+set.id+'.html'])pageInfo['sets/'+set.id+'.html']=[set.name+' | Parfum Surgeon',set.description,set.image];
+const legacyJournal=require('./legacy-journal.json');
+const journalMeta=['The Journal: Fragrance Guides & Rituals | Parfum Surgeon',"The Parfum Surgeon Journal: considered guides to choosing a signature scent, perfume notes, concentrations, wearing fragrance in Pakistan's climate, weddings and gifting.",'/assets/journal/tailoring.webp'];
+pageInfo['pages/blog.html']=pageInfo['journal.html']=journalMeta;
+pageInfo['fragrance-notes.html']=['Fragrance Notes Library: Perfume Notes & Accords | Parfum Surgeon','Explore 19 perfume notes, from citrus and vanilla to oud, amber, jasmine and musk. Discover matching Parfum Surgeon fragrances in Pakistan.','/assets/note-library/amber.webp'];
+for(const a of legacyJournal)pageInfo['pages/journal/'+a.id+'.html']=pageInfo['journal/'+a.id+'.html']=[a.metaTitle,a.description,a.image];
 const nonIndexable=new Set(['bag.html','checkout.html','404.html','track-order.html']);
 const publicPaths=[];
 function seo(html,file,products){
  if(!file.endsWith('.html'))return html;
- const route=file==='index.html'?'/':'/'+file, url=PREVIEW+route;
+ const journalArticle=legacyJournal.find(a=>file==='pages/journal/'+a.id+'.html'||file==='journal/'+a.id+'.html');
+ const alias=file==='journal.html'||(journalArticle&&file.startsWith('journal/'));
+ const route=file==='index.html'?'/':file==='journal.html'?'/pages/blog.html':journalArticle?'/pages/journal/'+journalArticle.id+'.html':'/'+file;
+ const productionRoute=route==='/pages/blog.html'?'/pages/blog':journalArticle?'/pages/journal/'+journalArticle.id:route;
+ const url=PREVIEW+route;
  const p=products.find(p=>file==='products/'+p.id+'.html');
  const k=file.match(/^collections\/(\w+)\.html$/)?.[1];
  let title,description,img='/assets/elan-hero.webp',name;
@@ -60,15 +69,23 @@ function seo(html,file,products){
    const crumbs=[{name:'Home',item:PREVIEW+'/'}];
    if(p){let cat=p.id.startsWith('tester-')?'discovery':p.gender;crumbs.push({name:labels[cat],item:PREVIEW+'/collections/'+cat+'.html'})}
    if(file.startsWith('sets/'))crumbs.push({name:'Fragrance pairings',item:PREVIEW+'/deals.html'});
-   if(file.startsWith('journal/'))crumbs.push({name:'Fragrance journal',item:PREVIEW+'/journal.html'});
+   if(file.startsWith('journal/')||file.startsWith('pages/journal/'))crumbs.push({name:'Fragrance journal',item:PREVIEW+'/pages/blog.html'});
    crumbs.push({name,item:url});
    graph.push({'@type':'BreadcrumbList','@id':url+'#breadcrumb',itemListElement:crumbs.map((c,i)=>({'@type':'ListItem',position:i+1,...c}))});webPage.breadcrumb={'@id':url+'#breadcrumb'};
  }
  if(p){
    const obj={'@type':'Product','@id':url+'#product',name:p.name,sku:p.id,description:compact(p.description),image:[PREVIEW+image(p),PREVIEW+(p.id==='cool-water-99'?'/assets/cool-water-99-lifestyle-v27.webp':'/assets/'+p.id+'-lifestyle.webp'),...['original',fs.existsSync(path.join(__dirname,'..','dist','assets','gallery',p.id+'-packaging.webp'))?'packaging':'daylight','detail'].map(t=>['/assets/gallery/'+p.id+'-'+t+'-hd.webp','/assets/gallery/'+p.id+'-'+t+'.webp'].find(u=>fs.existsSync(path.join(__dirname,'..','dist',u.slice(1))))).filter(Boolean).map(u=>PREVIEW+u)],brand:{'@type':'Brand',name:'Parfum Surgeon'},category:category(p)+' fragrance',size:p.size,additionalProperty:[{'@type':'PropertyValue',name:'Fragrance family',value:p.family},...(p.notes||[]).map((v,i)=>({'@type':'PropertyValue',name:['Top notes','Heart notes','Base notes'][i],value:v}))],offers:{'@type':'Offer',url,price:p.displayPrice,priceCurrency:'PKR',seller:{'@id':entityOrg['@id']}}};graph.push(obj);webPage.mainEntity={'@id':obj['@id']};
  }else if(k){const items=products.filter(p=>k==='all'||(k==='discovery'?p.id.startsWith('tester-'):!p.id.startsWith('tester-')&&p.gender===k));graph.push({'@type':'ItemList','@id':url+'#products',numberOfItems:items.length,itemListElement:items.map((p,i)=>({'@type':'ListItem',position:i+1,url:PREVIEW+'/products/'+p.id+'.html',name:p.name}))});webPage.mainEntity={'@id':url+'#products'}}
- if(!nonIndexable.has(file))publicPaths.push(route);
- const head='<meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="'+esc(description)+'"><title>'+esc(title)+'</title><link rel="canonical" href="'+esc(url)+'"><meta property="og:type" content="'+(p?'product':'website')+'"><meta property="og:site_name" content="Parfum Surgeon"><meta property="og:locale" content="en_PK"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:image" content="'+esc(PREVIEW+img)+'"><meta property="og:image:alt" content="'+esc(name)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><meta name="twitter:image" content="'+esc(PREVIEW+img)+'">'+(p?'<meta property="product:price:amount" content="'+p.displayPrice+'"><meta property="product:price:currency" content="PKR">':'')+(!nonIndexable.has(file)?'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')+'</script>':'');
+ if(journalArticle){
+  const a=journalArticle;
+  const article={'@type':'Article','@id':url+'#article',headline:a.title,description:a.description,image:[PREVIEW+a.image],datePublished:a.datePublished,dateModified:a.dateModified,author:{'@id':entityOrg['@id']},publisher:{'@id':entityOrg['@id']},mainEntityOfPage:{'@id':webPage['@id']},inLanguage:'en-PK'};
+  graph.push(article);webPage.mainEntity={'@id':article['@id']};
+  if(a.faq?.length)graph.push({'@type':'FAQPage','@id':url+'#faq',mainEntity:a.faq});
+ }else if(file==='fragrance-notes.html'){
+  const notes=require('./notes.json');graph.push({'@type':'ItemList','@id':url+'#notes',numberOfItems:notes.length,itemListElement:notes.map((n,i)=>({'@type':'ListItem',position:i+1,name:n.title,url:PREVIEW+'/products/'+n.products[0]+'.html'}))});webPage.mainEntity={'@id':url+'#notes'};
+ }
+ if(!nonIndexable.has(file)&&!alias)publicPaths.push(productionRoute);
+ const head='<meta name="robots" content="noindex,nofollow,noarchive"><meta name="description" content="'+esc(description)+'"><title>'+esc(title)+'</title><link rel="canonical" href="'+esc(url)+'"><meta property="og:type" content="'+(p?'product':journalArticle?'article':'website')+'"><meta property="og:site_name" content="Parfum Surgeon"><meta property="og:locale" content="en_PK"><meta property="og:title" content="'+esc(title)+'"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+esc(url)+'"><meta property="og:image" content="'+esc(PREVIEW+img)+'"><meta property="og:image:alt" content="'+esc(name)+'"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="'+esc(title)+'"><meta name="twitter:description" content="'+esc(description)+'"><meta name="twitter:image" content="'+esc(PREVIEW+img)+'">'+(p?'<meta property="product:price:amount" content="'+p.displayPrice+'"><meta property="product:price:currency" content="PKR">':'')+(!nonIndexable.has(file)?'<script type="application/ld+json">'+JSON.stringify({'@context':'https://schema.org','@graph':graph}).replace(/</g,'\\u003c')+'</script>':'');
  return html.replace(/<meta name="robots"[^>]*><meta name="description"[^>]*><title>[\s\S]*?<\/title>/,head);
 }
 function release(dir,products){
@@ -78,7 +95,12 @@ function release(dir,products){
  fs.writeFileSync(path.join(dir,'robots.txt'),'# Production candidate only. Do NOT deploy to the private preview.\nUser-agent: *\nAllow: /\nDisallow: /admin\nDisallow: /checkout\nDisallow: /bag\nSitemap: '+PUBLIC+'/sitemap.xml\n');
  const redirects=Object.fromEntries(products.map(p=>['/pages/'+p.id,'/products/'+p.id+'.html']));
  Object.assign(redirects,{'/pages/ad-tester-packs':'/collections/discovery.html','/pages/best-perfumes-under-3500-pakistan':'/journal/perfume-prices.html','/pages/perfume-price-in-pakistan':'/journal/perfume-prices.html','/pages/mens-perfumes-pakistan':'/collections/men.html','/pages/womens-perfumes-pakistan':'/collections/women.html','/pages/long-lasting-perfumes-pakistan':'/journal/how-to-make-perfume-last-longer.html','/pages/fragrance-guide':'/fragrance-guide.html','/pages/blog':'/journal.html','/pages/about':'/about.html','/pages/delivery-info':'/delivery-info.html','/pages/contact':'/contact.html','/pages/return-policy':'/return-policy.html','/pages/privacy-policy':'/privacy-policy.html','/pages/terms':'/terms.html','/pages/journal/how-to-choose-a-signature-scent':'/journal/how-to-choose-a-signature-scent.html','/pages/journal/perfume-notes-explained':'/journal/perfume-notes-explained.html','/pages/journal/how-to-make-perfume-last-longer':'/journal/how-to-make-perfume-last-longer.html'});
+ // Preserve the ranked journal route and all eight article canonicals.
+ delete redirects['/pages/blog'];
+ for(const a of legacyJournal)delete redirects['/pages/journal/'+a.id];
  for(const [old,target] of Object.entries(redirects))redirects[old+'.html']=target;
+ redirects['/journal.html']='/pages/blog';
+ for(const a of legacyJournal)redirects['/journal/'+a.id+'.html']='/pages/journal/'+a.id;
  fs.writeFileSync(path.join(dir,'redirects.json'),JSON.stringify({status:301,redirects,legacyProductQuery:'Map /product.html?id=<catalog-id> to /products/<catalog-id>.html only for known IDs.',unmapped:['/pages/track-order','/pages/account','/pages/wishlist','/admin.html','/checkout.html'],note:'Retain existing functional routes and backend when integrating; do not redirect tracking/account to unrelated content. Confirm hosting supports permanent redirects. No redirects are active on the live domain.'},null,2)+'\n');
  const llms=['# Parfum Surgeon','> Fragrance house in Lahore, Pakistan. Signature fragrances in 50ml bottles and discovery sets of 5ml atomisers. This is a production candidate based on the approved catalogue; verify current prices and availability before launch.','','## Useful pages',...paths.filter(p=>!p.startsWith('/products/')).map(p=>'- ['+(p==='/'?'Home':p.replaceAll('/',' ').replaceAll('-',' ').replace('.html','').trim())+']('+PUBLIC+p+')'),'','## Fragrances',...products.map(p=>'- ['+p.name+']('+PUBLIC+'/products/'+p.id+'.html): '+p.size+'; '+p.family+'; PKR '+p.displayPrice+(p.notes?'; top: '+p.notes[0]+'; heart: '+p.notes[1]+'; base: '+p.notes[2]:'')+'.'),'','## Customer care','- Delivery: nationwide Pakistan, PKR 250.','- Unopened bottles: 30-day returns/exchanges subject to the return policy.','- Contact: parfumsurgeon@gmail.com.','','This optional file is supplementary documentation, not a replacement for crawlable HTML or a guarantee of AI search placement.'];
  fs.writeFileSync(path.join(dir,'llms.txt'),llms.join('\n')+'\n');

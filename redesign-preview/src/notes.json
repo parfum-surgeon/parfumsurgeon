@@ -1,0 +1,21 @@
+[
+ {"id":"citrus","title":"Citrus zest","family":"Fresh","description":"A bright, sparkling opening.","products":["the-dosage","the-panacea","elan","wanted","hawas","beckham-07"]},
+ {"id":"lavender","title":"Lavender","family":"Aromatic","description":"A clean, gently herbal floral character.","products":["the-antidote","elan"]},
+ {"id":"saffron","title":"Saffron","family":"Spiced","description":"A rich, warm spice impression.","products":["the-prescription","shaheen","buraq"]},
+ {"id":"vanilla","title":"Vanilla","family":"Gourmand","description":"A soft, sweet and comforting warmth.","products":["the-compound","vanilla-28","9pm","sigar"]},
+ {"id":"tobacco","title":"Tobacco leaf","family":"Rich","description":"A deep, cured-leaf character.","products":["the-catalyst","sigar"]},
+ {"id":"sea","title":"Sea spray","family":"Aquatic","description":"An airy, cool marine impression.","products":["the-elixir","hawas"]},
+ {"id":"pepper","title":"Black pepper","family":"Spiced","description":"A lively, dry and piquant sparkle.","products":["the-remedy","buraq"]},
+ {"id":"plum","title":"Dark plum","family":"Fruity","description":"A dark, juicy fruit impression.","products":["the-formula"]},
+ {"id":"amber","title":"Golden amber","family":"Warm","description":"A smooth, enveloping amber accord.","products":["the-panacea","the-antidote","the-compound","the-formula","buraq","vanilla-28","midnight-after-hours","leader","shaheen","beckham-07","florisse"]},
+ {"id":"peony","title":"Peony","family":"Floral","description":"A luminous, delicate floral impression.","products":["the-serum","pink-flora","florisse","miss-desire"]},
+ {"id":"cardamom","title":"Cardamom","family":"Spiced","description":"An aromatic, fresh-warm spice character.","products":["the-prescription","midnight-after-hours","wanted","beckham-07"]},
+ {"id":"cinnamon","title":"Cinnamon","family":"Spiced","description":"A sweet, warm spice impression.","products":["the-compound","9pm"]},
+ {"id":"jasmine","title":"Jasmine","family":"Floral","description":"A luminous white-floral character.","products":["office-for-men"]},
+ {"id":"leather","title":"Leather","family":"Rich","description":"A supple, polished leather accord.","products":["the-catalyst","markhor","leader"]},
+ {"id":"magnolia","title":"Magnolia","family":"Floral","description":"A smooth, fresh floral character.","products":["the-serum","pink-flora","florisse"]},
+ {"id":"musk","title":"Musk","family":"Soft","description":"A soft, clean or dark finishing accord.","products":["the-dosage","the-elixir","the-remedy","the-serum","elan","miss-desire","pink-flora","midnight-after-hours","vanilla-28","shaheen","florisse","hawas","cool-water-99"]},
+ {"id":"oud","title":"Oud","family":"Woody","description":"A deep, resinous wood impression.","products":["markhor","shaheen","buraq"]},
+ {"id":"rose","title":"Rose","family":"Floral","description":"A petal-soft floral character.","products":["shaheen","miss-desire"]},
+ {"id":"smoke","title":"Smoked woods","family":"Woody","description":"A dark, atmospheric wood accord.","products":["the-catalyst","the-remedy","buraq","midnight-after-hours"]}
+]

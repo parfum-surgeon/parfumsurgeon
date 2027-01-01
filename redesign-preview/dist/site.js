@@ -4,6 +4,13 @@ const data=window.PS_PRODUCTS||{},key=window.PSBackend?.live?"parfum-surgeon-bag
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"Rs. "+Number(n).toLocaleString("en-PK");
+const giftScene=$("[data-gift-scene]"),giftToggle=$("[data-gift-toggle]");
+if(giftScene&&giftToggle){
+ const setGift=open=>{giftScene.dataset.open=String(open);giftToggle.setAttribute("aria-expanded",String(open));giftToggle.textContent=open?"Close gift box":"Open the gift box"};
+ giftToggle.addEventListener("click",()=>setGift(giftScene.dataset.open!=="true"));
+ if(window.matchMedia("(prefers-reduced-motion: reduce)").matches)setGift(true);
+}
+
 // Celebration motion is opt-out, shared across hero and sale, and paused offscreen.
 const festivalHosts=$$('.festival-host');
 if(festivalHosts.length){
