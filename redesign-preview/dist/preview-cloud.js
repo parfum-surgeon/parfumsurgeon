@@ -4,7 +4,7 @@ if(location.hostname==='parfumsurgeon.store'||location.hostname==='www.parfumsur
 const panel=document.querySelector('#cloud-preview');if(!panel)return;
 const status=panel.querySelector('[role=status]'), login=panel.querySelector('form'), actions=panel.querySelector('.cloud-actions');
 const config=window.PS_BACKEND_CONFIG, local=window.PSPreview;
-const keys=['media','hero','product-settings','website-settings','deal-settings','custom-products','reviews'];
+const keys=['media','hero','product-settings','website-settings','deal-settings','custom-products','reviews','sale-config','placement-config','coupons','journal-drafts'];
 let session=null;
 const message=t=>status.textContent=t;
 async function request(path,{method='GET',body,authorized=true,prefer}={}){

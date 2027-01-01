@@ -83,3 +83,24 @@
 .cloud-actions:not([hidden]){display:flex;flex-wrap:wrap;gap:8px}
 .cloud-preview [hidden]{display:none!important}
 @media(max-width:640px){.cloud-preview form{grid-template-columns:1fr}}
+
+/* Consolidated merchandising center — compact desktop panels, touch-ready controls. */
+.manager-toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 18px}
+.manager-toolbar .btn{min-height:40px}
+.manager-row{display:grid;grid-template-columns:52px minmax(130px,1fr) minmax(90px,auto) minmax(90px,auto) auto;gap:12px;align-items:center;border-top:1px solid #e8e3db;padding:11px 0}
+.manager-row img{width:48px;height:58px;object-fit:contain;background:#f7f4ef}
+.manager-row strong{font-weight:600;font-size:.88rem}
+.manager-row small{display:block;color:#726a5f;margin-top:3px}
+.manager-row label{display:flex;gap:6px;align-items:center;font-size:.78rem}
+.manager-row input[type=checkbox]{accent-color:#18191b;height:17px;width:17px}
+.manager-row .btn{min-height:35px;padding:7px 10px}
+.manager-row .row-buttons{display:flex;gap:4px}
+.manager-row[draggable=true]{cursor:grab}
+.manager-row.dragging{opacity:.5}
+.manager-list{max-height:70vh;overflow:auto}
+.manager-stat{display:grid;grid-template-columns:1fr auto;gap:8px;border-top:1px solid #e8e3db;padding:10px 0;font-size:.86rem}
+.manager-check{display:flex;align-items:center;gap:8px;margin-bottom:12px}
+.manager-check input{accent-color:#18191b;width:18px;height:18px}
+.manager-note{padding:11px 13px;background:#f7f2e7;border-left:2px solid #a5894f;font-size:.83rem}
+#sale-list .sale-row{display:grid;grid-template-columns:52px minmax(140px,1fr) repeat(2,minmax(80px,1fr)) auto;align-items:center}
+@media(max-width:680px){.manager-row{grid-template-columns:42px minmax(0,1fr) auto;gap:7px}.manager-row img{width:40px;height:50px}.manager-row label{grid-column:auto}.manager-row .row-buttons{grid-column:3;grid-row:1}.manager-list{max-height:none}#sale-list .sale-row{grid-template-columns:44px minmax(0,1fr)}}
