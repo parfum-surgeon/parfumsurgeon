@@ -80,7 +80,7 @@ BEGIN
   SELECT * INTO r FROM public.orders WHERE upper(order_id)=upper(trim(reference)) AND (lower(email)=lower(trim(contact)) OR (length(regexp_replace(contact,'[^0-9]','','g'))>=10 AND regexp_replace(mobile_number,'[^0-9]','','g')=regexp_replace(contact,'[^0-9]','','g'))) LIMIT 1;
   IF NOT FOUND THEN RETURN NULL; END IF;
   result:=to_jsonb(r);
-  RETURN jsonb_build_object('id',r.order_id,'created',r.created_at,'city',r.city,'method',r.payment_method,'total',r.grand_total,'status',r.order_status,'items',r.items,'courier',coalesce(result->>'courier',''),'tracking',coalesce(result->>'tracking_number',''));
+  RETURN jsonb_build_object('id',r.order_id,'created',r.created_at,'city',r.city,'method',r.payment_method,'paymentStatus',r.payment_status,'total',r.grand_total,'status',r.order_status,'items',r.items,'courier',coalesce(result->>'courier',''),'tracking',coalesce(result->>'tracking_number',''));
 END; $$;
 REVOKE ALL ON FUNCTION public.ps_redesign_track_order(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.ps_redesign_track_order(text,text) TO anon,authenticated;
