@@ -245,10 +245,12 @@
     },
     {
       "slug": "cool-water-99",
-      "status": "blocked_pending_exact_original_reference",
-      "reference": "Owner supplied bottle and box images required",
+      "status": "awaiting_generation",
+      "reference": "dist/assets/cool-water-99-catalog-v27.webp",
       "scene": "Natural 5 second bathroom-window scene; hand lifts cap and sprays fine mist once; label fully visible, authentic compact 50ml bottle, no camera-only still animation.",
-      "output": "dist/assets/films/cool-water-99.mp4"
+      "output": "dist/assets/films/cool-water-99.mp4",
+      "scene_reference": "dist/assets/cool-water-99-lifestyle-v27.webp",
+      "packaging_reference": "dist/assets/gallery/cool-water-99-packaging-hd.webp"
     }
   ]
 }

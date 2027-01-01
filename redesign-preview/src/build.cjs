@@ -13,7 +13,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const money=n=>'Rs. '+Number(n).toLocaleString('en-PK');
 const catalogId=id=>['tester-pack-men-5','tester-pack-women-5'].includes(id)?'tester-pack-5':id;
 const baseAsset=(id,type='catalog')=>'/assets/'+(type==='catalog'?catalogId(id):id)+'-'+(id.startsWith('tester-')&&type==='lifestyle'&&fs.existsSync(path.join(dist,'assets',id+'-gift.webp'))?'gift':type)+'.webp';
-const asset=(id,type='catalog')=>type==='lifestyle'&&fs.existsSync(path.join(dist,'assets',id+'-hover-v24.webp'))?'/assets/'+id+'-hover-v24.webp':baseAsset(id,type);
+const asset=(id,type='catalog')=>id==='cool-water-99'&&type==='catalog'?'/assets/cool-water-99-catalog-v27.webp':id==='cool-water-99'&&type==='lifestyle'?'/assets/cool-water-99-lifestyle-v27.webp':type==='lifestyle'&&fs.existsSync(path.join(dist,'assets',id+'-hover-v24.webp'))?'/assets/'+id+'-hover-v24.webp':baseAsset(id,type);
 const pdp=p=>'/products/'+p.id+'.html';
 const coll=k=>'/collections/'+k+'.html';
 const isBundle=p=>p.id.startsWith('tester-');
@@ -77,7 +77,7 @@ for(const p of products){
  if(bundles[p.id])slides.push({markup:collage(p),label:'Included fragrances',thumb:asset(bundles[p.id][0])});
  if(!isBundle(p)){
   const packaging=exists('/assets/gallery/'+p.id+'-packaging.webp');
-  const entries=[[packaging?'packaging':'daylight',packaging?'Bottle & packaging':'Everyday setting'],['original',p.id==='florisse'?'Overhead flat lay':'Original product view'],['detail',p.id==='florisse'?'Tabletop camera angle':'Close-up view']];
+  const entries=[[packaging?'packaging':'daylight',packaging?'Bottle & packaging':'Everyday setting'],['original',p.id==='cool-water-99'?'In-hand 50ml view':p.id==='florisse'?'Overhead flat lay':'Original product view'],['detail',p.id==='florisse'?'Tabletop camera angle':'Close-up view']];
   for(const [key,label] of entries){const hd='/assets/gallery/'+p.id+'-'+key+'-hd.webp';const url=exists(hd)?hd:'/assets/gallery/'+p.id+'-'+key+'.webp';if(exists(url))slides.push({markup:`<img src="${url}" alt="${esc(p.name)} — ${label}" loading="lazy">`,label,thumb:url});}
  }
  if(media.products[p.id]&&media.products[p.id].kind!=="photo-motion"&&exists(media.products[p.id].video))slides.push({markup:filmOrPoster(media.products[p.id]),label:media.products[p.id].kind==='photo-motion'?'Image-based film':'Fragrance film',thumb:asset(p.id,'lifestyle')});
