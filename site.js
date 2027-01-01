@@ -28,6 +28,82 @@ if(festivalHosts.length){
  update();
 }
 
+// Lightweight brand presentation: existing product photography, no replacement media.
+const visualStyle=document.createElement('style');
+visualStyle.id='ps-signature-upgrade';
+visualStyle.textContent=`
+.preview-bar{background:linear-gradient(90deg,#181b20,#302b22,#181b20);color:#f8e6bd}
+.preview-bar .announcement-track{height:1.6em;min-width:0;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 95%,transparent)}
+.announcement-track .ps-marquee{display:flex;width:max-content;align-items:center;animation:ps-scroll-banner 13s linear infinite;will-change:transform}
+.announcement-track .ps-marquee-group{display:flex;align-items:center;flex:none}
+.announcement-track .ps-marquee span{position:static!important;inset:auto!important;display:inline-flex;align-items:center;opacity:1!important;animation:none!important;white-space:nowrap;transform:none!important;text-align:left;padding:0 16px;line-height:1.6}
+.announcement-track .ps-marquee span:after{content:'✦';color:#d4b578;margin-left:26px;font-size:.8em}
+@keyframes ps-scroll-banner{to{transform:translate3d(-50%,0,0)}}
+.announcement-track:hover .ps-marquee{animation-play-state:paused}
+.hero-slide-track{transition:transform .48s cubic-bezier(.22,.74,.22,1)}
+.ps-signature-hero{height:100%;width:100%;display:flex;justify-content:flex-end;align-items:center;background:radial-gradient(ellipse at 73% 50%,#8d795a 0,#3c3227 42%,#201f20 82%);padding:5% 3% 5% 43%}
+.ps-signature-lineup{width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(5px,1vw,16px);align-items:center}
+.ps-signature-bottle{position:relative;min-width:0;display:flex;flex-direction:column;align-items:center;overflow:hidden;background:#f4eee4;border:1px solid #ad9265;box-shadow:0 20px 34px #0005}
+.wide-campaign-media .ps-signature-bottle img{width:100%;height:auto;aspect-ratio:3/4;object-fit:contain!important;object-position:center!important;display:block}
+.ps-signature-bottle span{background:#201d1a;color:#f6e4bf;font-size:clamp(8px,.85vw,13px);text-align:center;letter-spacing:.075em;line-height:1.3;width:100%;padding:9px 2px;white-space:nowrap}
+.ps-signature-bottle:nth-child(2),.ps-signature-bottle:nth-child(4){transform:translateY(12px)}
+.wide-campaign.ps-four-signatures::after{background:linear-gradient(90deg,#1d1b19c9,transparent 45%)}
+.benefits.ps-benefits{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff;padding:clamp(16px,2.4vw,32px) clamp(12px,4vw,56px);border-bottom:1px solid #e6e0d4;text-align:center}
+.benefits.ps-benefits>div{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-width:0;padding:8px 5px;border:0!important;color:#222;line-height:1.3}
+.ps-benefit-mark{width:36px;height:36px;border:1px solid #a68b5b;border-radius:50%;display:grid;place-items:center;color:#8a7047;font:400 23px/1 Georgia,serif}
+.ps-benefit-title{font-size:clamp(10px,1vw,15px);font-weight:600;letter-spacing:.045em}
+.ps-benefit-sub{font-size:10px;color:#777;text-transform:none;letter-spacing:0;font-weight:400}
+main .product-card .ps-card-tag{position:absolute;top:10px;left:10px;z-index:5;color:#5c482c;background:#ffffff24;border:1px solid #af95634d;border-radius:2px;line-height:1.2;padding:4px 6px;font-size:clamp(9px,.74vw,12px);font-weight:600;letter-spacing:.035em;pointer-events:none;max-width:58%;overflow-wrap:anywhere;text-shadow:0 0 4px #fff}
+.sale-item .sale-saving{left:auto!important;right:10px!important;top:10px!important;background:#ffffff40!important;border:1px solid #b3976466!important;box-shadow:none!important;color:#5c482c!important;text-align:right;z-index:6;animation:none!important;padding:4px 6px;gap:2px}
+.sale-item .sale-saving strong{color:#5c482c!important;font-size:clamp(10px,.85vw,14px)}
+.sale-item .sale-saving span{color:#55452c!important;font-size:clamp(8px,.65vw,11px)}
+.ps-glint{position:relative;overflow:hidden;isolation:isolate}
+.ps-glint::after{content:''!important;position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(116deg,transparent 35%,#fff0 43%,#fffc 49%,#fff0 55%,transparent 65%);width:70%;transform:translate3d(-150%,0,0);opacity:0;animation:ps-diagonal-glint 6s ease-in-out infinite;animation-delay:var(--ps-delay,0s);animation-play-state:paused}
+.ps-glint.ps-glint-visible::after{animation-play-state:running}
+@keyframes ps-diagonal-glint{0%,66%{transform:translate3d(-150%,0,0);opacity:0}69%{opacity:.5}85%{transform:translate3d(170%,0,0);opacity:.65}90%,100%{transform:translate3d(170%,0,0);opacity:0}}
+@media(max-width:800px){.ps-signature-hero{padding:9% 3% 17%;justify-content:center;align-items:center}.ps-signature-lineup{gap:5px}.ps-signature-bottle span{font-size:clamp(7px,2vw,10px);padding:7px 1px}.ps-signature-bottle:nth-child(even){transform:translateY(6px)}.ps-benefit-mark{width:28px;height:28px;font-size:19px}.ps-benefit-sub{font-size:9px}.benefits.ps-benefits{padding:14px 8px;gap:5px}.sale-item .sale-saving{right:5px!important;top:5px!important}.sale-item .sale-saving span{display:none}main .product-card .ps-card-tag{top:5px;left:5px;padding:3px 4px;font-size:9px}}
+@media(prefers-reduced-motion:reduce){.announcement-track .ps-marquee{animation:none;transform:none}.hero-slide-track{transition:none!important}.ps-glint::after{animation:none!important;opacity:0}}
+`;document.head.append(visualStyle);
+const ticker=$('.announcement-track');
+if(ticker&&!ticker.querySelector('.ps-marquee')){
+ const old=$$('span',ticker),marquee=document.createElement('div'),group=document.createElement('div');marquee.className='ps-marquee';group.className='ps-marquee-group';
+ for(const span of old)group.append(span);
+ for(const label of ['7 days replacement','Fast nationwide delivery','1000+ customers','Up to 10–12 hour lasting']){const span=document.createElement('span');span.textContent=label;group.append(span)}
+ const clone=group.cloneNode(true);clone.setAttribute('aria-hidden','true');marquee.append(group,clone);ticker.append(marquee);
+ new MutationObserver(()=>{clone.replaceChildren(...Array.from(group.children,x=>x.cloneNode(true)))}).observe(group,{subtree:true,childList:true,characterData:true});
+}
+const benefits=$('main > .benefits');
+if(benefits&&$('.wide-campaign')){
+ benefits.classList.add('ps-benefits');
+ benefits.innerHTML=[['♡','1000+ customers',''],['↶','7 days replacement','Terms apply'],['➜','Fast delivery','Nationwide'],['◷','10–12 hour lasting','Up to · varies by fragrance & skin']].map(([mark,label,sub])=>'<div><span aria-hidden="true" class="ps-benefit-mark">'+mark+'</span><span class="ps-benefit-title">'+label+'</span>'+(sub?'<small class="ps-benefit-sub">'+sub+'</small>':'')+'</div>').join('');
+}
+const homeCarousel=$('[data-hero-carousel]');
+if(homeCarousel){
+ const tr=$('.hero-slide-track',homeCarousel),host=homeCarousel.closest('.wide-campaign'),existing=$$('[data-hero-slide]',tr),dots=$$('[data-hero-index]',host);
+ if(existing.length===dots.length+1&&dots.length){
+  existing.at(-1).remove();
+  const slide=document.createElement('div');slide.className='hero-slide';slide.dataset.heroSlide='0';slide.setAttribute('aria-hidden','false');
+  slide.innerHTML='<div class="ps-signature-hero"><div class="ps-signature-lineup" role="group" aria-label="The signature collection: Elan, Beckham 07, 9PM and Buraq">'+[['elan','ELAN'],['beckham-07','BECKHAM 07'],['9pm','9PM'],['buraq','BURAQ']].map(([id,label])=>'<div class="ps-signature-bottle"><img src="/assets/'+id+'-catalog.webp" alt="'+label+' 50ml perfume" width="780" height="1040" decoding="async"><span>'+label+'</span></div>').join('')+'</div></div>';
+  tr.prepend(slide);
+  existing.slice(0,-1).forEach(s=>{s.querySelector('img')?.removeAttribute('fetchpriority');s.querySelector('img')?.setAttribute('loading','lazy')});
+  const loop=slide.cloneNode(true);loop.setAttribute('aria-hidden','true');tr.append(loop);
+  $$('[data-hero-slide]',tr).forEach((s,i)=>s.dataset.heroSlide=String(i));
+  const dot=dots[0].cloneNode(true);dots[0].before(dot);
+  $$('[data-hero-index]',host).forEach((b,i)=>{b.dataset.heroIndex=String(i);b.setAttribute('aria-label','Campaign '+(i+1));b.setAttribute('aria-pressed',String(i===0))});
+ }
+}
+const shineObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('ps-glint-visible',e.isIntersecting)),{threshold:.15}):null;
+function decorateStorefront(){
+ for(const card of $$('.product-card')){
+  const img=$('.card-img',card);if(!img||$('.ps-card-tag',img))continue;
+  const id=card.dataset.id||'',gender=card.dataset.gender||data[id]?.gender,tag=id.startsWith('tester-')?'DISCOVERY SET':['elan','beckham-07','9pm','buraq'].includes(id)?'SIGNATURE EDIT':gender==='women'?'FOR HER':gender==='unisex'?'UNISEX':'50 ML PARFUM';
+  const badge=document.createElement('span');badge.className='ps-card-tag';badge.textContent=tag;img.append(badge);
+ }
+ if(homeCarousel)for(const el of $$('main .card-img,main .mood-image,main .note-image-link'))if(!el.classList.contains('ps-glint')){el.classList.add('ps-glint');el.style.setProperty('--ps-delay',String(Math.random()*-4)+'s');shineObserver?.observe(el)}
+}
+decorateStorefront();
+const shopMain=$('main');if(shopMain)new MutationObserver(records=>{if(records.some(r=>Array.from(r.addedNodes).some(n=>n.nodeType===1&&(n.matches?.('.product-card,.sale-item,.product-grid,.sale-carousel')||n.querySelector?.('.product-card')))))decorateStorefront()}).observe(shopMain,{childList:true,subtree:true});
+
 // Auto-playing horizontal campaign carousel with accessible manual controls.
 const heroCarousel=$('[data-hero-carousel]');
 if(heroCarousel){
@@ -35,7 +111,7 @@ if(heroCarousel){
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)'),n=dots.length;
  let index=0,timer=null,manual=motion.matches,visible=true,hover=false,focus=false,animating=false;
  function controls(){const active=index%n;dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===active)));slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==active)));pause.textContent=manual?'Play':'Pause';pause.setAttribute('aria-pressed',String(manual))}
- function restart(){clearInterval(timer);if(!manual&&!hover&&!focus&&visible&&!document.hidden)timer=setInterval(()=>move(index+1),5500)}
+ function restart(){clearInterval(timer);if(!manual&&!hover&&!focus&&visible&&!document.hidden)timer=setInterval(()=>move(index+1),3200)}
  function move(target){if(animating||target===index)return;index=Math.max(0,Math.min(n,target));animating=!motion.matches;track.style.transform=`translate3d(-${100*index}%,0,0)`;controls();if(motion.matches&&index===n){index=0;track.style.transform='translate3d(0,0,0)';controls()}restart()}
  track.addEventListener('transitionend',e=>{if(e.propertyName!=='transform')return;animating=false;if(index===n){track.style.transition='none';index=0;track.style.transform='translate3d(0,0,0)';void track.offsetWidth;track.style.transition='';controls()}});
  // Avoid lockups if the browser suppresses transitions.
