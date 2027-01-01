@@ -17,3 +17,9 @@ The legacy /pages/blog URL and all eight /pages/journal/* canonical routes are p
 
 ## Full-bleed editorial and search coverage (v31)
 The release sitemap now includes 77 unique canonical URLs: all 51 original entries, retaining their complete image and video sitemap records, plus 26 new routes. Existing product and article paths remain canonical; the proposed alias map points newer preview paths back to those established routes. Two original guides are added to the journal, alongside the existing eight guides and the legacy price guide. All 33 candidate product pages now have visible catalogue-derived Q&A. Release sitemap, FAQ and Article markup are preparation only; check the actual production HTML, URL status codes and canonical URLs during cutover. The private noindex build must not be submitted for indexing or copied over production. New campaign hero artwork is additive; existing product images and video files remain untouched.
+
+## January 1 verification update
+- Production domain ownership verified in Google Search Console with a dedicated root HTML verification file. It must stay present during every subsequent release.
+- Existing sitemap resubmitted successfully: 51 discovered pages, 10 discovered video entries. Search Console reported 30 indexed and 12 not indexed (6 discovered, 2 crawled video-file URLs, 2 noindex, 1 robots block, 1 canonical alternative URL). Do not force checkout/account/admin or alternate filter URLs into the index. Google controls indexing and rankings.
+- Checkout migration's isolated temporary-schema run passed all 20 SQL assertions, with rollback; no production orders/stock changed. Public API authorization, concurrency and real wallet settlement still require verification before cutover. Production still uses its original checkout and stock.
+- PageSpeed API reports daily quota exceeded. Search Console reports no field Core Web Vitals data. Do not claim a Lighthouse score from these results.

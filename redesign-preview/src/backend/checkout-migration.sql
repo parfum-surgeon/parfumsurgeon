@@ -1,8 +1,12 @@
 -- STAGED ONLY. Apply in a cloned/test Supabase project and verify RLS before production approval.
 -- Existing tables and orders are preserved; no asset is deleted.
 BEGIN;
+-- Keep privileged implementations out of the exposed Data API schema.
+CREATE SCHEMA IF NOT EXISTS ps_checkout_private;
+REVOKE ALL ON SCHEMA ps_checkout_private FROM PUBLIC;
+GRANT USAGE ON SCHEMA ps_checkout_private TO anon,authenticated;
 ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS courier text, ADD COLUMN IF NOT EXISTS tracking_number text, ADD COLUMN IF NOT EXISTS inventory_reserved boolean NOT NULL DEFAULT false;
-CREATE OR REPLACE FUNCTION public.ps_redesign_place_order(payload jsonb)
+CREATE OR REPLACE FUNCTION ps_checkout_private.ps_redesign_place_order(payload jsonb)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
 DECLARE
   f jsonb := payload->'fields'; line jsonb; product public.products%ROWTYPE;
@@ -70,9 +74,9 @@ BEGIN
   WHERE p.id=reserved.id;
   RETURN jsonb_build_object('order_id',ref,'total',due,'status','Pending');
 END; $$;
-REVOKE ALL ON FUNCTION public.ps_redesign_place_order(jsonb) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.ps_redesign_place_order(jsonb) TO anon,authenticated;
-CREATE OR REPLACE FUNCTION public.ps_redesign_track_order(reference text, contact text)
+REVOKE ALL ON FUNCTION ps_checkout_private.ps_redesign_place_order(jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION ps_checkout_private.ps_redesign_place_order(jsonb) TO anon,authenticated;
+CREATE OR REPLACE FUNCTION ps_checkout_private.ps_redesign_track_order(reference text, contact text)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
 DECLARE r public.orders%ROWTYPE; result jsonb;
 BEGIN
@@ -82,8 +86,8 @@ BEGIN
   result:=to_jsonb(r);
   RETURN jsonb_build_object('id',r.order_id,'created',r.created_at,'city',r.city,'method',r.payment_method,'paymentStatus',r.payment_status,'total',r.grand_total,'status',r.order_status,'items',r.items,'courier',coalesce(result->>'courier',''),'tracking',coalesce(result->>'tracking_number',''));
 END; $$;
-REVOKE ALL ON FUNCTION public.ps_redesign_track_order(text,text) FROM PUBLIC;
-GRANT EXECUTE ON FUNCTION public.ps_redesign_track_order(text,text) TO anon,authenticated;
+REVOKE ALL ON FUNCTION ps_checkout_private.ps_redesign_track_order(text,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION ps_checkout_private.ps_redesign_track_order(text,text) TO anon,authenticated;
 -- Restore exactly once when a newly reserved order is cancelled.
 CREATE OR REPLACE FUNCTION public.ps_redesign_release_inventory()
 RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
@@ -103,4 +107,20 @@ END; $$;
 DROP TRIGGER IF EXISTS ps_redesign_release_inventory ON public.orders;
 CREATE TRIGGER ps_redesign_release_inventory BEFORE UPDATE OF order_status ON public.orders
 FOR EACH ROW EXECUTE FUNCTION public.ps_redesign_release_inventory();
+-- BEGIN API WRAPPERS
+-- Public endpoints are invoker-only. Private implementations are narrowly scoped to guest
+-- checkout and contact-matched tracking; no general table access is granted.
+CREATE OR REPLACE FUNCTION public.ps_redesign_place_order(payload jsonb)
+RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path='' AS $$
+ SELECT ps_checkout_private.ps_redesign_place_order(payload);
+$$;
+REVOKE ALL ON FUNCTION public.ps_redesign_place_order(jsonb) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.ps_redesign_place_order(jsonb) TO anon,authenticated;
+CREATE OR REPLACE FUNCTION public.ps_redesign_track_order(reference text,contact text)
+RETURNS jsonb LANGUAGE sql SECURITY INVOKER SET search_path='' AS $$
+ SELECT ps_checkout_private.ps_redesign_track_order(reference,contact);
+$$;
+REVOKE ALL ON FUNCTION public.ps_redesign_track_order(text,text) FROM PUBLIC;
+GRANT EXECUTE ON FUNCTION public.ps_redesign_track_order(text,text) TO anon,authenticated;
+-- END API WRAPPERS
 COMMIT;
