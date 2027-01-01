@@ -1011,3 +1011,5 @@ main .product-card > .card-img > .lifestyle{opacity:0!important;z-index:1}
 @media(min-width:801px){.wide-campaign{min-height:clamp(490px,47vw,850px)}.wide-campaign-copy{padding-bottom:72px}}
 @media(max-width:800px){.wide-campaign-media .hero-slide img{object-fit:contain!important;object-position:center!important}.wide-campaign .hero-rotator-controls{bottom:auto;top:calc((100vw * .8) - 48px)}.hero-rotator-controls button{min-height:34px}.wide-campaign .festival-toggle{bottom:10px}.festive-pop{scale:.72}}
 @media(prefers-reduced-motion:reduce){.hero-slide-track{transition:none;will-change:auto}.festive-pop{display:none}}
+/* Match the native campaign ratio so tall sculpted caps are never clipped. */
+@media(min-width:801px){.wide-campaign{min-height:56.25vw}.wide-campaign-media .hero-slide img{object-fit:contain}}
