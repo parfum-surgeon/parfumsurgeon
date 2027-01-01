@@ -1013,3 +1013,11 @@ main .product-card > .card-img > .lifestyle{opacity:0!important;z-index:1}
 @media(prefers-reduced-motion:reduce){.hero-slide-track{transition:none;will-change:auto}.festive-pop{display:none}}
 /* Match the native campaign ratio so tall sculpted caps are never clipped. */
 @media(min-width:801px){.wide-campaign{min-height:56.25vw}.wide-campaign-media .hero-slide img{object-fit:contain}}
+
+/* Responsive text containment: links must wrap, never overflow or clip. */
+.link{white-space:normal;max-width:100%;overflow-wrap:anywhere;line-height:1.5}
+.journal-related,.journal-related a,.journal-related h2,.section-head>*,.section-head .link{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.journal-related{padding:clamp(16px,2vw,24px)}
+.journal-related .link{display:block;white-space:normal;line-height:1.55;letter-spacing:.07em}
+.journal-related img{flex:0 0 76px}
+:where(h1,h2,h3,h4,p,li){overflow-wrap:break-word}

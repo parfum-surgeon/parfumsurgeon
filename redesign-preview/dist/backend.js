@@ -12,7 +12,8 @@ function createBackend(config, fetchFn, hostname, enabled){
   async function placeOrder(payload){requireLive();return request('rpc/ps_redesign_place_order',{payload})}
   async function trackOrder(reference,contact){requireLive();return request('rpc/ps_redesign_track_order',{reference,contact})}
   async function getReviews(){return request('reviews?select=product_id,customer_name,rating,comment&is_approved=eq.true&limit=200')}
-  return {live,readPublic,price,placeOrder,trackOrder,getReviews};
+  async function submitReview(payload){requireLive();const res=await fetchFn(base+'/rest/v1/reviews',{method:'POST',headers:{...headers,Prefer:'return=minimal'},body:JSON.stringify(payload)});if(!res.ok)throw Error('Review submission failed')}
+  return {live,readPublic,price,placeOrder,trackOrder,getReviews,submitReview};
 }
 if(typeof module!=='undefined'&&module.exports)module.exports={createBackend};
 else{root.PSBackend=createBackend(root.PS_BACKEND_CONFIG||{},root.fetch.bind(root),location.hostname,root.PS_LIVE_RELEASE===true)}
