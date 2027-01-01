@@ -2237,3 +2237,17 @@ body.nav-open.page-home .site-header, .ad-header {
     line-height: 1.35 !important;
   }
 }
+
+/* Legacy product, journal, account and advertising pages: responsive text and rounded surfaces. */
+body:not(.admin-body) :is(.product-card,.pdp-main-img-wrap,.pdp-notes-box,.pdp-delivery-box,.form-card,.summary-card,.journal-card,.cart-drawer,.ad-product-card,.ad-card,.section-card,.pdp-thumbs button){border-radius:14px}
+body:not(.admin-body) :is(.btn,.form-card input,.form-card select,.form-card textarea,.payment-option){border-radius:9px}
+body:not(.admin-body) :is(main h1,main h2,main h3,main p,main li,main a,main label,footer a,footer p){overflow-wrap:break-word;min-width:0}
+@media(max-width:800px){
+ body:not(.admin-body) main :is(.container,.pdp-grid,.pdp-gallery,.pdp-info,.section-header,.section,.checkout-grid,.form-card,.summary-card){min-width:0;max-width:100%;box-sizing:border-box}
+ body:not(.admin-body) main .container{padding-inline:14px}
+ body:not(.admin-body) main :is(h1,h2,h3,h4,p,li,dd,dt,td,label,summary){overflow-wrap:anywhere}
+ body:not(.admin-body) main :is(.btn,.pdp-buy-controls button,.payment-option){min-width:0;max-width:100%;white-space:normal;line-height:1.4}
+ body:not(.admin-body) main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){font-size:16px;min-width:0;max-width:100%;box-sizing:border-box}
+ body:not(.admin-body) main :is(.pdp-price-row,.pdp-buy-controls,.pdp-meta-list,.payment-options){min-width:0;max-width:100%;flex-wrap:wrap}
+ body:not(.admin-body) main :is(.product-card,.pdp-notes-box,.pdp-delivery-box,.form-card,.summary-card,.journal-card,.ad-card){padding-inline:clamp(10px,3vw,16px);overflow-wrap:anywhere}
+}
