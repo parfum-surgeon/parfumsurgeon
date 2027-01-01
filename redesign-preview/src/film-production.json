@@ -1,5 +1,5 @@
 {
-  "common_prompt": "Reference-locked realistic generated video, 6\u20138 seconds, silent, 24 fps, vertical 4:5 framing. Preserve exact approved 50 ml bottle design, cap, printed sticker/label, logo, lettering, liquid color and shape. No warping, substitutions, text overlays, artificial smoke, sparkle, new logos or transformations. Natural motion only. Verify against the original reference frame by frame; reject if the product identity changes.",
+  "common_prompt": "Reference-locked realistic generated video, 6–8 seconds, silent, 24 fps, vertical 4:5 framing. Preserve exact approved 50 ml bottle design, cap, printed sticker/label, logo, lettering, liquid color and shape. No warping, substitutions, text overlays, artificial smoke, sparkle, new logos or transformations. Natural motion only. Verify against the original reference frame by frame; reject if the product identity changes.",
   "hero": {
     "status": "awaiting_generation",
     "reference": "dist/assets/gifting-hero.webp",
@@ -15,7 +15,7 @@
       "reference": "dist/assets/gallery/the-antidote-original.webp",
       "scene_reference": "dist/assets/the-antidote-lifestyle.webp",
       "packaging_reference": "dist/assets/gallery/the-antidote-packaging.webp",
-      "scene": "On a walnut console beside a linen curtain. A man\u2019s hand rests near the bottle without obscuring its front; soft curtain motion and natural sunlight.",
+      "scene": "On a walnut console beside a linen curtain. A man’s hand rests near the bottle without obscuring its front; soft curtain motion and natural sunlight.",
       "output": "dist/assets/films/the-antidote.mp4"
     },
     {
@@ -242,6 +242,13 @@
       "packaging_reference": "dist/assets/gallery/beckham-07-packaging.webp",
       "scene": "On a light oak shelf with soft plant shadows, passing sunlight catches deep-blue glass; wooden cap and gold lettering fixed.",
       "output": "dist/assets/films/beckham-07.mp4"
+    },
+    {
+      "slug": "cool-water-99",
+      "status": "blocked_pending_exact_original_reference",
+      "reference": "Owner supplied bottle and box images required",
+      "scene": "Natural 5 second bathroom-window scene; hand lifts cap and sprays fine mist once; label fully visible, authentic compact 50ml bottle, no camera-only still animation.",
+      "output": "dist/assets/films/cool-water-99.mp4"
     }
   ]
 }

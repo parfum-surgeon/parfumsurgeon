@@ -32,32 +32,33 @@
 - [testers](https://parfumsurgeon.store/testers.html)
 
 ## Fragrances
-- [THE ANTIDOTE](https://parfumsurgeon.store/products/the-antidote.html): 50ml; Woody Amber; PKR 2800; top: Aromatic Lavender; heart: Golden Amber; base: Dark Woods.
-- [THE PRESCRIPTION](https://parfumsurgeon.store/products/the-prescription.html): 50ml; Spicy Oriental; PKR 2800; top: Green Cardamom; heart: Saffron Resin; base: Smooth Woods.
-- [THE COMPOUND](https://parfumsurgeon.store/products/the-compound.html): 50ml; Sweet Oriental; PKR 2760; top: Cinnamon Bark; heart: Bourbon Vanilla; base: Amber & Woods.
-- [THE DOSAGE](https://parfumsurgeon.store/products/the-dosage.html): 50ml; Fresh Woody; PKR 2590; top: Citrus Zest; heart: Clean Cedar; base: Soft Musk.
-- [THE CATALYST](https://parfumsurgeon.store/products/the-catalyst.html): 50ml; Tobacco Leather; PKR 2970; top: Cured Tobacco Leaf; heart: Supple Leather; base: Smoked Woods.
-- [THE ELIXIR](https://parfumsurgeon.store/products/the-elixir.html): 50ml; Aromatic Aquatic; PKR 2680; top: Sea Spray; heart: Aromatic Herbs; base: Woody Musk.
-- [THE REMEDY](https://parfumsurgeon.store/products/the-remedy.html): 50ml; Spicy Woody; PKR 2630; top: Black Pepper; heart: Smoked Woods; base: Dark Musk.
-- [THE FORMULA](https://parfumsurgeon.store/products/the-formula.html): 50ml; Fruity Spicy; PKR 2630; top: Dark Plum; heart: Warm Spice; base: Woody Amber.
-- [THE PANACEA](https://parfumsurgeon.store/products/the-panacea.html): 50ml; Fresh Spicy; PKR 2970; top: Sharp Citrus; heart: Radiant Pepper; base: Clean Amber.
-- [THE SERUM](https://parfumsurgeon.store/products/the-serum.html): 50ml; Floral Fruity; PKR 2720; top: Sparkling Fruit; heart: Peony & Magnolia; base: Delicate Musk.
-- [MARKHOR](https://parfumsurgeon.store/products/markhor.html): 50ml; Royal Woody Oud; PKR 3400; top: Bergamot & Pink Pepper; heart: Oud & Leather; base: Ambergris.
-- [SHAHEEN](https://parfumsurgeon.store/products/shaheen.html): 50ml; Imperial Oud Amber; PKR 3400; top: Saffron & Bergamot; heart: Dark Oud & Rose; base: Amber & Musk.
-- [BURAQ](https://parfumsurgeon.store/products/buraq.html): 50ml; Amber Oud Oriental; PKR 3230; top: Saffron & Black Pepper; heart: Smoked Oud; base: Golden Amber Resin.
-- [VANILLA 28](https://parfumsurgeon.store/products/vanilla-28.html): 50ml; Gourmand Vanilla Amber; PKR 3230; top: Vanilla Orchid & Brown Sugar; heart: Tonka Bean; base: Amber & Musk.
-- [LEADER](https://parfumsurgeon.store/products/leader.html): 50ml; Woody Amber Leather; PKR 3140; top: Spiced Mandarin; heart: Aromatic Incense; base: Amber, Leather & Woods.
-- [MID NIGHT AFTER HOURS](https://parfumsurgeon.store/products/midnight-after-hours.html): 50ml; Dark Oriental Woody; PKR 3140; top: Spiced Cardamom; heart: Velvet Amber; base: Smoked Sandalwood & Musk.
-- [OFFICE FOR MEN](https://parfumsurgeon.store/products/office-for-men.html): 50ml; Woody Fresh Citrus; PKR 3060; top: Bergamot & Orris; heart: Ambroxan & Jasmine; base: Cedarwood.
-- [HAWAS](https://parfumsurgeon.store/products/hawas.html): 50ml; Aquatic Citrus Amber; PKR 3060; top: Lemon, Apple & Mint; heart: Marine Accords; base: Ambergris & Musk.
-- [ELAN](https://parfumsurgeon.store/products/elan.html): 50ml; Fresh Woody Aromatic; PKR 2970; top: Citrus & Lavender; heart: Crisp Herbs; base: Vetiver & Musk.
-- [9PM](https://parfumsurgeon.store/products/9pm.html): 50ml; Sweet Oriental; PKR 2970; top: Apple & Cinnamon; heart: Orange Blossom; base: Vanilla & Tonka Bean.
-- [SIGAR](https://parfumsurgeon.store/products/sigar.html): 50ml; Tobacco Amber Woody; PKR 2970; top: Cured Tobacco; heart: Honeyed Spice & White Blossom; base: Cedarwood & Vanilla.
-- [WANTED](https://parfumsurgeon.store/products/wanted.html): 50ml; Spicy Woody; PKR 2890; top: Lemon & Ginger; heart: Cardamom; base: Amberwood & Tonka.
-- [PINK FLORA](https://parfumsurgeon.store/products/pink-flora.html): 50ml; Luminous Floral Fruity; PKR 2890; top: Mandarin & Red Fruit; heart: Peony & Magnolia; base: Sandalwood & Musk.
-- [FLORISSE](https://parfumsurgeon.store/products/florisse.html): 50ml; Floral Fruity; PKR 2970; top: Iced Yuzu & Pomegranate; heart: Pink Peony, Magnolia & Lotus; base: Plant Amber, Mahogany & Musk.
-- [MISS DESIRE](https://parfumsurgeon.store/products/miss-desire.html): 50ml; Floral Powdery Musk; PKR 2800; top: Pear & Rosebud; heart: Pink Lily & Peony; base: White Musk.
-- [BECKHAM 07](https://parfumsurgeon.store/products/beckham-07.html): 50ml; Fresh Aromatic Woody; PKR 2720; top: Bergamot & Mandarin; heart: Cardamom & Star Anise; base: Cedarwood & White Amber.
+- [THE ANTIDOTE](https://parfumsurgeon.store/products/the-antidote.html): 50ml; Woody Amber; PKR 3499; top: Aromatic Lavender; heart: Golden Amber; base: Dark Woods.
+- [THE PRESCRIPTION](https://parfumsurgeon.store/products/the-prescription.html): 50ml; Spicy Oriental; PKR 3499; top: Green Cardamom; heart: Saffron Resin; base: Smooth Woods.
+- [THE COMPOUND](https://parfumsurgeon.store/products/the-compound.html): 50ml; Sweet Oriental; PKR 3299; top: Cinnamon Bark; heart: Bourbon Vanilla; base: Amber & Woods.
+- [THE DOSAGE](https://parfumsurgeon.store/products/the-dosage.html): 50ml; Fresh Woody; PKR 2999; top: Citrus Zest; heart: Clean Cedar; base: Soft Musk.
+- [THE CATALYST](https://parfumsurgeon.store/products/the-catalyst.html): 50ml; Tobacco Leather; PKR 3699; top: Cured Tobacco Leaf; heart: Supple Leather; base: Smoked Woods.
+- [THE ELIXIR](https://parfumsurgeon.store/products/the-elixir.html): 50ml; Aromatic Aquatic; PKR 3299; top: Sea Spray; heart: Aromatic Herbs; base: Woody Musk.
+- [THE REMEDY](https://parfumsurgeon.store/products/the-remedy.html): 50ml; Spicy Woody; PKR 2999; top: Black Pepper; heart: Smoked Woods; base: Dark Musk.
+- [THE FORMULA](https://parfumsurgeon.store/products/the-formula.html): 50ml; Fruity Spicy; PKR 3299; top: Dark Plum; heart: Warm Spice; base: Woody Amber.
+- [THE PANACEA](https://parfumsurgeon.store/products/the-panacea.html): 50ml; Fresh Spicy; PKR 3699; top: Sharp Citrus; heart: Radiant Pepper; base: Clean Amber.
+- [THE SERUM](https://parfumsurgeon.store/products/the-serum.html): 50ml; Floral Fruity; PKR 3499; top: Sparkling Fruit; heart: Peony & Magnolia; base: Delicate Musk.
+- [MARKHOR](https://parfumsurgeon.store/products/markhor.html): 50ml; Royal Woody Oud; PKR 4999; top: Bergamot & Pink Pepper; heart: Oud & Leather; base: Ambergris.
+- [SHAHEEN](https://parfumsurgeon.store/products/shaheen.html): 50ml; Imperial Oud Amber; PKR 4999; top: Saffron & Bergamot; heart: Dark Oud & Rose; base: Amber & Musk.
+- [BURAQ](https://parfumsurgeon.store/products/buraq.html): 50ml; Amber Oud Oriental; PKR 4499; top: Saffron & Black Pepper; heart: Smoked Oud; base: Golden Amber Resin.
+- [VANILLA 28](https://parfumsurgeon.store/products/vanilla-28.html): 50ml; Gourmand Vanilla Amber; PKR 4499; top: Vanilla Orchid & Brown Sugar; heart: Tonka Bean; base: Amber & Musk.
+- [LEADER](https://parfumsurgeon.store/products/leader.html): 50ml; Woody Amber Leather; PKR 3999; top: Spiced Mandarin; heart: Aromatic Incense; base: Amber, Leather & Woods.
+- [MID NIGHT AFTER HOURS](https://parfumsurgeon.store/products/midnight-after-hours.html): 50ml; Dark Oriental Woody; PKR 3999; top: Spiced Cardamom; heart: Velvet Amber; base: Smoked Sandalwood & Musk.
+- [OFFICE FOR MEN](https://parfumsurgeon.store/products/office-for-men.html): 50ml; Woody Fresh Citrus; PKR 3799; top: Bergamot & Orris; heart: Ambroxan & Jasmine; base: Cedarwood.
+- [HAWAS](https://parfumsurgeon.store/products/hawas.html): 50ml; Aquatic Citrus Amber; PKR 3799; top: Lemon, Apple & Mint; heart: Marine Accords; base: Ambergris & Musk.
+- [ELAN](https://parfumsurgeon.store/products/elan.html): 50ml; Fresh Woody Aromatic; PKR 3999; top: Citrus & Lavender; heart: Crisp Herbs; base: Vetiver & Musk.
+- [9PM](https://parfumsurgeon.store/products/9pm.html): 50ml; Sweet Oriental; PKR 3499; top: Apple & Cinnamon; heart: Orange Blossom; base: Vanilla & Tonka Bean.
+- [SIGAR](https://parfumsurgeon.store/products/sigar.html): 50ml; Tobacco Amber Woody; PKR 3499; top: Cured Tobacco; heart: Honeyed Spice & White Blossom; base: Cedarwood & Vanilla.
+- [WANTED](https://parfumsurgeon.store/products/wanted.html): 50ml; Spicy Woody; PKR 3299; top: Lemon & Ginger; heart: Cardamom; base: Amberwood & Tonka.
+- [PINK FLORA](https://parfumsurgeon.store/products/pink-flora.html): 50ml; Luminous Floral Fruity; PKR 3299; top: Mandarin & Red Fruit; heart: Peony & Magnolia; base: Sandalwood & Musk.
+- [FLORISSE](https://parfumsurgeon.store/products/florisse.html): 50ml; Floral Fruity; PKR 3999; top: Iced Yuzu & Pomegranate; heart: Pink Peony, Magnolia & Lotus; base: Plant Amber, Mahogany & Musk.
+- [MISS DESIRE](https://parfumsurgeon.store/products/miss-desire.html): 50ml; Floral Powdery Musk; PKR 3299; top: Pear & Rosebud; heart: Pink Lily & Peony; base: White Musk.
+- [BECKHAM 07](https://parfumsurgeon.store/products/beckham-07.html): 50ml; Fresh Aromatic Woody; PKR 2999; top: Bergamot & Mandarin; heart: Cardamom & Star Anise; base: Cedarwood & White Amber.
+- [COOL WATER 99](https://parfumsurgeon.store/products/cool-water-99.html): 50ml; Aromatic Aquatic; PKR 2999; top: Aquatic freshness; heart: Aromatic accord; base: Soft woody musk.
 - [DISCOVERY SET — PACK OF 3](https://parfumsurgeon.store/products/tester-pack-3.html): 3 × 5ml; Discovery Set (3 × 5ml); PKR 699.
 - [DISCOVERY SET — PACK OF 5](https://parfumsurgeon.store/products/tester-pack-5.html): 5 × 5ml; Discovery Set (5 × 5ml); PKR 999.
 - [MEN'S BESTSELLER — 5 × 5ML PACK](https://parfumsurgeon.store/products/tester-pack-men-5.html): 5 × 5ml; Men's Discovery Pack (5 × 5ml); PKR 1149.

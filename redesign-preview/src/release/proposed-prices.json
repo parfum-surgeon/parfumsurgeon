@@ -1,0 +1,194 @@
+{
+  "status": "preview only; proposed regular prices, not historical discount claims; confirm before publication",
+  "products": [
+    {
+      "id": "the-antidote",
+      "priorSelling": 2800,
+      "priorRegular": 3299,
+      "proposedSelling": 3499,
+      "proposedRegular": 4199
+    },
+    {
+      "id": "the-prescription",
+      "priorSelling": 2800,
+      "priorRegular": 3299,
+      "proposedSelling": 3499,
+      "proposedRegular": 4199
+    },
+    {
+      "id": "the-compound",
+      "priorSelling": 2760,
+      "priorRegular": 3249,
+      "proposedSelling": 3299,
+      "proposedRegular": 3899
+    },
+    {
+      "id": "the-dosage",
+      "priorSelling": 2590,
+      "priorRegular": 3049,
+      "proposedSelling": 2999,
+      "proposedRegular": 3599
+    },
+    {
+      "id": "the-catalyst",
+      "priorSelling": 2970,
+      "priorRegular": 3499,
+      "proposedSelling": 3699,
+      "proposedRegular": 4399
+    },
+    {
+      "id": "the-elixir",
+      "priorSelling": 2680,
+      "priorRegular": 3149,
+      "proposedSelling": 3299,
+      "proposedRegular": 3899
+    },
+    {
+      "id": "the-remedy",
+      "priorSelling": 2630,
+      "priorRegular": 3099,
+      "proposedSelling": 2999,
+      "proposedRegular": 3599
+    },
+    {
+      "id": "the-formula",
+      "priorSelling": 2630,
+      "priorRegular": 3099,
+      "proposedSelling": 3299,
+      "proposedRegular": 3899
+    },
+    {
+      "id": "the-panacea",
+      "priorSelling": 2970,
+      "priorRegular": 3499,
+      "proposedSelling": 3699,
+      "proposedRegular": 4399
+    },
+    {
+      "id": "the-serum",
+      "priorSelling": 2720,
+      "priorRegular": 3199,
+      "proposedSelling": 3499,
+      "proposedRegular": 4199
+    },
+    {
+      "id": "markhor",
+      "priorSelling": 3400,
+      "priorRegular": 3999,
+      "proposedSelling": 4999,
+      "proposedRegular": 5899
+    },
+    {
+      "id": "shaheen",
+      "priorSelling": 3400,
+      "priorRegular": 3999,
+      "proposedSelling": 4999,
+      "proposedRegular": 5899
+    },
+    {
+      "id": "buraq",
+      "priorSelling": 3230,
+      "priorRegular": 3799,
+      "proposedSelling": 4499,
+      "proposedRegular": 5299
+    },
+    {
+      "id": "vanilla-28",
+      "priorSelling": 3230,
+      "priorRegular": 3799,
+      "proposedSelling": 4499,
+      "proposedRegular": 5299
+    },
+    {
+      "id": "leader",
+      "priorSelling": 3140,
+      "priorRegular": 3699,
+      "proposedSelling": 3999,
+      "proposedRegular": 4799
+    },
+    {
+      "id": "midnight-after-hours",
+      "priorSelling": 3140,
+      "priorRegular": 3699,
+      "proposedSelling": 3999,
+      "proposedRegular": 4799
+    },
+    {
+      "id": "office-for-men",
+      "priorSelling": 3060,
+      "priorRegular": 3599,
+      "proposedSelling": 3799,
+      "proposedRegular": 4499
+    },
+    {
+      "id": "hawas",
+      "priorSelling": 3060,
+      "priorRegular": 3599,
+      "proposedSelling": 3799,
+      "proposedRegular": 4499
+    },
+    {
+      "id": "elan",
+      "priorSelling": 2970,
+      "priorRegular": 3499,
+      "proposedSelling": 3999,
+      "proposedRegular": 4799
+    },
+    {
+      "id": "9pm",
+      "priorSelling": 2970,
+      "priorRegular": 3499,
+      "proposedSelling": 3499,
+      "proposedRegular": 4199
+    },
+    {
+      "id": "sigar",
+      "priorSelling": 2970,
+      "priorRegular": 3499,
+      "proposedSelling": 3499,
+      "proposedRegular": 4199
+    },
+    {
+      "id": "wanted",
+      "priorSelling": 2890,
+      "priorRegular": 3399,
+      "proposedSelling": 3299,
+      "proposedRegular": 3899
+    },
+    {
+      "id": "pink-flora",
+      "priorSelling": 2890,
+      "priorRegular": 3399,
+      "proposedSelling": 3299,
+      "proposedRegular": 3899
+    },
+    {
+      "id": "florisse",
+      "priorSelling": 2970,
+      "priorRegular": 3499,
+      "proposedSelling": 3999,
+      "proposedRegular": 4799
+    },
+    {
+      "id": "miss-desire",
+      "priorSelling": 2800,
+      "priorRegular": 3299,
+      "proposedSelling": 3299,
+      "proposedRegular": 3899
+    },
+    {
+      "id": "beckham-07",
+      "priorSelling": 2720,
+      "priorRegular": 3199,
+      "proposedSelling": 2999,
+      "proposedRegular": 3599
+    },
+    {
+      "id": "cool-water-99",
+      "priorSelling": 2799,
+      "priorRegular": 3299,
+      "proposedSelling": 2999,
+      "proposedRegular": 3599
+    }
+  ]
+}

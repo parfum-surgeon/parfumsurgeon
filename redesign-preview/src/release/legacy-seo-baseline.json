@@ -1,0 +1,727 @@
+{
+  "source": "GitHub production main d570d9eddab323dd5b27659603a9a714dc92af8d",
+  "urls_in_sitemap": 51,
+  "matched_legacy_files": 51,
+  "pages": [
+    {
+      "url": "https://parfumsurgeon.store/",
+      "file": "index.html",
+      "title": "Parfum Surgeon | Luxury Long-Lasting Perfumes in Pakistan",
+      "description": "Parfum Surgeon, a fragrance house in Lahore: ten signature parfums for men and women, 12+ hour longevity, 5ml Discovery Sets from PKR 699. Cash on Delivery across Pakistan.",
+      "keywords": "Parfum Surgeon, long lasting perfume Pakistan, best men perfume Pakistan, best women perfume Pakistan, best perfume under 3500 Pakistan, 50ml parfum, oud perfume Pakistan, perfume discovery set Pakistan, Cash on Delivery perfumes Lahore Karachi Islamabad",
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1",
+      "canonical": "https://parfumsurgeon.store/",
+      "schema_types": [
+        [
+          "Organization",
+          "Store"
+        ],
+        "WebSite",
+        "WebPage",
+        "ItemList",
+        "ItemList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-antidote",
+      "file": "pages/the-antidote.html",
+      "title": "THE ANTIDOTE 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE ANTIDOTE 50ml (Woody Amber) by Parfum Surgeon in Pakistan. A deep, resinous composition built for presence rather than noise. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-antidote",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-serum",
+      "file": "pages/the-serum.html",
+      "title": "THE SERUM 50ml Women's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE SERUM 50ml (Floral Fruity) by Parfum Surgeon in Pakistan. A luminous floral-fruity scent, light, feminine and effortlessly elegant. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-serum",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-compound",
+      "file": "pages/the-compound.html",
+      "title": "THE COMPOUND 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE COMPOUND 50ml (Sweet Oriental) by Parfum Surgeon in Pakistan. A sweet, addictive blend of vanilla and spice, built for the night. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-compound",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-formula",
+      "file": "pages/the-formula.html",
+      "title": "THE FORMULA 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE FORMULA 50ml (Fruity Spicy) by Parfum Surgeon in Pakistan. A sharp, fruity-spiced scent with unmistakable charisma. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-formula",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-panacea",
+      "file": "pages/the-panacea.html",
+      "title": "THE PANACEA 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE PANACEA 50ml (Fresh Spicy) by Parfum Surgeon in Pakistan. A powerful fresh-spicy composition with raw, modern energy. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-panacea",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-dosage",
+      "file": "pages/the-dosage.html",
+      "title": "THE DOSAGE 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE DOSAGE 50ml (Fresh Woody) by Parfum Surgeon in Pakistan. A crisp, energetic fresh-woody scent for the man always in motion. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-dosage",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-catalyst",
+      "file": "pages/the-catalyst.html",
+      "title": "THE CATALYST 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE CATALYST 50ml (Tobacco Leather) by Parfum Surgeon in Pakistan. A rich, tobacco-leather composition with old-world confidence. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-catalyst",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-elixir",
+      "file": "pages/the-elixir.html",
+      "title": "THE ELIXIR 50ml Unisex Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE ELIXIR 50ml (Aromatic Aquatic) by Parfum Surgeon in Pakistan. A crisp aquatic classic — clean, fresh and endlessly versatile. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-elixir",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-prescription",
+      "file": "pages/the-prescription.html",
+      "title": "THE PRESCRIPTION 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE PRESCRIPTION 50ml (Spicy Oriental) by Parfum Surgeon in Pakistan. A warm, spiced oriental designed to feel both familiar and commanding. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-prescription",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/the-remedy",
+      "file": "pages/the-remedy.html",
+      "title": "THE REMEDY 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy THE REMEDY 50ml (Spicy Woody) by Parfum Surgeon in Pakistan. A smooth, mysterious scent made for low light and long nights. 12+ hour lasting with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/the-remedy",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage",
+        "VideoObject"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/ad-tester-packs",
+      "file": "pages/ad-tester-packs.html",
+      "title": "5ml Perfume Discovery Sets & Tester Packs | Parfum Surgeon Pakistan",
+      "description": "Try Parfum Surgeon before buying a full bottle. Order our 5ml Discovery Sets (Pack of 3 at PKR 699 or Pack of 5 at PKR 999) with Cash on Delivery across Pakistan.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/ad-tester-packs",
+      "schema_types": [
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/best-perfumes-under-3500-pakistan",
+      "file": "pages/best-perfumes-under-3500-pakistan.html",
+      "title": "Best Perfumes Under PKR 3,500 in Pakistan | Parfum Surgeon",
+      "description": "Discover the best long-lasting 50ml perfumes under PKR 3,500 in Pakistan. Men's, women's & unisex parfums at PKR 3,499 with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/best-perfumes-under-3500-pakistan",
+      "schema_types": [
+        "FAQPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/mens-perfumes-pakistan",
+      "file": "pages/mens-perfumes-pakistan.html",
+      "title": "Best Men's Perfumes in Pakistan (50ml) | Long Lasting — Parfum Surgeon",
+      "description": "Shop long-lasting 50ml men's perfumes in Pakistan from Parfum Surgeon. Woody, amber, spicy & fresh scents at PKR 3,499 with nationwide Cash on Delivery.",
+      "keywords": "men perfume pakistan, best men perfume pakistan, long lasting perfume for men pakistan, woody oud perfume men lahore karachi islamabad",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/mens-perfumes-pakistan",
+      "schema_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/womens-perfumes-pakistan",
+      "file": "pages/womens-perfumes-pakistan.html",
+      "title": "Best Women's Perfumes in Pakistan (50ml) | Luxury Floral — Parfum Surgeon",
+      "description": "Explore luxury women's 50ml perfumes in Pakistan at Parfum Surgeon. Luminous floral-fruity & fresh-spicy scents like The Serum and the unisex The Elixir with Cash on Delivery.",
+      "keywords": "women perfume pakistan, ladies perfume pakistan, floral perfume lahore karachi islamabad, gift perfume for women pakistan",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/womens-perfumes-pakistan",
+      "schema_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/unisex-perfumes-pakistan",
+      "file": "pages/unisex-perfumes-pakistan.html",
+      "title": "Unisex Perfumes in Pakistan | Shared Luxury Scents — Parfum Surgeon",
+      "description": "Explore long-lasting 50ml unisex perfumes in Pakistan by Parfum Surgeon. Fresh aquatic, aromatic woody & velvety nocturnal blends with nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/unisex-perfumes-pakistan",
+      "schema_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/long-lasting-perfumes-pakistan",
+      "file": "pages/long-lasting-perfumes-pakistan.html",
+      "title": "Long Lasting Perfumes in Pakistan (12+ Hours) | 50ml — Parfum Surgeon",
+      "description": "Buy long-lasting 50ml perfumes in Pakistan that stay 10 to 12+ hours in warm weather. Explore Parfum Surgeon's signature collection with Cash on Delivery nationwide.",
+      "keywords": "long lasting perfume pakistan, best parfum pakistan, 50ml perfume online pakistan, perfume under 3500 pakistan",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/long-lasting-perfumes-pakistan",
+      "schema_types": [
+        "CollectionPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/fragrance-guide",
+      "file": "pages/fragrance-guide.html",
+      "title": "Fragrance Guide Pakistan | How to Choose & Wear Perfumes — Parfum Surgeon",
+      "description": "Learn how to choose a signature scent, understand woody, floral, fresh and amber fragrance families, and make your 50ml perfume last longer in Pakistani weather.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/fragrance-guide",
+      "schema_types": [
+        "Article",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/blog",
+      "file": "pages/blog.html",
+      "title": "The Journal: Fragrance Guides & Rituals | Parfum Surgeon",
+      "description": "The Parfum Surgeon Journal: considered guides to choosing a signature scent, perfume notes, concentrations, wearing fragrance in Pakistan's climate, weddings and gifting.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/blog",
+      "schema_types": [
+        "Blog",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/about",
+      "file": "pages/about.html",
+      "title": "The Maison: Our Story | Parfum Surgeon, Lahore",
+      "description": "Parfum Surgeon is a fragrance house in Lahore, Pakistan. Ten signature parfums composed with precision, built for our climate and presented in black and gold.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/about",
+      "schema_types": [
+        "AboutPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/delivery-info",
+      "file": "pages/delivery-info.html",
+      "title": "Delivery Information | Parfum Surgeon Pakistan",
+      "description": "Find delivery coverage, shipping charges and order delivery guidance for Parfum Surgeon customers across Pakistan.",
+      "keywords": "perfume delivery Pakistan, Parfum Surgeon shipping, nationwide perfume delivery, Lahore perfume delivery",
+      "robots": "index,follow",
+      "canonical": "https://parfumsurgeon.store/pages/delivery-info",
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/contact",
+      "file": "pages/contact.html",
+      "title": "Contact Parfum Surgeon | Perfume Orders & Support Pakistan",
+      "description": "Contact Parfum Surgeon for perfume enquiries, order support and delivery information. Reach our team in Lahore, Pakistan.",
+      "keywords": "contact Parfum Surgeon, perfume customer support Pakistan, perfume order help Lahore",
+      "robots": "index,follow",
+      "canonical": "https://parfumsurgeon.store/pages/contact",
+      "schema_types": [
+        "ContactPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/track-order",
+      "file": "pages/track-order.html",
+      "title": "Track Your Order | Parfum Surgeon Pakistan",
+      "description": "Track your Parfum Surgeon perfume order status in Pakistan using your order number and email or phone.",
+      "canonical": "https://parfumsurgeon.store/pages/track-order",
+      "schema_types": [],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/return-policy",
+      "file": "pages/return-policy.html",
+      "title": "Returns & Exchanges | Parfum Surgeon Pakistan",
+      "description": "Read the Parfum Surgeon returns and exchange policy before ordering. Find the steps and contact details for return requests.",
+      "keywords": "Parfum Surgeon returns, perfume exchange policy Pakistan, online perfume returns",
+      "robots": "index,follow",
+      "canonical": "https://parfumsurgeon.store/pages/return-policy",
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/privacy-policy",
+      "file": "pages/privacy-policy.html",
+      "title": "Privacy Policy | Parfum Surgeon Pakistan",
+      "description": "Read how Parfum Surgeon handles customer details, order information and website data when you shop online.",
+      "keywords": "Parfum Surgeon privacy policy, customer data privacy Pakistan, online store privacy",
+      "robots": "index,follow",
+      "canonical": "https://parfumsurgeon.store/pages/privacy-policy",
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/terms",
+      "file": "pages/terms.html",
+      "title": "Terms & Conditions | Parfum Surgeon Pakistan",
+      "description": "Review the terms and conditions for browsing, ordering and shopping with Parfum Surgeon in Pakistan.",
+      "keywords": "Parfum Surgeon terms, online perfume shopping terms Pakistan, store conditions",
+      "robots": "index,follow",
+      "canonical": "https://parfumsurgeon.store/pages/terms",
+      "schema_types": [
+        "WebPage",
+        "BreadcrumbList"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/journal/how-to-choose-a-signature-scent",
+      "file": "pages/journal/how-to-choose-a-signature-scent.html",
+      "title": "How to Choose a Signature Perfume: A Considered Guide | Parfum Surgeon",
+      "description": "A considered guide to finding your signature perfume: how to read fragrance families, test on skin, and choose a scent for climate, occasion and character.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/journal/how-to-choose-a-signature-scent",
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/journal/perfume-notes-explained",
+      "file": "pages/journal/perfume-notes-explained.html",
+      "title": "Perfume Notes Explained: Top, Heart and Base Notes | Parfum Surgeon",
+      "description": "What are top, heart and base notes? A clear explanation of the fragrance pyramid, how a perfume evolves on skin, and how to read notes before you buy.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/journal/perfume-notes-explained",
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/journal/how-to-make-perfume-last-longer",
+      "file": "pages/journal/how-to-make-perfume-last-longer.html",
+      "title": "How to Make Perfume Last Longer in Hot Weather (Pakistan) | Parfum Surgeon",
+      "description": "Practical ways to make perfume last longer in Pakistan's heat and humidity: where to apply, how to prepare skin, storage, concentration and the best notes for summer.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/journal/how-to-make-perfume-last-longer",
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/journal/best-perfumes-for-weddings-in-pakistan",
+      "file": "pages/journal/best-perfumes-for-weddings-in-pakistan.html",
+      "title": "Best Perfumes for Weddings in Pakistan: Mehndi, Baraat and Walima | Parfum Surgeon",
+      "description": "Choosing perfume for a Pakistani wedding: which scents suit the mehndi, baraat and walima, how much to apply, and our signatures for each function.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/journal/best-perfumes-for-weddings-in-pakistan",
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/journal/fragrance-families-explained",
+      "file": "pages/journal/fragrance-families-explained.html",
+      "title": "Fragrance Families Explained: Woody, Oriental, Fresh & Floral | Parfum Surgeon",
+      "description": "A guide to the main fragrance families (woody, amber or oriental, fresh, aquatic and floral) with the notes that define each and which suits you.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/journal/fragrance-families-explained",
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/journal/parfum-vs-eau-de-parfum",
+      "file": "pages/journal/parfum-vs-eau-de-parfum.html",
+      "title": "Parfum vs Eau de Parfum vs Eau de Toilette: Concentration Explained | Parfum Surgeon",
+      "description": "The difference between parfum, eau de parfum, eau de toilette and eau de cologne: oil concentration, longevity, projection and which to choose.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/journal/parfum-vs-eau-de-parfum",
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/journal/perfume-gifting-guide",
+      "file": "pages/journal/perfume-gifting-guide.html",
+      "title": "Perfume Gift Guide: How to Choose a Fragrance as a Gift | Parfum Surgeon",
+      "description": "How to choose perfume as a gift for him or her: reading their taste, safe choices, when to give a Discovery Set, and Parfum Surgeon gift ideas in Pakistan.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/journal/perfume-gifting-guide",
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/journal/how-to-layer-and-wear-perfume",
+      "file": "pages/journal/how-to-layer-and-wear-perfume.html",
+      "title": "How to Wear Perfume Properly: Application, Layering & Etiquette | Parfum Surgeon",
+      "description": "How to apply perfume properly: where to spray, how many sprays, layering scents, office etiquette and the small rituals that make fragrance last.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/journal/how-to-layer-and-wear-perfume",
+      "schema_types": [
+        "Article",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/perfume-price-in-pakistan",
+      "file": "pages/perfume-price-in-pakistan.html",
+      "title": "Perfume Price in Pakistan 2026: Long-Lasting 50ml Parfums | Parfum Surgeon",
+      "description": "Latest perfume prices in Pakistan: ten long-lasting 50ml parfums for men and women from PKR 2,590 (15% New Year Sale), 5ml testers from PKR 699. Cash on Delivery nationwide.",
+      "keywords": "perfume price in Pakistan, perfume prices Pakistan 2026, long lasting perfume price Pakistan, men perfume price Pakistan, women perfume price Pakistan, 50ml perfume price, perfume under 3500 Pakistan, perfume online Pakistan Cash on Delivery",
+      "robots": "index,follow,max-image-preview:large,max-snippet:-1",
+      "canonical": "https://parfumsurgeon.store/pages/perfume-price-in-pakistan",
+      "schema_types": [
+        "CollectionPage",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/markhor",
+      "file": "pages/markhor.html",
+      "title": "MARKHOR 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy MARKHOR 50ml (Royal Woody Oud) by Parfum Surgeon in Pakistan at PKR 3,999. A regal oud and leather composition crowned with Pakistani pride. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/markhor",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/shaheen",
+      "file": "pages/shaheen.html",
+      "title": "SHAHEEN 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy SHAHEEN 50ml (Imperial Oud Amber) by Parfum Surgeon in Pakistan at PKR 3,999. An imperial saffron, oud and amber signature inspired by soaring strength. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/shaheen",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/buraq",
+      "file": "pages/buraq.html",
+      "title": "BURAQ 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy BURAQ 50ml (Amber Oud Oriental) by Parfum Surgeon in Pakistan at PKR 3,799. A sculpted dark amber and smoked oud blend radiating warm intensity. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/buraq",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/vanilla-28",
+      "file": "pages/vanilla-28.html",
+      "title": "VANILLA 28 50ml Women's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy VANILLA 28 50ml (Gourmand Vanilla Amber) by Parfum Surgeon in Pakistan at PKR 3,799. A decadent velvet blend of creamy vanilla orchid, brown sugar and warm amber. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/vanilla-28",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/leader",
+      "file": "pages/leader.html",
+      "title": "LEADER 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy LEADER 50ml (Woody Amber Leather) by Parfum Surgeon in Pakistan at PKR 3,699. A commanding woody-amber composition crafted for effortless authority. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/leader",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/midnight-after-hours",
+      "file": "pages/midnight-after-hours.html",
+      "title": "MID NIGHT AFTER HOURS 50ml Unisex Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy MID NIGHT AFTER HOURS 50ml (Dark Oriental Woody) by Parfum Surgeon in Pakistan at PKR 3,699. A velvety nocturnal blend of warm spice, dark amber and smoked sandalwood. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/midnight-after-hours",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/office-for-men",
+      "file": "pages/office-for-men.html",
+      "title": "OFFICE FOR MEN 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy OFFICE FOR MEN 50ml (Woody Fresh Citrus) by Parfum Surgeon in Pakistan at PKR 3,599. A razor-sharp citrus, ambroxan and woody powerhouse built for all-day compliments. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/office-for-men",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/hawas",
+      "file": "pages/hawas.html",
+      "title": "HAWAS 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy HAWAS 50ml (Aquatic Citrus Amber) by Parfum Surgeon in Pakistan at PKR 3,599. An icy burst of zesty lemon, crisp apple and watery ambergris built for Pakistani heat. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/hawas",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/elan",
+      "file": "pages/elan.html",
+      "title": "ELAN 50ml Unisex Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy ELAN 50ml (Fresh Woody Aromatic) by Parfum Surgeon in Pakistan at PKR 3,499. A crystalline fresh-aromatic composition balancing sparkling citrus with smooth vetiver. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/elan",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/9pm",
+      "file": "pages/9pm.html",
+      "title": "9PM 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy 9PM 50ml (Sweet Oriental) by Parfum Surgeon in Pakistan at PKR 3,499. An addictive sweet-spicy swirl of crisp apple, cinnamon and warm vanilla built for after dark. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/9pm",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/sigar",
+      "file": "pages/sigar.html",
+      "title": "SIGAR 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy SIGAR 50ml (Tobacco Amber Woody) by Parfum Surgeon in Pakistan at PKR 3,499. A rich cured tobacco leaf and honeyed spice fragrance with timeless old-world warmth. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/sigar",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/wanted",
+      "file": "pages/wanted.html",
+      "title": "WANTED 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy WANTED 50ml (Spicy Woody) by Parfum Surgeon in Pakistan at PKR 3,399. A sharp, charismatic burst of lemon, ginger and warm cardamom over bold amberwood. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/wanted",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/pink-flora",
+      "file": "pages/pink-flora.html",
+      "title": "PINK FLORA 50ml Women's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy PINK FLORA 50ml (Luminous Floral Fruity) by Parfum Surgeon in Pakistan at PKR 3,399. A radiant bouquet of blooming magnolia, soft peony and sparkling mandarin. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/pink-flora",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/miss-desire",
+      "file": "pages/miss-desire.html",
+      "title": "MISS DESIRE 50ml Women's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy MISS DESIRE 50ml (Floral Powdery Musk) by Parfum Surgeon in Pakistan at PKR 3,299. A romantic blush of juicy pear, velvet rose petals and powdery white musk. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/miss-desire",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/beckham-07",
+      "file": "pages/beckham-07.html",
+      "title": "BECKHAM 07 50ml Men's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy BECKHAM 07 50ml (Fresh Aromatic Woody) by Parfum Surgeon in Pakistan at PKR 3,199. A crisp, clean aromatic-woody everyday scent with sporty refinement. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/beckham-07",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    },
+    {
+      "url": "https://parfumsurgeon.store/pages/florisse",
+      "file": "pages/florisse.html",
+      "title": "FLORISSE 50ml Women's Perfume in Pakistan | Parfum Surgeon",
+      "description": "Buy FLORISSE 50ml (Luminous Floral Fruity) by Parfum Surgeon in Pakistan at PKR 3,499. A radiant bouquet of blooming magnolia, soft peony and sparkling mandarin. Nationwide Cash on Delivery.",
+      "robots": "index,follow,max-image-preview:large",
+      "canonical": "https://parfumsurgeon.store/pages/florisse",
+      "schema_types": [
+        "Product",
+        "BreadcrumbList",
+        "FAQPage"
+      ],
+      "release_action": "retain existing URL, metadata intent and substantive content; update price and factual details only once verified"
+    }
+  ]
+}

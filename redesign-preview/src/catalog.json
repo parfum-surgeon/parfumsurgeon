@@ -3,7 +3,7 @@
     "id": "the-antidote",
     "name": "THE ANTIDOTE",
     "gender": "men",
-    "price": 3299,
+    "price": 4199,
     "compare": null,
     "size": "50ml",
     "short": "A deep, resinous composition built for presence rather than noise.",
@@ -17,13 +17,13 @@
       "Dark Woods"
     ],
     "impression": "Profondo",
-    "displayPrice": 2800
+    "displayPrice": 3499
   },
   {
     "id": "the-prescription",
     "name": "THE PRESCRIPTION",
     "gender": "men",
-    "price": 3299,
+    "price": 4199,
     "compare": null,
     "size": "50ml",
     "short": "A warm, spiced oriental designed to feel both familiar and commanding.",
@@ -37,13 +37,13 @@
       "Smooth Woods"
     ],
     "impression": "Janan Support",
-    "displayPrice": 2800
+    "displayPrice": 3499
   },
   {
     "id": "the-compound",
     "name": "THE COMPOUND",
     "gender": "men",
-    "price": 3249,
+    "price": 3899,
     "compare": null,
     "size": "50ml",
     "short": "A sweet, addictive blend of vanilla and spice, built for the night.",
@@ -57,13 +57,13 @@
       "Amber & Woods"
     ],
     "impression": "9PM",
-    "displayPrice": 2760
+    "displayPrice": 3299
   },
   {
     "id": "the-dosage",
     "name": "THE DOSAGE",
     "gender": "men",
-    "price": 3049,
+    "price": 3599,
     "compare": null,
     "size": "50ml",
     "short": "A crisp, energetic fresh-woody scent for the man always in motion.",
@@ -77,13 +77,13 @@
       "Soft Musk"
     ],
     "impression": "Dunhill Desire",
-    "displayPrice": 2590
+    "displayPrice": 2999
   },
   {
     "id": "the-catalyst",
     "name": "THE CATALYST",
     "gender": "men",
-    "price": 3499,
+    "price": 4399,
     "compare": null,
     "size": "50ml",
     "short": "A rich, tobacco-leather composition with old-world confidence.",
@@ -97,13 +97,13 @@
       "Smoked Woods"
     ],
     "impression": "Cigar",
-    "displayPrice": 2970
+    "displayPrice": 3699
   },
   {
     "id": "the-elixir",
     "name": "THE ELIXIR",
     "gender": "unisex",
-    "price": 3149,
+    "price": 3899,
     "compare": null,
     "size": "50ml",
     "short": "A crisp aquatic classic — clean, fresh and endlessly versatile.",
@@ -117,13 +117,13 @@
       "Woody Musk"
     ],
     "impression": "Cool Water",
-    "displayPrice": 2680
+    "displayPrice": 3299
   },
   {
     "id": "the-remedy",
     "name": "THE REMEDY",
     "gender": "men",
-    "price": 3099,
+    "price": 3599,
     "compare": null,
     "size": "50ml",
     "short": "A smooth, mysterious scent made for low light and long nights.",
@@ -137,13 +137,13 @@
       "Dark Musk"
     ],
     "impression": "Midnight",
-    "displayPrice": 2630
+    "displayPrice": 2999
   },
   {
     "id": "the-formula",
     "name": "THE FORMULA",
     "gender": "men",
-    "price": 3099,
+    "price": 3899,
     "compare": null,
     "size": "50ml",
     "short": "A sharp, fruity-spiced scent with unmistakable charisma.",
@@ -157,13 +157,13 @@
       "Woody Amber"
     ],
     "impression": "Wanted",
-    "displayPrice": 2630
+    "displayPrice": 3299
   },
   {
     "id": "the-panacea",
     "name": "THE PANACEA",
     "gender": "men",
-    "price": 3499,
+    "price": 4399,
     "compare": null,
     "size": "50ml",
     "short": "A powerful fresh-spicy composition with raw, modern energy.",
@@ -177,13 +177,13 @@
       "Clean Amber"
     ],
     "impression": "Sauvage",
-    "displayPrice": 2970
+    "displayPrice": 3699
   },
   {
     "id": "the-serum",
     "name": "THE SERUM",
     "gender": "women",
-    "price": 3199,
+    "price": 4199,
     "compare": null,
     "size": "50ml",
     "short": "A luminous floral-fruity scent, light, feminine and effortlessly elegant.",
@@ -197,13 +197,13 @@
       "Delicate Musk"
     ],
     "impression": "Bright Crystal",
-    "displayPrice": 2720
+    "displayPrice": 3499
   },
   {
     "id": "markhor",
     "name": "MARKHOR",
     "gender": "men",
-    "price": 3999,
+    "price": 5899,
     "compare": null,
     "size": "50ml",
     "short": "A regal oud and leather composition crowned with Pakistani pride.",
@@ -217,13 +217,13 @@
       "Ambergris"
     ],
     "impression": "Royal Oud Heritage",
-    "displayPrice": 3400
+    "displayPrice": 4999
   },
   {
     "id": "shaheen",
     "name": "SHAHEEN",
     "gender": "men",
-    "price": 3999,
+    "price": 5899,
     "compare": null,
     "size": "50ml",
     "short": "An imperial saffron, oud and amber signature inspired by soaring strength.",
@@ -237,13 +237,13 @@
       "Amber & Musk"
     ],
     "impression": "Imperial Oud Amber",
-    "displayPrice": 3400
+    "displayPrice": 4999
   },
   {
     "id": "buraq",
     "name": "BURAQ",
     "gender": "men",
-    "price": 3799,
+    "price": 5299,
     "compare": null,
     "size": "50ml",
     "short": "A sculpted dark amber and smoked oud blend radiating warm intensity.",
@@ -257,13 +257,13 @@
       "Golden Amber Resin"
     ],
     "impression": "Dark Amber Oud",
-    "displayPrice": 3230
+    "displayPrice": 4499
   },
   {
     "id": "vanilla-28",
     "name": "VANILLA 28",
     "gender": "women",
-    "price": 3799,
+    "price": 5299,
     "compare": null,
     "size": "50ml",
     "short": "A decadent velvet blend of creamy vanilla orchid, brown sugar and warm amber.",
@@ -277,13 +277,13 @@
       "Amber & Musk"
     ],
     "impression": "Vanilla 28",
-    "displayPrice": 3230
+    "displayPrice": 4499
   },
   {
     "id": "leader",
     "name": "LEADER",
     "gender": "men",
-    "price": 3699,
+    "price": 4799,
     "compare": null,
     "size": "50ml",
     "short": "A commanding woody-amber composition crafted for effortless authority.",
@@ -297,13 +297,13 @@
       "Amber, Leather & Woods"
     ],
     "impression": "Leader Amber",
-    "displayPrice": 3140
+    "displayPrice": 3999
   },
   {
     "id": "midnight-after-hours",
     "name": "MID NIGHT AFTER HOURS",
     "gender": "unisex",
-    "price": 3699,
+    "price": 4799,
     "compare": null,
     "size": "50ml",
     "short": "A velvety nocturnal blend of warm spice, dark amber and smoked sandalwood.",
@@ -317,13 +317,13 @@
       "Smoked Sandalwood & Musk"
     ],
     "impression": "Midnight After Hours",
-    "displayPrice": 3140
+    "displayPrice": 3999
   },
   {
     "id": "office-for-men",
     "name": "OFFICE FOR MEN",
     "gender": "men",
-    "price": 3599,
+    "price": 4499,
     "compare": null,
     "size": "50ml",
     "short": "A razor-sharp citrus, ambroxan and woody powerhouse built for all-day compliments.",
@@ -337,13 +337,13 @@
       "Cedarwood"
     ],
     "impression": "Office For Men",
-    "displayPrice": 3060
+    "displayPrice": 3799
   },
   {
     "id": "hawas",
     "name": "HAWAS",
     "gender": "men",
-    "price": 3599,
+    "price": 4499,
     "compare": null,
     "size": "50ml",
     "short": "An icy burst of zesty lemon, crisp apple and watery ambergris built for Pakistani heat.",
@@ -357,13 +357,13 @@
       "Ambergris & Musk"
     ],
     "impression": "Hawas Ice",
-    "displayPrice": 3060
+    "displayPrice": 3799
   },
   {
     "id": "elan",
     "name": "ELAN",
     "gender": "men",
-    "price": 3499,
+    "price": 4799,
     "compare": null,
     "size": "50ml",
     "short": "A crystalline fresh-aromatic composition balancing sparkling citrus with smooth vetiver.",
@@ -377,13 +377,13 @@
       "Vetiver & Musk"
     ],
     "impression": "Elan Signature",
-    "displayPrice": 2970
+    "displayPrice": 3999
   },
   {
     "id": "9pm",
     "name": "9PM",
     "gender": "men",
-    "price": 3499,
+    "price": 4199,
     "compare": null,
     "size": "50ml",
     "short": "An addictive sweet-spicy swirl of crisp apple, cinnamon and warm vanilla built for after dark.",
@@ -397,13 +397,13 @@
       "Vanilla & Tonka Bean"
     ],
     "impression": "9PM Evening",
-    "displayPrice": 2970
+    "displayPrice": 3499
   },
   {
     "id": "sigar",
     "name": "SIGAR",
     "gender": "men",
-    "price": 3499,
+    "price": 4199,
     "compare": null,
     "size": "50ml",
     "short": "A rich cured tobacco leaf and honeyed spice fragrance with timeless old-world warmth.",
@@ -417,13 +417,13 @@
       "Cedarwood & Vanilla"
     ],
     "impression": "Cigar Classic",
-    "displayPrice": 2970
+    "displayPrice": 3499
   },
   {
     "id": "wanted",
     "name": "WANTED",
     "gender": "men",
-    "price": 3399,
+    "price": 3899,
     "compare": null,
     "size": "50ml",
     "short": "A sharp, charismatic burst of lemon, ginger and warm cardamom over bold amberwood.",
@@ -437,13 +437,13 @@
       "Amberwood & Tonka"
     ],
     "impression": "Azzaro Wanted",
-    "displayPrice": 2890
+    "displayPrice": 3299
   },
   {
     "id": "pink-flora",
     "name": "PINK FLORA",
     "gender": "women",
-    "price": 3399,
+    "price": 3899,
     "compare": null,
     "size": "50ml",
     "short": "A radiant bouquet of blooming magnolia, soft peony and sparkling mandarin.",
@@ -457,13 +457,13 @@
       "Sandalwood & Musk"
     ],
     "impression": "Flora Gorgeous",
-    "displayPrice": 2890
+    "displayPrice": 3299
   },
   {
     "id": "florisse",
     "name": "FLORISSE",
     "gender": "women",
-    "price": 3499,
+    "price": 4799,
     "compare": null,
     "size": "50ml",
     "short": "Luminous yuzu, pomegranate and dewy pink peony in a sparkling feminine signature.",
@@ -477,13 +477,13 @@
       "Plant Amber, Mahogany & Musk"
     ],
     "impression": "Bright Crystal",
-    "displayPrice": 2970
+    "displayPrice": 3999
   },
   {
     "id": "miss-desire",
     "name": "MISS DESIRE",
     "gender": "women",
-    "price": 3299,
+    "price": 3899,
     "compare": null,
     "size": "50ml",
     "short": "A romantic blush of juicy pear, velvet rose petals and powdery white musk.",
@@ -497,13 +497,13 @@
       "White Musk"
     ],
     "impression": "Miss Desire Floral",
-    "displayPrice": 2800
+    "displayPrice": 3299
   },
   {
     "id": "beckham-07",
     "name": "BECKHAM 07",
     "gender": "men",
-    "price": 3199,
+    "price": 3599,
     "compare": null,
     "size": "50ml",
     "short": "A crisp, clean aromatic-woody everyday scent with sporty refinement.",
@@ -517,7 +517,27 @@
       "Cedarwood & White Amber"
     ],
     "impression": "Beckham Instinct / Classic",
-    "displayPrice": 2720
+    "displayPrice": 2999
+  },
+  {
+    "id": "cool-water-99",
+    "name": "COOL WATER 99",
+    "gender": "unisex",
+    "price": 3599,
+    "compare": null,
+    "size": "50ml",
+    "short": "A crisp aquatic signature with an effortlessly clean, refreshed character.",
+    "description": "Cool Water 99 is a fresh aquatic fragrance designed for everyday wear. Its clean, understated character evokes cool water and open air, with a smooth, refined finish. A versatile 50ml Eau de Parfum for your daily fragrance wardrobe.",
+    "personality": "Fresh, clean, energetic",
+    "occasions": "Daily wear, office, casual outings, warm weather",
+    "family": "Aromatic Aquatic",
+    "notes": [
+      "Aquatic freshness",
+      "Aromatic accord",
+      "Soft woody musk"
+    ],
+    "stock": 0,
+    "displayPrice": 2999
   },
   {
     "id": "tester-pack-3",
