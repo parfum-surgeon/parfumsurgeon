@@ -43,8 +43,8 @@ visualStyle.textContent=`
 .hero-slide-track{transition:transform .48s cubic-bezier(.22,.74,.22,1)}
 /* Full-width campaign photography, identical sizing to existing hero slides. */
 .wide-campaign-media .ps-signature-campaign picture,.wide-campaign-media .ps-signature-campaign img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
-main .product-card{border:1px solid #ddd9d1!important;border-radius:16px!important;overflow:hidden;box-shadow:0 3px 12px #221d1410!important;background:#fff}
-main .product-card>.card-img{border-radius:12px!important;width:calc(100% - 12px)!important;margin:6px 6px 0!important}
+main .product-card{border:1px solid #ddd9d1!important;border-radius:var(--ps-card-round-desktop,16px)!important;overflow:hidden;box-shadow:0 3px 12px #221d1410!important;background:#fff}
+main .product-card>.card-img{border-radius:var(--ps-design-inner-desktop,12px)!important;width:calc(100% - 12px)!important;margin:6px 6px 0!important}
 main .product-card>.card-info{padding-inline:clamp(8px,1vw,16px)!important;padding-bottom:10px}
 main .product-card .card-buy .btn{border-radius:7px}
 main .sale-item .sale-saving{top:14px!important;right:14px!important}
@@ -62,7 +62,7 @@ main .product-card .ps-card-tag{position:absolute;top:10px;left:10px;z-index:5;c
 .ps-glint::after{content:''!important;position:absolute;inset:0;z-index:4;pointer-events:none;background:linear-gradient(116deg,transparent 35%,#fff0 43%,#fffc 49%,#fff0 55%,transparent 65%);width:70%;transform:translate3d(-150%,0,0);opacity:0;animation:ps-diagonal-glint 6s ease-in-out infinite;animation-delay:var(--ps-delay,0s);animation-play-state:paused}
 .ps-glint.ps-glint-visible::after{animation-play-state:running}
 @keyframes ps-diagonal-glint{0%,66%{transform:translate3d(-150%,0,0);opacity:0}69%{opacity:.5}85%{transform:translate3d(170%,0,0);opacity:.65}90%,100%{transform:translate3d(170%,0,0);opacity:0}}
-@media(max-width:800px){main .product-card{border-radius:12px!important}main .product-card>.card-img{border-radius:9px!important;width:calc(100% - 8px)!important;margin:4px 4px 0!important}main .product-card .card-buy .btn{border-radius:5px}.ps-benefit-mark{width:23px;height:23px;font-size:16px}.ps-benefit-sub{font-size:8px;line-height:1.25}.benefits.ps-benefits{padding:7px 6px;gap:3px}.ps-benefit-title{font-size:9px;line-height:1.2}.sale-item .sale-saving{right:9px!important;top:9px!important}.sale-item .sale-saving span{display:none}main .product-card .ps-card-tag{top:5px;left:5px;padding:3px 4px;font-size:9px}.ps-campaign-marquee{min-height:28px}.ps-campaign-marquee span{font-size:10px}}
+@media(max-width:800px){main .product-card{border-radius:var(--ps-card-round-mobile,12px)!important}main .product-card>.card-img{border-radius:var(--ps-design-inner-mobile,9px)!important;width:calc(100% - 8px)!important;margin:4px 4px 0!important}main .product-card .card-buy .btn{border-radius:5px}.ps-benefit-mark{width:23px;height:23px;font-size:16px}.ps-benefit-sub{font-size:8px;line-height:1.25}.benefits.ps-benefits{padding:7px 6px;gap:3px}.ps-benefit-title{font-size:9px;line-height:1.2}.sale-item .sale-saving{right:9px!important;top:9px!important}.sale-item .sale-saving span{display:none}main .product-card .ps-card-tag{top:5px;left:5px;padding:3px 4px;font-size:9px}.ps-campaign-marquee{min-height:28px}.ps-campaign-marquee span{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.ps-campaign-marquee .ps-marquee{animation:none;transform:none}.hero-slide-track{transition:none!important}.ps-glint::after{animation:none!important;opacity:0}}
 `;document.head.append(visualStyle);
 const campaignHero=$('.wide-campaign'),campaignSale=$('#new-year-sale');
@@ -95,11 +95,12 @@ if(homeCarousel){
   $$('[data-hero-index]',host).forEach((b,i)=>{b.dataset.heroIndex=String(i);b.setAttribute('aria-label','Campaign '+(i+1));b.setAttribute('aria-pressed',String(i===0))});
  }
 }
+let layoutBadgeSettings={};
 const shineObserver=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>entries.forEach(e=>e.target.classList.toggle('ps-glint-visible',e.isIntersecting)),{threshold:.15}):null;
 function decorateStorefront(){
  for(const card of $$('.product-card')){
   const img=$('.card-img',card);if(!img||$('.ps-card-tag',img))continue;
-  const id=card.dataset.id||'',gender=card.dataset.gender||data[id]?.gender,tag=id.startsWith('tester-')?'DISCOVERY SET':['elan','beckham-07','9pm','buraq'].includes(id)?'SIGNATURE EDIT':gender==='women'?'FOR HER':gender==='unisex'?'UNISEX':'50 ML PARFUM';
+  const id=card.dataset.id||'',gender=card.dataset.gender||data[id]?.gender,tagKey=id.startsWith('tester-')?'discovery':['elan','beckham-07','9pm','buraq'].includes(id)?'signature':gender==='women'?'women':gender==='unisex'?'unisex':'men',tag=layoutBadgeSettings[tagKey]||({discovery:'DISCOVERY SET',signature:'SIGNATURE EDIT',women:'FOR HER',unisex:'UNISEX',men:'50 ML PARFUM'})[tagKey];
   const badge=document.createElement('span');badge.className='ps-card-tag';badge.textContent=tag;img.append(badge);
  }
  if(homeCarousel)for(const el of $$('main .card-img,main .mood-image,main .note-image-link'))if(!el.classList.contains('ps-glint')){el.classList.add('ps-glint');el.style.setProperty('--ps-delay',String(Math.random()*-4)+'s');shineObserver?.observe(el)}
@@ -114,7 +115,7 @@ if(heroCarousel){
  const motion=window.matchMedia('(prefers-reduced-motion: reduce)'),n=dots.length;
  let index=0,timer=null,manual=motion.matches,visible=true,hover=false,focus=false,animating=false;
  function controls(){const active=index%n;dots.forEach((dot,i)=>dot.setAttribute('aria-pressed',String(i===active)));slides.forEach((slide,i)=>slide.setAttribute('aria-hidden',String(i!==active)));pause.textContent=manual?'Play':'Pause';pause.setAttribute('aria-pressed',String(manual))}
- function restart(){clearInterval(timer);if(!manual&&!hover&&!focus&&visible&&!document.hidden)timer=setInterval(()=>move(index+1),3200)}
+ function restart(){clearInterval(timer);if(!manual&&!hover&&!focus&&visible&&!document.hidden)timer=setInterval(()=>move(index+1),Number(host.dataset.psInterval)||3200)}
  function move(target){if(animating||target===index)return;index=Math.max(0,Math.min(n,target));animating=!motion.matches;track.style.transform=`translate3d(-${100*index}%,0,0)`;controls();if(motion.matches&&index===n){index=0;track.style.transform='translate3d(0,0,0)';controls()}restart()}
  track.addEventListener('transitionend',e=>{if(e.propertyName!=='transform')return;animating=false;if(index===n){track.style.transition='none';index=0;track.style.transform='translate3d(0,0,0)';void track.offsetWidth;track.style.transition='';controls()}});
  // Avoid lockups if the browser suppresses transitions.
@@ -125,7 +126,7 @@ if(heroCarousel){
  pause.addEventListener('click',()=>{manual=!manual;controls();restart()});
  host.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){hover=true;restart()}});host.addEventListener('pointerleave',()=>{hover=false;restart()});
  host.addEventListener('focusin',()=>{focus=true;restart()});host.addEventListener('focusout',e=>{if(!host.contains(e.relatedTarget)){focus=false;restart()}});
- document.addEventListener('visibilitychange',restart);motion.addEventListener('change',()=>{manual=motion.matches;controls();restart()});
+ host.addEventListener('ps-layout-change',restart);document.addEventListener('visibilitychange',restart);motion.addEventListener('change',()=>{manual=motion.matches;controls();restart()});
  if('IntersectionObserver' in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;restart()},{threshold:.15}).observe(host);
  let touchX=0;heroCarousel.addEventListener('touchstart',e=>touchX=e.changedTouches[0].clientX,{passive:true});heroCarousel.addEventListener('touchend',e=>{const delta=e.changedTouches[0].clientX-touchX;if(Math.abs(delta)>55)move(delta<0?index+1:(index+n-1)%n)},{passive:true});
  controls();restart();
@@ -182,6 +183,45 @@ let website={},productSettings={},dealSettings={};try{
  for(const set of window.PS_SETS||[]){const d=dealSettings[set.id]||{},sum=set.items.reduce((n,id)=>n+data[id].price,0);$$('[data-set-id]').filter(el=>el.dataset.setId===set.id).forEach(el=>{replaceText('h3 a,h1',d.name,el);replaceText('.eyebrow',d.sub,el);replaceText('.set-detail-copy > p:nth-of-type(2)',d.description,el);const price=$('.price',el);if(price&&set.items.some(id=>Number.isFinite(productSettings[id]?.displayPrice))){const reg=set.items.reduce((n,id)=>n+Number(productSettings[id]?.compare||data[id].price),0);price.innerHTML=priceMarkup(sum,reg)};const list=$('.gift-names',el);if(list)list.textContent=set.items.map(id=>data[id].name).join(' + ');$$('.set-includes a',el).forEach((a,i)=>{const item=data[set.items[i]];if(item){$('strong',a).textContent=item.name;a.lastElementChild.textContent=money(item.price)}})})}
  const family=$('#family-filter');if(family){const options=new Set($$('.product-card').map(c=>c.dataset.family));for(const x of options)if(x&&![...family.options].some(o=>o.value===x))family.add(new Option(x,x))}
 }catch(e){console.warn('Local merchandising settings unavailable',e)}
+
+// Authenticated control-center design settings; validated configuration only, never arbitrary HTML.
+function applyStoreDesign(config){
+ if(!config||typeof config!=='object')return;
+ const clamp=(v,min,max,fallback)=>v!==''&&v!==null&&v!==undefined&&Number.isFinite(Number(v))?Math.max(min,Math.min(max,Number(v))):fallback;
+ const root=document.documentElement,style=root.style;
+ for(const [mode,def] of [['desktop',20],['mobile',15]]){
+  const r=clamp(config[mode+'Radius'],0,32,def);
+  style.setProperty('--ps-design-round-'+mode,r+'px');style.setProperty('--ps-design-inner-'+mode,Math.max(0,r-6)+'px');style.setProperty('--ps-design-control-'+mode,Math.max(0,r-10)+'px');
+  style.setProperty('--ps-card-round-'+mode,Math.max(0,r-4)+'px');
+ }
+ style.setProperty('--ps-mobile-gutter',clamp(config.mobileGutter,10,26,14)+'px');
+ style.setProperty('--ps-desktop-gutter',clamp(config.desktopGutter,22,72,48)+'px');
+ const text=(el,v)=>{if(el&&typeof v==='string'&&v.trim())el.textContent=v.trim().slice(0,400)};
+ const url=v=>typeof v==='string'&&store.safeUrl(v)?v:null;
+ if(config.badgeLabels&&typeof config.badgeLabels==='object'){layoutBadgeSettings=Object.fromEntries(Object.entries(config.badgeLabels).filter(([,v])=>typeof v==='string'&&v.trim()).map(([k,v])=>[k,v.slice(0,30)]));for(const badge of $$('.ps-card-tag'))badge.remove();decorateStorefront()}if(config.badges===false)root.classList.add('ps-hide-badges');
+ const pageMap={testers:'.brand-page-testers',deals:'.brand-page-deals',gifts:'.brand-page-gifts',story:'.brand-page-story',tracking:'.brand-page-tracking',journal:'.brand-page-journal',notes:'.brand-page-notes'};
+ for(const [key,sel] of Object.entries(pageMap)){const page=$(sel),v=config.pages?.[key];if(page&&v){text($('h1',page),v.title);text($('.brand-page-copy > p:not(.eyebrow)',page),v.text);const desktop=url(v.desktop),mobile=url(v.mobile),img=$('.brand-page-media img',page);if(img&&(desktop||mobile)){const picture=img.closest('picture');if(desktop)img.src=desktop;else if(mobile&&!picture)img.src=mobile;if(picture&&mobile){let source=$('source[media]',picture);if(!source){source=document.createElement('source');source.media='(max-width: 800px)';picture.prepend(source)}source.srcset=mobile}img.removeAttribute('width');img.removeAttribute('height')}}}
+ const collection=routePath.match(/^\/collections\/(all|men|women|unisex|discovery)$/)?.[1];if(collection){const v=config.pages?.['collection_'+collection];if(v){text($('.collection-title h1'),v.title);text($('.collection-title p'),v.text)}}
+ if(!$('.ps-duo-feature'))return;
+ const main=$('main'),children=[...main.children],simple=children.filter(e=>e.matches('.shell.section:not([id]):not(.mood-section):not(.home-journal):not(.guide-strip)'));
+ const map={hero:$('.wide-campaign'),ticker:$('.ps-campaign-marquee'),sale:$('#new-year-sale'),benefits:$('.benefits'),featured:$('#featured-picks'),collections:simple[0],duo:$('.ps-duo-feature'),pairings:simple[1],discovery:simple[2],notes:$('#notes-library'),mood:$('.mood-section'),journal:$('.home-journal'),guide:$('.guide-strip')};
+ if(Array.isArray(config.order)){const order=[...new Set([...config.order,...Object.keys(map)])];for(const key of order){const element=map[key];if(element?.parentElement===main)main.append(element)}}
+ if(Array.isArray(config.hidden)){for(const key of Object.keys(map)){const element=map[key];if(element&&key!=='hero')element.toggleAttribute('data-ps-layout-hidden',config.hidden.includes(key))}}
+ for(const [key,value] of Object.entries(config.headings||{}))if(map[key])text($('h2',map[key]),value);
+ text($('.wide-campaign-copy h1'),config.heroTitle);text($('.wide-campaign-copy p'),config.heroText);
+ if(map.ticker&&typeof config.ticker==='string'&&config.ticker.trim()){const lines=config.ticker.split('|').map(s=>s.trim()).filter(Boolean).slice(0,12);if(lines.length){for(const group of $$('.ps-marquee-group',map.ticker)){group.replaceChildren(...lines.map(s=>{const span=document.createElement('span');span.textContent=s.slice(0,80);return span}))}}}
+ if(map.hero){map.hero.dataset.psInterval=String(clamp(config.heroSeconds,2,10,3.2)*1000);map.hero.dispatchEvent(new Event('ps-layout-change'))}
+ const slides=$$('[data-hero-slide]',map.hero||document),banners=Array.isArray(config.banners)?config.banners:[];
+ // Replace only configured slides, including the loop clone; original assets remain intact.
+ slides.forEach((slide,i)=>{const index=i===slides.length-1?0:i,b=banners[index];if(!b)return;const desktop=url(b.desktop),mobile=url(b.mobile);if(!desktop&&!mobile)return;const image=desktop||mobile;let picture=$('picture',slide);if(!picture){picture=document.createElement('picture');slide.replaceChildren(picture)}picture.replaceChildren();if(mobile){const source=document.createElement('source');source.media='(max-width: 800px)';source.srcset=mobile;picture.append(source)}const img=document.createElement('img');img.src=image;img.alt=String(b.alt||'Parfum Surgeon fragrance campaign').slice(0,150);img.loading=index===0?'eager':'lazy';img.decoding='async';if(index===0)img.fetchPriority='high';picture.append(img)});
+ if(Array.isArray(config.benefits)&&map.benefits){$$('div',map.benefits).forEach((el,i)=>{const item=config.benefits[i];if(item){text($('.ps-benefit-title',el),item.label);let sub=$('.ps-benefit-sub',el);if(typeof item.sub==='string'){if(!sub){sub=document.createElement('small');sub.className='ps-benefit-sub';el.append(sub)}sub.textContent=item.sub.slice(0,90)}}})}
+ if(typeof config.shine==='boolean'&&!config.shine)root.classList.add('ps-disable-shine');
+ if(config.celebration===false){for(const host of $$('.festival-host'))host.classList.add('ps-disable-festival')}
+ const duo=$$('.ps-duo-card'),defaults=['elan','florisse'];
+ for(let i=0;i<duo.length;i++){const v=config.duo?.[i];if(!v)continue;const c=duo[i],id=typeof v.product==='string'&&/^[a-z0-9-]+$/.test(v.product)&&data[v.product]?v.product:defaults[i],p=data[id];if(p&&id!==defaults[i]){text($('h3',c),p.name);text($('.ps-duo-kicker',c),[productSettings[id]?.family||p.family,p.size].filter(Boolean).join(' · '));const src=url(v.image)||url(onlineMedia[id]?.[1]?.url)||url(p.hover)||url(p.image),img=$('img',c);if(img&&src){img.src=src;img.alt=p.name+' — Parfum Surgeon';img.removeAttribute('width');img.removeAttribute('height')}const href=p.legacy?'/product.html?id='+encodeURIComponent(id):'/products/'+encodeURIComponent(id)+'.html';for(const a of $$('a',c))a.href=href;text($('.btn',c),'Discover '+p.name)}else{const img=$('img',c),src=url(v.image);if(img&&src){img.src=src;img.removeAttribute('width');img.removeAttribute('height')}}text($('.ps-duo-line',c),v.line);text($('.ps-duo-notes',c),v.notes)}
+}
+if(live&&backendReady)try{applyStoreDesign(onlineSettings.redesign_layout)}catch(e){console.warn('Store design settings could not be applied',e)};
+
 /* Private merchandising drafts: never mutate production data. */
 let hiddenPreview=new Set(),previewCoupons=[],appliedCoupon=null;
 if(!live||backendReady){try{
