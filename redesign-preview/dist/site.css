@@ -978,3 +978,18 @@ main .product-card > .card-img > .lifestyle{opacity:0!important;z-index:1}
 .product-answers-list summary{font-weight:500;cursor:pointer;padding:4px 0}
 .product-answers-list details p{margin:10px 0 4px}
 @media(max-width:800px){.product-answers-inner{grid-template-columns:1fr;gap:12px}}
+
+/* 2027 editorial polish: isolated from catalogue and product-gallery sizing. */
+.mood-grid{gap:clamp(12px,2vw,26px)}
+.mood-tile{aspect-ratio:auto;display:flex;flex-direction:column;min-width:0;background:#fff;border:1px solid #e4ded3;overflow:visible}
+.mood-image{display:block;aspect-ratio:3/4;overflow:hidden;background:#eee8dd}
+.mood-tile .mood-image img{display:block;width:100%;height:100%;object-fit:contain;object-position:center}
+.mood-tile span{position:static;display:flex;align-items:center;justify-content:center;flex:1;min-height:64px;padding:16px 10px;background:#fff;color:#24211c;letter-spacing:.085em;line-height:1.45;font-weight:500;text-wrap:balance;overflow-wrap:anywhere}
+.mood-tile:hover span{background:#f4efe6;color:#755a2c}
+.note-image-link,.notes-full-grid .note-image-link{aspect-ratio:1}
+.note-image-link img{object-fit:contain}
+.section-head>div,.flagship-copy,.card-info,.gift-card,.note-tile-copy,.brand-page-copy,.journal-card-copy,.product-answers-inner>div{min-width:0}
+:where(h1,h2,h3,p,summary,.card-family,.card-meta,.gift-names,.note-product-links a){overflow-wrap:break-word}
+.card-buy .btn,.gift-card .btn,.wide-hero-actions .btn{white-space:normal;text-align:center;line-height:1.35;min-width:0}
+@media(max-width:800px){.wide-campaign-media{aspect-ratio:5/4}.wide-campaign-media img{object-fit:contain;object-position:center!important}.mood-tile span{min-height:60px;padding:12px 8px;font-size:.8rem}.mood-grid{gap:12px}}
+@media(max-width:360px){.mood-tile span{font-size:.72rem;letter-spacing:.045em}.card-buy .btn{padding-inline:6px}}

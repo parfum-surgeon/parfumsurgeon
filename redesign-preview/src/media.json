@@ -1,11 +1,11 @@
 {
   "hero": {
-    "poster": "/assets/signature-window-campaign.webp",
-    "mobilePoster": "/assets/signature-window-campaign.webp",
+    "poster": "/assets/signature-trio-2027.webp",
+    "mobilePoster": "/assets/signature-trio-mobile-2027.webp",
     "video": "/assets/films/brand-hero.mp4",
     "mobileVideo": "/assets/films/brand-hero-mobile.mp4",
-    "alt": "ELAN and The Antidote in warm natural window light, with original Parfum Surgeon box",
-    "poster4k": "/assets/signature-window-campaign.webp",
+    "alt": "Leader, Florisse and Cool Water 99 signature fragrances in natural window light",
+    "poster4k": "/assets/signature-trio-2027.webp",
     "kind": "photo-motion"
   },
   "products": {
