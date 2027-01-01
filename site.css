@@ -1040,3 +1040,44 @@ main .product-card > .card-img > .lifestyle{opacity:0!important;z-index:1}
 .festival-paused .festive-pop::after{animation-play-state:paused!important}
 @media(max-width:800px){.prestige-header .bag-link::before{width:1.1em;margin-right:.28em}.festive-pop{scale:.77}.festive-pop i{height:14px}.festival-scene{background:radial-gradient(ellipse at 85% 18%,#d9aa5c26,transparent 48%)}}
 @media(prefers-reduced-motion:reduce){.festive-pop::after{animation:none!important;opacity:0}.festival-scene *{animation:none!important}}
+
+/* PARFUM SURGEON — soft-corner design system, across storefront templates. */
+:root{--ps-round:20px;--ps-round-inner:13px;--ps-round-control:10px}
+main :is(.product-card,.set-card,.gift-card,.collection,.mood-tile,.note-tile,.journal-card,.journal-draft-card,.journal-related,.customer-review,.review-form,.order-summary,.track-card,.track-details,.track-timeline,.policy,.checkout-form,.bag-line,.product-answers,.brand-principles>div,.empty-state,.empty-search,.preview-coupon,.payment-hint,.gift-reveal-section,.featured-pairings,.set-detail,.brand-story,.gift-intro,.pdp-editorial){border-radius:var(--ps-round)}
+main :is(.product-card,.set-card,.gift-card,.collection,.mood-tile,.journal-card,.journal-draft-card){overflow:hidden}
+main :is(.card-img,.gift-image,.mood-image,.note-image-link,.gallery-thumb,.gallery-item,.stage,.set-detail-photo,.brand-story-image,.brand-page-media,.flagship-media,.gift-reveal-scene,.journal-article-hero,.tester-hero,.campaign-film,.hero-media,.bundle-collage){border-radius:var(--ps-round-inner)}
+main :is(.card-img,.gift-image,.mood-image,.note-image-link,.gallery-thumb,.brand-page-media,.hero-media,.journal-article-hero){overflow:hidden}
+main :is(img:not([class*="icon"]),video){border-radius:var(--ps-round-inner)}
+main :is(.wide-campaign,.hero,.brand-page-hero,.pdp-editorial,.sale-section,.brand-track-hero,.gift-reveal-section,.editorial-bleed){border-radius:var(--ps-round)}
+main :is(.wide-campaign,.brand-page-hero,.hero,.pdp-editorial,.sale-section){overflow:hidden}
+main :is(.btn,.ghost-btn,.light-btn,.clear-filters,.set-add,.pdp-buy-now,.notes-toggle,.filter-fields input,.filter-fields select,.checkout-form input,.checkout-form select,.checkout-form textarea,.review-form input,.review-form textarea,.pay-choice,.scent-option,.size-pill,.qty,.gallery-controls button,.carousel-controls button,.track-card input,.track-card button,.preview-coupon input,.preview-coupon button),footer :is(input,button,.btn){border-radius:var(--ps-round-control)!important}
+main :is(.filter-pills,.filterbar,.notes-panel,.accordions,.track-facts,.order-status,.quick-facts,.ps-takeaways,.sale-offer-pills span,.sale-saving,.ps-card-tag,.stage-tag,.toast){border-radius:var(--ps-round-control)!important}
+main .product-card .card-buy .btn{border-radius:var(--ps-round-control)!important}
+main .journal-related :is(a,h2){min-width:0;white-space:normal;overflow-wrap:anywhere}
+/* The homepage edit replaces the tall, full-width single-product spread with an alternating duo. */
+main .flagship-feature.ps-duo-feature{display:block;background:transparent;padding:clamp(24px,3.5vw,48px) clamp(16px,4vw,60px);max-width:1460px;margin:0 auto;min-height:0}
+.ps-duo-heading{text-align:center;margin:0 0 clamp(16px,2vw,25px)}
+.ps-duo-heading .eyebrow{display:block;margin:0 0 8px}
+.ps-duo-heading h2{font:400 clamp(24px,2.7vw,43px)/1.14 var(--serif,Georgia,serif);margin:0;letter-spacing:-.025em;text-wrap:balance}
+.ps-duo-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(12px,1.6vw,23px)}
+.ps-duo-card{display:grid;grid-template-columns:minmax(0,.94fr) minmax(0,1.06fr);align-items:center;min-width:0;padding:clamp(8px,1vw,14px);gap:clamp(12px,1.45vw,22px);border:1px solid #bfa98142;border-radius:24px;box-shadow:0 7px 25px #3022190c;overflow:hidden}
+.ps-duo-elan{background:linear-gradient(135deg,#1a2736,#263a48);color:#fff8ec}
+.ps-duo-florisse{background:linear-gradient(135deg,#faefef,#e8dce9);color:#402539;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr)}
+.ps-duo-florisse .ps-duo-photo{grid-column:2;grid-row:1}
+.ps-duo-florisse .ps-duo-copy{grid-column:1;grid-row:1;padding-left:clamp(3px,1vw,12px)}
+.ps-duo-photo{display:block;min-width:0;background:#e8e1d8;border-radius:18px;overflow:hidden;aspect-ratio:4/5;max-height:300px}
+.ps-duo-photo img{display:block;width:100%;height:100%;object-fit:contain;object-position:center;border-radius:inherit;transition:transform .35s ease}
+.ps-duo-copy{min-width:0;overflow-wrap:anywhere;padding:12px 2px}
+.ps-duo-kicker{display:block;color:#dcc296;font-size:clamp(9px,.86vw,12px);font-weight:600;text-transform:uppercase;letter-spacing:.09em;line-height:1.4}
+.ps-duo-florisse .ps-duo-kicker{color:#795967}
+.ps-duo-copy h3{font:400 clamp(26px,3vw,47px)/1.04 var(--serif,Georgia,serif);letter-spacing:-.02em;margin:12px 0 6px;color:inherit}
+.ps-duo-copy .ps-duo-line{font:400 clamp(15px,1.5vw,23px)/1.25 var(--serif,Georgia,serif);margin:0 0 14px;color:inherit}
+.ps-duo-copy .ps-duo-notes{font-size:clamp(10px,1vw,13px);line-height:1.5;margin:0 0 18px;color:#eadcca}
+.ps-duo-florisse .ps-duo-notes{color:#6a4e62}
+.ps-duo-copy .btn{display:inline-flex;align-items:center;justify-content:space-between;gap:8px;min-width:0;max-width:100%;white-space:normal;text-align:center;line-height:1.3;padding:11px 13px;font-size:clamp(10px,.9vw,12px);letter-spacing:.035em;background:#f9ecd5;color:#162432;border:1px solid #f9ecd5;border-radius:12px!important}
+.ps-duo-florisse .btn{background:#402539;color:#fffafa;border-color:#402539}
+.ps-duo-copy .btn:hover{filter:brightness(.93)}
+@media(hover:hover) and (pointer:fine){.ps-duo-photo:hover img{transform:scale(1.025)}}
+@media(max-width:1000px){.ps-duo-grid{grid-template-columns:minmax(0,1fr)}.ps-duo-card{max-width:700px;width:100%;margin:auto}.ps-duo-photo{max-height:265px}.ps-duo-copy h3{font-size:clamp(28px,5vw,42px)}}
+@media(max-width:600px){:root{--ps-round:15px;--ps-round-inner:10px;--ps-round-control:8px}main .flagship-feature.ps-duo-feature{padding:26px 12px}.ps-duo-card{padding:8px;gap:11px;border-radius:18px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.ps-duo-florisse{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}.ps-duo-photo{border-radius:13px;max-height:220px}.ps-duo-copy{padding:6px 0}.ps-duo-florisse .ps-duo-copy{padding-left:3px}.ps-duo-copy h3{font-size:clamp(21px,6.1vw,32px);margin:8px 0 4px}.ps-duo-copy .ps-duo-line{font-size:16px;margin-bottom:8px}.ps-duo-copy .ps-duo-notes{margin-bottom:10px;font-size:11px}.ps-duo-copy .btn{font-size:10px;padding:10px 9px;min-height:44px}.ps-duo-kicker{font-size:9px}}
+@media(prefers-reduced-motion:reduce){.ps-duo-photo img{transition:none!important;transform:none!important}}
