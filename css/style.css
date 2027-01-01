@@ -2251,3 +2251,13 @@ body:not(.admin-body) :is(main h1,main h2,main h3,main p,main li,main a,main lab
  body:not(.admin-body) main :is(.pdp-price-row,.pdp-buy-controls,.pdp-meta-list,.payment-options){min-width:0;max-width:100%;flex-wrap:wrap}
  body:not(.admin-body) main :is(.product-card,.pdp-notes-box,.pdp-delivery-box,.form-card,.summary-card,.journal-card,.ad-card){padding-inline:clamp(10px,3vw,16px);overflow-wrap:anywhere}
 }
+@media(max-width:800px){
+ .ad-header{grid-template-columns:minmax(0,1fr) auto!important;gap:8px!important;padding-inline:max(12px,env(safe-area-inset-left))!important;min-width:0}
+ .ad-header>a:first-child,.site-header .header-inner>.brand-logo{min-width:0;max-width:100%;overflow-wrap:anywhere}
+ .ad-header .brand-wordmark,.site-header .brand-logo .brand-wordmark{white-space:normal!important;letter-spacing:.12em!important;font-size:clamp(10px,3.3vw,14px)!important;line-height:1.45;display:block}
+ .ad-header .ad-btn-primary{min-width:0;max-width:100%;padding:8px 10px!important;white-space:normal;line-height:1.25;min-height:44px!important;border-radius:9px}
+ .site-header .header-inner:has(>.brand-logo){grid-template-columns:minmax(0,1fr) auto;gap:10px;padding-inline:12px}
+ .site-header .header-inner:has(>.brand-logo)>.brand-logo{grid-column:1;grid-row:1}
+ .site-header .header-inner:has(>.brand-logo)>.btn{grid-column:2;grid-row:1;white-space:nowrap;min-width:max-content;padding:8px 12px!important;min-height:44px}
+ .site-header .header-inner:has(>.brand-logo)>.main-nav{display:none}
+}
