@@ -1081,3 +1081,45 @@ main .flagship-feature.ps-duo-feature{display:block;background:transparent;paddi
 @media(max-width:1000px){.ps-duo-grid{grid-template-columns:minmax(0,1fr)}.ps-duo-card{max-width:700px;width:100%;margin:auto}.ps-duo-photo{max-height:265px}.ps-duo-copy h3{font-size:clamp(28px,5vw,42px)}}
 @media(max-width:600px){:root{--ps-round:15px;--ps-round-inner:10px;--ps-round-control:8px}main .flagship-feature.ps-duo-feature{padding:26px 12px}.ps-duo-card{padding:8px;gap:11px;border-radius:18px;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr)}.ps-duo-florisse{grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr)}.ps-duo-photo{border-radius:13px;max-height:220px}.ps-duo-copy{padding:6px 0}.ps-duo-florisse .ps-duo-copy{padding-left:3px}.ps-duo-copy h3{font-size:clamp(21px,6.1vw,32px);margin:8px 0 4px}.ps-duo-copy .ps-duo-line{font-size:16px;margin-bottom:8px}.ps-duo-copy .ps-duo-notes{margin-bottom:10px;font-size:11px}.ps-duo-copy .btn{font-size:10px;padding:10px 9px;min-height:44px}.ps-duo-kicker{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.ps-duo-photo img{transition:none!important;transform:none!important}}
+
+/* Responsive guardrails: design controls never alter gallery crop/SEO/checkout data. */
+:root{--ps-mobile-gutter:14px;--ps-desktop-gutter:48px;--ps-round:var(--ps-design-round-desktop,20px);--ps-round-inner:var(--ps-design-inner-desktop,13px);--ps-round-control:var(--ps-design-control-desktop,10px)}
+main :is(h1,h2,h3,h4,p,li,dd,dt,th,td,figcaption,label,summary),footer :is(p,li,a){min-width:0;overflow-wrap:break-word}
+main :is(a.btn,button.btn,.link,.stage-tag,.notes-toggle,.sale-saving,.ps-card-tag){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+main :is(.section-head,.sale-heading,.brand-page-copy,.product-copy,.pdp-info,.editorial-text,.journal-related,.journal-article-content,.set-detail-copy,.gift-card,.note-tile-copy,.track-facts,.order-summary,.checkout-form,.card-info,.ps-duo-copy){min-width:0;max-width:100%;box-sizing:border-box}
+main .journal-related a{white-space:normal;overflow-wrap:anywhere;min-width:0;max-width:100%}
+main .journal-related a img{flex-shrink:0}
+main [data-ps-layout-hidden]{display:none!important}
+main :is(.ps-duo-card){border-radius:calc(var(--ps-round) + 4px)}
+main .ps-duo-photo{border-radius:var(--ps-round-inner)}
+main .ps-duo-copy .btn{border-radius:var(--ps-round-control)!important}
+@media(min-width:801px){main>.shell.section{padding-inline:min(var(--ps-desktop-gutter),5vw)}}
+@media(max-width:800px){
+ :root{--ps-round:var(--ps-design-round-mobile,15px);--ps-round-inner:var(--ps-design-inner-mobile,10px);--ps-round-control:var(--ps-design-control-mobile,8px)}
+ main>.shell,main>.section.shell,main>.tracking-page,main>.policy,main>.journal-article-wrap{padding-inline:var(--ps-mobile-gutter);min-width:0;max-width:100%;box-sizing:border-box}
+ main .flagship-feature.ps-duo-feature{padding-inline:var(--ps-mobile-gutter)}
+ main .section-head{gap:10px;flex-wrap:wrap}
+ main .section-head>div{flex:1 1 min(100%,200px)}
+ main .section-head .link{white-space:normal;line-height:1.45;margin-block:2px}
+ main :is(.brand-page-copy,.flagship-copy,.editorial-text,.journal-article-content,.track-card,.checkout-form,.order-summary,.journal-related,.set-detail-copy,.gift-reveal-copy){padding-inline:max(14px,var(--ps-mobile-gutter));}
+ main .sale-heading{padding-inline:var(--ps-mobile-gutter)}
+ main .sale-heading :is(h2,p){max-width:100%;overflow-wrap:anywhere}
+ main :is(.buy-row,.card-buy,.hero-actions,.wide-hero-actions,.brand-page-cta){min-width:0;gap:7px}
+ main :is(.buy-row,.card-buy,.hero-actions,.wide-hero-actions,.brand-page-cta) .btn{min-width:0;min-height:44px;padding-inline:8px;font-size:clamp(10px,2.8vw,13px);white-space:normal;line-height:1.35}
+ main :is(.card-info,.gift-card .gift-names,.note-tile-copy,.journal-card-copy){padding-inline:clamp(9px,2.5vw,14px);overflow-wrap:anywhere}
+ main .card-info :is(h3,a,.card-family,.card-meta){min-width:0;overflow-wrap:anywhere;white-space:normal}
+ main :is(.price,.pdp-price,.price-row,.line-price){flex-wrap:wrap;gap:4px;min-width:0;white-space:normal}
+ main .price :is(s,span){max-width:100%;overflow-wrap:normal}
+ main :is(.filterbar,.filter-fields,.filter-pills,.checkout-layout,.bag-layout,.brand-track-layout,.journal-article-wrap,.gallery,.pdp,.set-detail,.product-answers-inner,.field-pair){min-width:0;max-width:100%;box-sizing:border-box}
+ main :is(input:not([type=checkbox]):not([type=radio]),select,textarea){min-width:0;max-width:100%;box-sizing:border-box;font-size:16px}
+ main :is(.gallery-thumb,.gallery-controls button,.carousel-controls button){flex-shrink:0}
+ main .journal-related .link{display:block;white-space:normal;overflow-wrap:anywhere;letter-spacing:.035em;line-height:1.55}
+ main .journal-related :is(h2,h3){line-height:1.2}
+ main :is(.notes-panel,.product-answers,.quick-facts,.track-facts,.order-status,.payment-hint){overflow-wrap:anywhere}
+ footer .footer-grid>*,footer .footer-bottom>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+}
+@media(max-width:360px){main .card-buy{grid-template-columns:minmax(0,1fr)!important}main .card-buy .btn{width:100%;padding:9px 5px}.ps-duo-copy h3{font-size:clamp(19px,6vw,27px)}.ps-duo-copy .btn{padding-inline:7px;letter-spacing:0}main .section-head h2{overflow-wrap:anywhere}}
+.ps-disable-shine .ps-glint::after{animation:none!important;opacity:0!important}
+.ps-disable-festival .festival-scene,.ps-disable-festival .festival-toggle{display:none!important}
+@media(max-width:800px){main .collection-caption{display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:11px 8px;min-width:0}main .collection-caption :is(strong,span){max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere;line-height:1.3}main .collection-caption strong{font-size:clamp(13px,3.6vw,19px)}main .collection-caption span{font-size:10px;letter-spacing:.065em}}
+.ps-hide-badges .ps-card-tag{display:none!important}
