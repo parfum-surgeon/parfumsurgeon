@@ -4,6 +4,17 @@ const data=window.PS_PRODUCTS||{},key=window.PSBackend?.live?"parfum-surgeon-bag
 const $=(s,root=document)=>root.querySelector(s), $$=(s,root=document)=>Array.from(root.querySelectorAll(s));
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money=n=>"Rs. "+Number(n).toLocaleString("en-PK");
+// Celebration motion is opt-out, shared across hero and sale, and paused offscreen.
+const festivalHosts=$$('.festival-host');
+if(festivalHosts.length){
+ let paused=false;try{paused=sessionStorage.getItem('ps-festival-paused')==='1'}catch{}
+ const visible=new WeakMap();
+ function update(){festivalHosts.forEach(host=>{host.classList.toggle('festival-paused',paused||visible.get(host)===false);const b=$('[data-festival-toggle]',host);if(b){b.textContent=paused?'Play celebration':'Pause celebration';b.setAttribute('aria-pressed',String(paused))}})}
+ festivalHosts.forEach(host=>$('[data-festival-toggle]',host)?.addEventListener('click',()=>{paused=!paused;try{sessionStorage.setItem('ps-festival-paused',paused?'1':'0')}catch{}update()}));
+ if('IntersectionObserver' in window){const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>visible.set(entry.target,entry.isIntersecting));update()},{rootMargin:'80px'});festivalHosts.forEach(host=>observer.observe(host))}
+ update();
+}
+
 const backend=window.PSBackend,live=backend?.live===true,local=window.PSPreview;let backendReady=!live,onlineSettings={},onlineProductSettings={},onlineMedia={},onlineReviews=[];
 if(live){try{const response=await backend.readPublic();onlineSettings=response.settings;const active=new Set(response.products.map(p=>p.id));for(const p of response.products){if(!data[p.id])continue;data[p.id].stock=Number(p.stock);onlineProductSettings[p.id]={name:p.name,displayPrice:backend.price(p,onlineSettings),compare:Number(p.price),family:p.fragrance_family,short:p.short_description,description:p.description,personality:p.personality,occasions:p.occasions,notes:(()=>{const n=onlineSettings.redesign_notes?.[p.id];return Array.isArray(n)?n:n&&[n.top,n.heart,n.base].some(Boolean)?[n.top||'',n.heart||'',n.base||'']:undefined})()};}
  for(const id of Object.keys(data)){if(!active.has(id))data[id].stock=0}
