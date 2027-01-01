@@ -36,6 +36,10 @@ const Cart = {
     const clean = normalizeCartItems(items);
     try {
       localStorage.setItem(CART_KEY, JSON.stringify(clean));
+      // Synchronize ordinary items with the redesigned storefront; preserve chosen discovery bundles.
+      const prior = JSON.parse(localStorage.getItem("parfum-surgeon-bag-v3") || "[]");
+      const chosen = Array.isArray(prior) ? prior.filter(x => Array.isArray(x.scents) && x.scents.length) : [];
+      localStorage.setItem("parfum-surgeon-bag-v3", JSON.stringify([...chosen,...clean.filter(x=>!chosen.some(y=>y.id===x.productId)).map(x=>({id:x.productId,qty:x.qty,scents:[]}))]));
     } catch (e) { /* storage unavailable — fail silently */ }
     Cart.updateHeaderCount();
     document.dispatchEvent(new CustomEvent("cart:updated"));

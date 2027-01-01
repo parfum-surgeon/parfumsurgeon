@@ -1,7 +1,5 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
-        xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+<?xml version='1.0' encoding='UTF-8'?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
   <url>
     <loc>https://parfumsurgeon.store/</loc>
     <lastmod>2026-12-14</lastmod>
@@ -588,4 +586,29 @@
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
+  <url><loc>https://parfumsurgeon.store/collections/all.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/collections/discovery.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/collections/men.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/collections/unisex.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/collections/women.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/deals.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/fragrance-notes.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/gifts.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/journal/how-to-use-perfume-testers.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/journal/office-and-evening-perfume-guide.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/journal/perfume-prices.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/products/tester-pack-3.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/products/tester-pack-5.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/products/tester-pack-bespoke-6.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/products/tester-pack-men-5.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/products/tester-pack-royal-7.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/products/tester-pack-women-5.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/sets/after-hours-duo.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/sets/bloom-trio.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/sets/discovery-trio.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/sets/fresh-office-duo.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/sets/his-and-hers.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/sets/modern-gentleman.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/sets/office-to-evening.html</loc></url>
+  <url><loc>https://parfumsurgeon.store/testers.html</loc></url>
 </urlset>

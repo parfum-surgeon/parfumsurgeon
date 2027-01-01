@@ -1,0 +1,162 @@
+{
+  "9pm": {
+    "price": 3499,
+    "stock": 25,
+    "active": true
+  },
+  "elan": {
+    "price": 3499,
+    "stock": 25,
+    "active": true
+  },
+  "buraq": {
+    "price": 3799,
+    "stock": 25,
+    "active": true
+  },
+  "hawas": {
+    "price": 3599,
+    "stock": 25,
+    "active": true
+  },
+  "sigar": {
+    "price": 3499,
+    "stock": 25,
+    "active": true
+  },
+  "leader": {
+    "price": 3699,
+    "stock": 25,
+    "active": true
+  },
+  "wanted": {
+    "price": 3399,
+    "stock": 25,
+    "active": true
+  },
+  "markhor": {
+    "price": 3999,
+    "stock": 25,
+    "active": true
+  },
+  "shaheen": {
+    "price": 3999,
+    "stock": 25,
+    "active": true
+  },
+  "florisse": {
+    "price": 3499,
+    "stock": 25,
+    "active": true
+  },
+  "the-serum": {
+    "price": 3199,
+    "stock": 10,
+    "active": true
+  },
+  "beckham-07": {
+    "price": 3199,
+    "stock": 25,
+    "active": true
+  },
+  "pink-flora": {
+    "price": 3399,
+    "stock": 25,
+    "active": true
+  },
+  "the-dosage": {
+    "price": 3049,
+    "stock": 10,
+    "active": true
+  },
+  "the-elixir": {
+    "price": 3149,
+    "stock": 10,
+    "active": true
+  },
+  "the-remedy": {
+    "price": 3099,
+    "stock": 10,
+    "active": true
+  },
+  "vanilla-28": {
+    "price": 3799,
+    "stock": 25,
+    "active": true
+  },
+  "miss-desire": {
+    "price": 3299,
+    "stock": 25,
+    "active": true
+  },
+  "the-formula": {
+    "price": 3099,
+    "stock": 10,
+    "active": true
+  },
+  "the-panacea": {
+    "price": 3499,
+    "stock": 10,
+    "active": true
+  },
+  "the-antidote": {
+    "price": 3299,
+    "stock": 10,
+    "active": true
+  },
+  "the-catalyst": {
+    "price": 3499,
+    "stock": 10,
+    "active": true
+  },
+  "the-compound": {
+    "price": 3249,
+    "stock": 10,
+    "active": true
+  },
+  "tester-pack-3": {
+    "price": 699,
+    "stock": 10,
+    "active": true
+  },
+  "tester-pack-5": {
+    "price": 999,
+    "stock": 10,
+    "active": true
+  },
+  "office-for-men": {
+    "price": 3599,
+    "stock": 25,
+    "active": true
+  },
+  "the-prescription": {
+    "price": 3299,
+    "stock": 10,
+    "active": true
+  },
+  "tester-pack-men-5": {
+    "price": 1149,
+    "stock": 25,
+    "active": true
+  },
+  "tester-pack-royal-7": {
+    "price": 1499,
+    "stock": 25,
+    "active": true
+  },
+  "tester-pack-women-5": {
+    "price": 1149,
+    "stock": 25,
+    "active": true
+  },
+  "midnight-after-hours": {
+    "price": 3699,
+    "stock": 25,
+    "active": true
+  },
+  "tester-pack-bespoke-6": {
+    "price": 1349,
+    "stock": 25,
+    "active": true
+  }
+}
