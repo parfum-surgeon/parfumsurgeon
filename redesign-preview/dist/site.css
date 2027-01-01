@@ -793,3 +793,13 @@ main .product-card > .card-img > .lifestyle{opacity:0!important;z-index:1}
 @media(min-width:801px){.wide-campaign .festival-scene{mask-image:linear-gradient(90deg,#000a,#000 45%,#000)}.wide-campaign .wide-campaign-copy{padding-top:80px}}
 @media(max-width:800px){.wide-campaign .festival-scene{z-index:1}.wide-campaign .wide-campaign-copy{background:#322b20ed;padding-bottom:54px}.festive-garland{height:54px}.festive-garland::before{height:41px;top:-11px}.festive-garland i{top:calc(3px + var(--y)*.62);width:12px;height:18px}.festive-garland i:nth-child(2n){display:none}.festive-bit:nth-of-type(3n){display:none}.festive-balloon{scale:.81}.festive-pop{scale:.72}.festival-toggle{bottom:10px;padding:5px 10px}.sale-section .festival-toggle{top:8px}.sale-section{padding-top:58px}}
 @media(prefers-reduced-motion:reduce){.festival-scene *{animation:none!important}.festival-toggle{display:none}.festive-pop{display:none}}
+
+/* Sale highlights are backed by actual proposed offer prices, with a gentle celebratory glow. */
+.sale-offer-pills{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.sale-offer-pills span{display:inline-flex;align-items:center;gap:6px;padding:7px 12px;border:1px solid #c6a36c;border-radius:2px;background:#fff8e8;color:#42341e;font-size:.76rem;letter-spacing:.045em}
+.sale-offer-pills strong{color:#765018;font-size:.9rem}
+.sale-saving{animation:offer-glow 5s ease-in-out infinite}
+.sale-item:nth-child(even) .sale-saving{animation-delay:-2.5s}
+@keyframes offer-glow{0%,100%{box-shadow:0 3px 12px #0d192c29}50%{box-shadow:0 3px 18px #d9b16c94}}
+.festival-paused .sale-saving{animation-play-state:paused}
+@media(prefers-reduced-motion:reduce){.sale-saving{animation:none}}
