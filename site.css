@@ -1021,3 +1021,22 @@ main .product-card > .card-img > .lifestyle{opacity:0!important;z-index:1}
 .journal-related .link{display:block;white-space:normal;line-height:1.55;letter-spacing:.07em}
 .journal-related img{flex:0 0 76px}
 :where(h1,h2,h3,h4,p,li){overflow-wrap:break-word}
+
+/* A disabled or expired promotion must never be displayed. */
+.sale-section[hidden],a[hidden]{display:none!important}
+
+/* Parfum Surgeon: compact shopping-bag mark and elegant champagne celebration. */
+.bag-link{white-space:nowrap}
+.bag-link::before{content:"";display:inline-block;width:1.15em;height:1.3em;margin-right:.42em;vertical-align:-.26em;background:currentColor;mask:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 28' fill='none' stroke='black' stroke-width='1.7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h16l2 18H2L4 8Z'/%3E%3Cpath d='M8 10V6a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E")}
+.festival-scene{background:radial-gradient(ellipse at 15% 12%,#d9aa5c26,transparent 37%),radial-gradient(ellipse at 86% 14%,#f6dcb220,transparent 40%)}
+.festive-garland i{opacity:.86;filter:saturate(.88)}
+.festive-pop{opacity:1}
+.festive-pop i{width:2.5px;height:18px;background:linear-gradient(180deg,#fffdf5 0%,#ffe3a0 24%,var(--tone) 58%,transparent 100%);box-shadow:0 0 8px #ffd991b8;animation:ps-champagne-burst calc(var(--cycle,3s)*.84) cubic-bezier(.12,.64,.22,1) var(--delay) infinite}
+.festive-pop::after{content:"";position:absolute;inset:-15px;width:30px;height:30px;border-radius:50%;background:radial-gradient(circle,#fffce9 0%,#f7c56a80 17%,#e3ad5a00 65%);animation:ps-champagne-flash calc(var(--cycle,3s)*.84) var(--delay) infinite;pointer-events:none}
+.festive-balloon{opacity:.82;animation-duration:calc(var(--duration,6s)*.72)}
+.festive-bit{opacity:.72;animation-duration:calc(var(--duration,5s)*.67)}
+@keyframes ps-champagne-burst{0%,8%{opacity:0;transform:rotate(var(--angle)) translateY(0) scale(.1)}13%{opacity:1;transform:rotate(var(--angle)) translateY(-12px) scale(1.15)}47%{opacity:.95;transform:rotate(var(--angle)) translateY(calc(var(--distance)*-1.25)) scale(.92)}77%,100%{opacity:0;transform:rotate(var(--angle)) translateY(calc(var(--distance)*-1.7)) scale(.15)}}
+@keyframes ps-champagne-flash{0%,8%,48%,100%{opacity:0;transform:scale(.25)}13%{opacity:.9;transform:scale(.9)}30%{opacity:.25;transform:scale(2)}}
+.festival-paused .festive-pop::after{animation-play-state:paused!important}
+@media(max-width:800px){.prestige-header .bag-link::before{width:1.1em;margin-right:.28em}.festive-pop{scale:.77}.festive-pop i{height:14px}.festival-scene{background:radial-gradient(ellipse at 85% 18%,#d9aa5c26,transparent 48%)}}
+@media(prefers-reduced-motion:reduce){.festive-pop::after{animation:none!important;opacity:0}.festival-scene *{animation:none!important}}
