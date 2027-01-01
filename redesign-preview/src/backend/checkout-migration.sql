@@ -1,7 +1,7 @@
 -- STAGED ONLY. Apply in a cloned/test Supabase project and verify RLS before production approval.
 -- Existing tables and orders are preserved; no asset is deleted.
 BEGIN;
-ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS courier text, ADD COLUMN IF NOT EXISTS tracking_number text;
+ALTER TABLE public.orders ADD COLUMN IF NOT EXISTS courier text, ADD COLUMN IF NOT EXISTS tracking_number text, ADD COLUMN IF NOT EXISTS inventory_reserved boolean NOT NULL DEFAULT false;
 CREATE OR REPLACE FUNCTION public.ps_redesign_place_order(payload jsonb)
 RETURNS jsonb LANGUAGE plpgsql SECURITY DEFINER SET search_path='' AS $$
 DECLARE
@@ -11,7 +11,7 @@ DECLARE
   amount numeric:=0; ship numeric; due numeric; unit_price numeric; qty integer;
   percent numeric; valid_sale boolean:=false; expected_count integer; old public.orders%ROWTYPE;
 BEGIN
-  IF ref !~ '^PS-[A-F0-9]{20}$' OR method NOT IN ('cod','easypaisa','jazzcash')
+  IF ref IS NULL OR method IS NULL OR ref !~ '^PS-[A-F0-9]{20}$' OR method NOT IN ('cod','easypaisa','jazzcash')
      OR jsonb_typeof(payload->'items') IS DISTINCT FROM 'array'
      OR jsonb_array_length(payload->'items') NOT BETWEEN 1 AND 32
      OR length(trim(coalesce(f->>'name',''))) NOT BETWEEN 2 AND 120
@@ -39,13 +39,17 @@ BEGIN
   valid_sale:=coalesce((sale->>'enabled')::boolean,false) AND percent>0 AND percent<90
     AND (nullif(sale->>'startsAt','') IS NULL OR (sale->>'startsAt')::timestamptz<=now())
     AND (nullif(sale->>'endsAt','') IS NULL OR (sale->>'endsAt')::timestamptz>=now());
+  -- Stable lock ordering prevents simultaneous carts overselling stock.
+  PERFORM p.id FROM public.products p WHERE p.id IN
+    (SELECT x->>'id' FROM jsonb_array_elements(payload->'items') x)
+    ORDER BY p.id FOR UPDATE;
   FOR line IN SELECT value FROM jsonb_array_elements(payload->'items') LOOP
-    qty:=(line->>'qty')::integer; IF qty NOT BETWEEN 1 AND 99 THEN RAISE EXCEPTION 'INVALID_QUANTITY'; END IF;
+    qty:=(line->>'qty')::integer; IF qty IS NULL OR qty NOT BETWEEN 1 AND 99 THEN RAISE EXCEPTION 'INVALID_QUANTITY'; END IF;
     SELECT * INTO product FROM public.products WHERE id=line->>'id' AND active=true;
-    IF NOT FOUND OR product.price IS NULL OR product.price<0 OR product.stock<qty THEN RAISE EXCEPTION 'PRODUCT_UNAVAILABLE'; END IF;
+    IF NOT FOUND OR product.price IS NULL OR product.price<0 OR coalesce(product.stock,0)<qty THEN RAISE EXCEPTION 'PRODUCT_UNAVAILABLE'; END IF;
     IF qty + coalesce((SELECT sum((a->>'qty')::integer) FROM jsonb_array_elements(item_rows) a WHERE a->>'id'=product.id),0)>product.stock THEN RAISE EXCEPTION 'PRODUCT_UNAVAILABLE'; END IF;
     unit_price:=product.price;
-    IF valid_sale AND product.id NOT LIKE 'tester-pack-%' AND (jsonb_array_length(sale_ids)=0 OR sale_ids ? '' OR sale_ids ? 'all' OR sale_ids ? product.id OR jsonb_array_length(sale_ids)>=10) THEN
+    IF valid_sale AND product.id NOT LIKE 'tester-pack-%' AND (jsonb_array_length(sale_ids)=0 OR sale_ids ? '' OR sale_ids ? 'all' OR sale_ids ? product.id) THEN
       unit_price:=round(unit_price*(1-percent/100)/10)*10;
     END IF;
     picked:=coalesce(line->'scents','[]');expected_count:=CASE product.id WHEN 'tester-pack-3' THEN 3 WHEN 'tester-pack-5' THEN 5 ELSE 0 END;
@@ -58,8 +62,12 @@ BEGIN
   IF nullif(config->>'free_delivery_threshold','') IS NOT NULL AND amount>=(config->>'free_delivery_threshold')::numeric THEN ship:=0; END IF;
   due:=amount+ship;
   IF due IS DISTINCT FROM (payload->>'expected_total')::numeric THEN RAISE EXCEPTION 'PRICE_CHANGED'; END IF;
-  INSERT INTO public.orders(order_id,customer_name,mobile_number,email,province,city,address,postal_code,order_notes,items,subtotal,delivery_fee,grand_total,payment_method,payment_reference,payment_status,order_status,created_at)
-     VALUES(ref,trim(f->>'name'),trim(f->>'phone'),lower(trim(f->>'email')),trim(f->>'province'),trim(f->>'city'),trim(f->>'address'),left(f->>'postal',20),f->>'instructions',item_rows,amount,ship,due,method,CASE WHEN method='cod' THEN NULL ELSE trim(f->>'reference') END,CASE WHEN method='cod' THEN 'Pending' ELSE 'Awaiting Verification' END,'Pending',now());
+  INSERT INTO public.orders(order_id,customer_name,mobile_number,email,province,city,address,postal_code,order_notes,items,subtotal,delivery_fee,grand_total,payment_method,payment_reference,payment_status,order_status,created_at,inventory_reserved)
+     VALUES(ref,trim(f->>'name'),trim(f->>'phone'),lower(trim(f->>'email')),trim(f->>'province'),trim(f->>'city'),trim(f->>'address'),left(f->>'postal',20),f->>'instructions',item_rows,amount,ship,due,method,CASE WHEN method='cod' THEN NULL ELSE trim(f->>'reference') END,CASE WHEN method='cod' THEN 'Pending' ELSE 'Awaiting Verification' END,'Pending',now(),true);
+  UPDATE public.products p SET stock=p.stock-reserved.units,updated_at=now()
+  FROM (SELECT x->>'id' AS id,sum((x->>'qty')::integer)::integer AS units
+        FROM jsonb_array_elements(item_rows) x GROUP BY x->>'id') reserved
+  WHERE p.id=reserved.id;
   RETURN jsonb_build_object('order_id',ref,'total',due,'status','Pending');
 END; $$;
 REVOKE ALL ON FUNCTION public.ps_redesign_place_order(jsonb) FROM PUBLIC;
@@ -76,4 +84,23 @@ BEGIN
 END; $$;
 REVOKE ALL ON FUNCTION public.ps_redesign_track_order(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION public.ps_redesign_track_order(text,text) TO anon,authenticated;
+-- Restore exactly once when a newly reserved order is cancelled.
+CREATE OR REPLACE FUNCTION public.ps_redesign_release_inventory()
+RETURNS trigger LANGUAGE plpgsql SECURITY INVOKER SET search_path='' AS $$
+BEGIN
+  IF OLD.inventory_reserved AND OLD.order_status IS DISTINCT FROM 'Cancelled'
+     AND NEW.order_status='Cancelled' THEN
+    UPDATE public.products p SET stock=coalesce(p.stock,0)+reserved.units,updated_at=now()
+    FROM (SELECT x->>'id' AS id,sum((x->>'qty')::integer)::integer AS units
+          FROM jsonb_array_elements(OLD.items) x GROUP BY x->>'id') reserved
+    WHERE p.id=reserved.id;
+    NEW.inventory_reserved:=false;
+  ELSIF OLD.order_status='Cancelled' AND NEW.order_status IS DISTINCT FROM 'Cancelled' THEN
+    RAISE EXCEPTION 'Cancelled orders cannot be reopened; place a new order';
+  END IF;
+  RETURN NEW;
+END; $$;
+DROP TRIGGER IF EXISTS ps_redesign_release_inventory ON public.orders;
+CREATE TRIGGER ps_redesign_release_inventory BEFORE UPDATE OF order_status ON public.orders
+FOR EACH ROW EXECUTE FUNCTION public.ps_redesign_release_inventory();
 COMMIT;

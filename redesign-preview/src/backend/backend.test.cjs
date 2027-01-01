@@ -13,5 +13,7 @@ assert.equal(live.price({id:'elan',price:3499},{new_year_sale:{enabled:true,perc
 assert.equal(live.price({id:'tester-pack-3',price:1000},{new_year_sale:{enabled:true,percent:15}}),1000);
 await live.placeOrder({order_id:'PS-TEST',items:[]});assert.match(calls.at(-1)[0],/rpc\/ps_redesign_place_order/);assert.equal(calls.at(-1)[1].method,'POST');
 await live.trackOrder('PS-TEST','test@example.invalid');assert.match(calls.at(-1)[0],/rpc\/ps_redesign_track_order/);
-console.log('Backend adapter: 8 checks passed; no real network or writes');
+assert.equal(live.price({id:'not-selected',price:3499},{new_year_sale:{enabled:true,percent:15,products:Array.from({length:12},(_,i)=>'selected-'+i)}}),3499);
+assert.equal(calls.at(-1)[1].headers.Authorization,undefined);
+console.log('Backend adapter: 10 checks passed; no real network or writes');
 })().catch(e=>{console.error(e);process.exit(1)});
